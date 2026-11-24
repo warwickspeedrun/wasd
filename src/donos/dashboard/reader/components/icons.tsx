@@ -1,7 +1,11 @@
 // import 'bootstrap-icons/font/bootstrap-icons.min.css';
-import { EnvelopeOpenFill, EnvelopeFill, EyeFill, EyeSlashFill, CheckLg, QuestionLg, ArrowCounterclockwise, Ban, ArrowUp, ArrowDown, Clock, CurrencyPound, BellFill, ArchiveFill, PeopleFill, PiggyBankFill } from 'react-bootstrap-icons';
+import {
+    ArchiveFill, ArrowCounterclockwise, ArrowDown, ArrowUp, Ban, BellFill, CheckLg, Clock,
+    CurrencyPound, EnvelopeFill, EnvelopeOpenFill, EyeFill, EyeSlashFill, PeopleFill, PiggyBankFill,
+    QuestionLg
+} from 'react-bootstrap-icons';
 
-import { APPROVED, CENSORED, ModStatus, UNDECIDED } from 'tiltify/extension/utils/mod';
+import { APPROVED, CENSORED, ModStatus, UNDECIDED } from '@/tiltify/extension/utils/mod';
 
 export interface ModAction {
     icon: React.JSX.Element;

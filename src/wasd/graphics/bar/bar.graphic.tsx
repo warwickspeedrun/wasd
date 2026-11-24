@@ -1,20 +1,21 @@
-import '../../../common/uwcs-bootstrap.css';
-import "../assets/graphic.scss";
+import '@/common/uwcs-bootstrap.css';
+import '../assets/graphic.scss';
 import './bar.scss';
-import '../../../common/custom.d';
+import '@/common/custom.d';
 
-import { Total } from 'types/schemas/tiltify';
 import Markdown from 'markdown-to-jsx';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Current } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
+
+import { SafeMarkdown } from '@/common/utils/barmarkdown';
+import { formatAmount, formatTime } from '@/common/utils/formats';
+import { Current } from '@/types/schemas';
+import { Total } from '@/types/schemas/tiltify';
 
 import specialeffect from '../assets/specialeffect-exclam.png';
 import logo from '../assets/wasd-w.svg';
 import { AnimTextFit } from '../components/animtext';
-import { formatAmount, formatTime } from '../../../common/utils/formats';
-import { SafeMarkdown } from '../../../common/utils/barmarkdown';
 
 function VR() {
     return <div className="vr" />;

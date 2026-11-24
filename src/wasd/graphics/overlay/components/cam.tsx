@@ -1,14 +1,16 @@
 import './cam.scss';
 
 import { it } from 'node:test';
-import { ListenerTypes as OBSMsgTypes, sendTo, unlistenTo } from '../../../../obs/messages';
-import { ObsSource, ObsTransform, SceneList } from 'types/schemas/obs';
 import { createContext, CSSProperties, useContext, useEffect, useRef, useState } from 'react';
-import { Cam, SceneInfo } from 'types/schemas/wasd';
 import { useReplicant } from 'use-nodecg';
 
+import { ObsSource, ObsTransform, SceneList } from '@/types/schemas/obs';
+import { Cam, SceneInfo } from '@/types/schemas/wasd';
 import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
-import { listenTo } from '../../../../obs/messages';
+
+import {
+    ListenerTypes as OBSMsgTypes, listenTo, sendTo, unlistenTo
+} from '../../../../obs/messages';
 
 export const SceneInfoContext = createContext<SceneInfo>({ name: "Blank", run: null });
 

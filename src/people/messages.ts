@@ -1,5 +1,5 @@
-import { createMessageListeners } from '../common/messages';
-import { Person } from 'types/schemas';
+import { createMessageListeners } from '@/common/messages';
+import { Person } from '@/types/schemas';
 
 export type ListenerTypes = {
     setPerson: {

@@ -1,6 +1,9 @@
-import { APPROVED, CENSORED, UNDECIDED } from 'tiltify/extension/utils/mod';
-import { Alldonations, Basedono, Donation, Donations, Donor, Donors } from 'types/schemas/tiltify';
 import { useReplicant } from 'use-nodecg';
+
+import { APPROVED, CENSORED, UNDECIDED } from '@/tiltify/extension/utils/mod';
+import {
+    Alldonations, Basedono, Donation, Donations, Donor, Donors
+} from '@/types/schemas/tiltify';
 
 import { formatAmount } from '../utils';
 import { Donation as DonationComponent } from './donation';

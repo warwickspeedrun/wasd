@@ -1,8 +1,9 @@
-import { getNodeCG } from '../../common/utils';
-import { CellData, State } from '../../types/schemas/loupedeck';
+import { getNodeCG } from '@/common/utils';
+import { getRepParentAt } from '@/loupedeck/common/jsonDeep';
+import { CellData, State } from '@/types/schemas/loupedeck';
+
 import { loupedeck } from './index.extension';
-import { getReplicant } from "./utils";
-import { getRepParentAt } from '../common/jsonDeep';
+import { getReplicant } from './utils';
 
 const nodecg = getNodeCG();
 

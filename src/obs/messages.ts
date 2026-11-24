@@ -1,6 +1,8 @@
 import { OBSRequestTypes } from 'obs-websocket-js';
-import { createMessageListenersBundle, createUnlistener } from '../common/messages';
-import type { ObsTransform } from 'types/schemas';
+
+import { createMessageListenersBundle, createUnlistener } from '@/common/messages';
+
+import type { ObsTransform } from '@/types/schemas';
 
 
 type ToPairs<T> = { name: string, args: any } & { [K in keyof T]: { name: K; args: T[K]; } }[keyof T];

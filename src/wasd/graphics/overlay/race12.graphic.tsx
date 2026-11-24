@@ -1,5 +1,5 @@
-import '../../../common/uwcs-bootstrap.css';
-import "../assets/graphic.scss";
+import '@/common/uwcs-bootstrap.css';
+import '../assets/graphic.scss';
 import './overlay.graphic.scss';
 import './components/people.scss';
 
@@ -7,13 +7,14 @@ import clone from 'clone';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { SceneData, SceneInfo } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
+import { SceneData, SceneInfo } from '@/types/schemas';
+
+import SpecialEffect from '../assets/specialeffect-dark.png';
 import { Camera, NewCamera, SceneInfoContext } from './components/cam';
 import { Game, TimerComp } from './components/game';
 import { Sidebar } from './components/sidebar';
-import SpecialEffect from '../assets/specialeffect-dark.png';
 
 declare const defaultScene: string | undefined;
 

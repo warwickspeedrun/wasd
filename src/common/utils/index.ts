@@ -1,9 +1,11 @@
-import type NodeCG from '@nodecg/types';
-import type { Configschema } from '../../types/schemas';
 import fs from 'fs';
 import path from 'path';
 import SpeedcontrolUtil from 'speedcontrol-util';
 import { NodeCGServer } from 'speedcontrol-util/types/nodecg/lib/nodecg-instance';
+
+import type NodeCG from '@nodecg/types';
+
+import type { Configschema } from '@/types/schemas';
 
 export type NoNulls<T> = { [P in keyof T]: NonNullable<T[P]>; };
 export type AllNulls<T> = { [P in keyof T]: null; };

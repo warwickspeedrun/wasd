@@ -137,10 +137,9 @@ if (build.graphics) {
 }
 
 if (build.external) {
-  console.log(glob.sync('src/external/external/*.html'));
   bundlers.add(
     new Parcel({
-      logLevel: "verbose",
+      // logLevel: "verbose",
       entries: glob.sync('src/external/external/*.html'),
       targets: {
         default: {

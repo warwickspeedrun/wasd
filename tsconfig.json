@@ -5,10 +5,9 @@
 		"jsx": "preserve",
 		// Output related
 		"target": "es2021",
-		"outDir": "./build",
 		"module": "esnext",
 		// Module resolution
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"esModuleInterop": true,
 		"resolveJsonModule": true,
 		// Type checking
@@ -18,10 +17,13 @@
 		"declarationMap": true,
 		"sourceMap": true,
 		"inlineSourceMap": false,
-		"baseUrl": "./src",
+		"rootDir": "./src",
 		"lib": [
 			"esnext"
-		]
+		],
+		"paths": {
+			"@/*": ["./src/*"]
+		}
 	},
 	"include": [
 		"./src/**/*.ts",

@@ -1,7 +1,7 @@
 
+import { getNodeCG } from '@/common/utils';
 import { databaseAdapter, getConnection, Role, User } from '@nodecg/database-adapter-sqlite-legacy';
 
-import { getNodeCG } from '../../common/utils';
 import { listenTo } from '../messages';
 
 const EXTERNAL_UUID = "ca26fcf1-0130-4447-a6d6-3085b1fcb942";

@@ -1,8 +1,8 @@
 import { readFile } from 'fs';
 import { Configschema } from 'speedcontrol-util/types/speedcontrol/schemas';
-import { Config, Countdown, CustomBreakText, SceneData, StreamState } from 'types/schemas/wasd';
 
-import { getNodeCG, Replicant } from '../../common/utils';
+import { getNodeCG, Replicant } from '@/common/utils';
+import { Config, Countdown, CustomBreakText, SceneData, StreamState } from '@/types/schemas/wasd';
 
 const nodecg = getNodeCG();
 

@@ -1,18 +1,18 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import './mixer.scss';
 
 import { ExclamationTriangleFill, InfoCircleFill } from 'react-bootstrap-icons';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { Login, Status } from 'types/schemas/mixer';
 import { useReplicant } from 'use-nodecg';
 
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { Login, Status } from '@/types/schemas/mixer';
 
-import { CreateCommPointConnect } from '../../../common/commpoint/login';
-import type { Replicants } from "../../extension/mixer/mixer";
 import listeners, { ListenerTypes } from '../../messages';
 
+import type { Replicants } from "../../extension/mixer/mixer";
 function SurpressSwitch({ status }: { status: Status }) {
 	const [login, setLogin] = useReplicant<Login>("login", { "ip": "", "port": 10024 }, { namespace: "mixer" });
 
@@ -30,7 +30,7 @@ function SurpressSwitch({ status }: { status: Status }) {
 
 const ControlForm = CreateCommPointConnect<ListenerTypes, Replicants>("mixer", listeners, {
 	ip: "Mixer IP",
-	port: "Mixer Port",
+	port: "Mixer Port"
 } as const, { ip: "", port: 0 }, { connected: "disconnected" }, SurpressSwitch, l => l.port = Number(l.port));
 
 const root = createRoot(document.getElementById('root')!);

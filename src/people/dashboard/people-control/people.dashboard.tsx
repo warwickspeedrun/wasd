@@ -1,19 +1,19 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import './people.scss';
 
-import Editable from 'common/components/editable';
 import { useState } from 'react';
 import { DragStart, DropResult } from 'react-beautiful-dnd';
 import { PenFill } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
 import { createRoot } from 'react-dom/client';
-import { Category, Config, Configschema, People, PeopleBank, Person } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
+import { GroupProps, TwoColDnD } from '@/common/components/dndlist';
+import Editable from '@/common/components/editable';
+import { Category, Config, Configschema, People, PeopleBank, Person } from '@/types/schemas';
 import NodeCG from '@nodecg/types';
 
-import { GroupProps, TwoColDnD } from '../../../common/components/dndlist';
 import { sendToF } from '../../messages';
 import { EditModal } from './editPerson';
 

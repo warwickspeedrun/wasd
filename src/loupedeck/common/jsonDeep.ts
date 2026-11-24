@@ -1,5 +1,5 @@
+import { getNodeCG } from '@/common/utils';
 import NodeCG from '@nodecg/types';
-import { getNodeCG } from '../../common/utils';
 
 const log = new (getNodeCG().Logger)("loupedeck");
 

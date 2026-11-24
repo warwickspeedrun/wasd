@@ -1,7 +1,9 @@
 import osc, { Arguments, F, OscMessage } from 'osc';
-import { Channels, Login, Muted, Status, TechMuted } from 'types/schemas/mixer';
-import { CommPoint } from '../../../common/commpoint/commpoint';
-import { AllNulls, NoNulls, sendSuccess } from '../../../common/utils';
+
+import { CommPoint } from '@/common/commpoint/commpoint';
+import { AllNulls, NoNulls, sendSuccess } from '@/common/utils';
+import { Channels, Login, Muted, Status, TechMuted } from '@/types/schemas/mixer';
+
 import listeners, { ListenerTypes, listenTo, sendTo } from '../../messages';
 
 const replicants = {

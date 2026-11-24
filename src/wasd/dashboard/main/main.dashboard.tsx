@@ -1,32 +1,36 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
-import type NodeCG from '@nodecg/types';
 import clone from 'clone';
 import { FormEvent, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
-
-import { ArrowCounterclockwise, BrushFill, Controller, FastForwardFill, PauseFill, PlayFill, RecordFill, Wifi } from 'react-bootstrap-icons';
+import {
+    ArrowCounterclockwise, BrushFill, Controller, FastForwardFill, PauseFill, PlayFill, RecordFill,
+    Wifi
+} from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Stack from 'react-bootstrap/Stack';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
-
+import { createRoot } from 'react-dom/client';
 import { RunData, RunDataActiveRun, RunDataArray } from 'speedcontrol-util/types/speedcontrol';
-import { RunDataActiveRunSurrounding, TwitchCommercialTimer } from 'speedcontrol-util/types/speedcontrol/schemas';
+import {
+    RunDataActiveRunSurrounding, TwitchCommercialTimer
+} from 'speedcontrol-util/types/speedcontrol/schemas';
 import { Timer } from 'speedcontrol-util/types/speedcontrol/schemas/timer';
+import { useReplicant } from 'use-nodecg';
 
-import { CommPointStatus } from 'common/commpoint/login';
-import { msToTimeString } from 'countdown/utils';
-import { ConnStatus, Countdown, StreamState } from 'types/schemas';
-import { Status as OBSStatus, PreviewScene, ProgramScene } from 'types/schemas/obs';
-import { MusicData, Status as MusicStatus } from 'types/schemas/music';
+import { CommPointStatus } from '@/common/commpoint/login';
+import { msToTimeString } from '@/countdown/utils';
+import { ConnStatus, Countdown, StreamState } from '@/types/schemas';
+import { MusicData, Status as MusicStatus } from '@/types/schemas/music';
+import { PreviewScene, ProgramScene, Status as OBSStatus } from '@/types/schemas/obs';
+
 import { sendTo as sendToCountdown } from '../../../countdown/messages';
-import { sendTo as sendToOBS } from '../../../obs/messages';
 import { sendToF as sendToFMusic } from '../../../music/messages';
+import { sendTo as sendToOBS } from '../../../obs/messages';
 
+import type NodeCG from '@nodecg/types';
 declare const nodecg: NodeCG.ServerAPI;
 
 // These should be imported from the relevant sections, but Parcel is having a fit, so not atm

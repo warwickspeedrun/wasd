@@ -1,9 +1,9 @@
+import { getNodeCG } from '@/common/utils';
+import { NodecgReplicant } from '@/types/schemas/loupedeck';
 import NodeCG from '@nodecg/types';
 
-import { NodecgReplicant } from '../../types/schemas/loupedeck';
 import { loupedeck } from './index.extension';
 import { getCellState } from './stateChecker';
-import { getNodeCG } from '../../common/utils';
 
 export function getCellStateData(index: number) {
     const page = loupedeck.getCurrentPage();

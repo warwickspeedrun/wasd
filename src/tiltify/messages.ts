@@ -1,5 +1,6 @@
-import { Donation, Login, WebhookLogin } from '../types/schemas/tiltify';
-import { createMessageListenersBundle } from '../common/messages';
+import { createMessageListenersBundle } from '@/common/messages';
+import { Donation, Login, WebhookLogin } from '@/types/schemas/tiltify';
+
 import { ModStatus } from './extension/utils/mod';
 
 export type ListenerTypes = {

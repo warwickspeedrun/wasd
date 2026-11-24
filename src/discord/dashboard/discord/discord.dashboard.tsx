@@ -1,4 +1,4 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { MessageCreateOptions } from 'discord.js';
 import { SetStateAction, useEffect, useRef, useState } from 'react';
@@ -6,11 +6,13 @@ import { Button, ButtonGroup, FloatingLabel, InputGroup } from 'react-bootstrap'
 import { Ban, Send, TrashFill } from 'react-bootstrap-icons';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { Login, Status } from 'types/schemas/discord';
 import { useReplicant } from 'use-nodecg';
 
-import { CommPointStatus, CreateCommPointConnect } from '../../../common/commpoint/login';
-import listeners, { ListenerTypes, listenTo, sendTo, sendToF, unlistenTo } from '../../messages';
+import { CommPointStatus, CreateCommPointConnect } from '@/common/commpoint/login';
+import listeners, {
+    ListenerTypes, listenTo, sendTo, sendToF, unlistenTo
+} from '@/discord/messages';
+import { Login, Status } from '@/types/schemas/discord';
 
 import type { Replicants } from "../../extension/discord";
 function DiscordControl() {

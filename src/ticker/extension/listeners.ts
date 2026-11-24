@@ -1,8 +1,9 @@
-import { Message, MsgRef, Pool, Queue } from 'types/schemas';
+import { getNodeCG, sendError } from '@/common/utils';
+import { Message, MsgRef, Pool, Queue } from '@/types/schemas';
 
-import { getNodeCG, sendError } from '../../common/utils';
 import { listenTo } from '../messages';
 import { bank, pools, queue } from './replicants';
+
 const nodecg = getNodeCG();
 
 // Utilities

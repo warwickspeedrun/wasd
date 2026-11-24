@@ -1,22 +1,22 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
-import { createRoot } from 'react-dom/client';
-
-import { CreateCommPointConnect } from '../../common/commpoint/login';
-import listeners, { sendTo, sendToF } from '../messages';
-import { useReplicant } from 'use-nodecg';
-import type { Display, Images } from 'types/schemas/loupedeck';
+import clone from 'clone';
 import { useState } from 'react';
-import Blank from "./blank.png";
 import { Modal } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
-import { RepEditor } from '../../dev/dashboard/codeeditor';
-import { getParentAt } from '../common/jsonDeep';
-import { useReplicant as useReplicantCustom } from '../../dev/dashboard/useNodeCGCustom';
-import clone from 'clone';
+import { createRoot } from 'react-dom/client';
+import { useReplicant } from 'use-nodecg';
+
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { getParentAt } from '@/loupedeck/common/jsonDeep';
 import NodeCG from '@nodecg/types';
 
+import { RepEditor } from '../../dev/dashboard/codeeditor';
+import { useReplicant as useReplicantCustom } from '../../dev/dashboard/useNodeCGCustom';
+import listeners, { sendTo, sendToF } from '../messages';
+import Blank from './blank.png';
 
+import type { Display, Images } from '@/types/schemas/loupedeck';
 const ControlForm = CreateCommPointConnect("loupedeck", listeners, {}, {}, { connected: "disconnected" });
 
 const gridWidth = 5;

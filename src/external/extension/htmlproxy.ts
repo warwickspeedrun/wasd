@@ -8,9 +8,9 @@ import path from 'path';
 import { pipeline } from 'stream/promises';
 import url from 'url';
 
+import { getNodeCG } from '@/common/utils';
 import { rootPaths } from '@nodecg/internal-util';
 
-import { getNodeCG } from '../../common/utils';
 import { checkAuth } from './auth';
 
 const nodecg = getNodeCG();

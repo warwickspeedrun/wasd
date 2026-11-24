@@ -43,7 +43,7 @@ const handleExit = (code: number, error?: unknown) => {
             asyncTaskCount++;
             taskFn(error, asyncTaskCallback);
         } else {
-            taskFn(error);
+            taskFn(error, () => {});
         }
     });
 

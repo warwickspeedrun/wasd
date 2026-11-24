@@ -1,8 +1,6 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import './splits.dashboard.css';
 
-import { getNodeCG } from 'common/utils';
-import { formatTeamName } from 'common/utils/formats';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
@@ -11,8 +9,11 @@ import Container from 'react-bootstrap/Container';
 import FormControl from 'react-bootstrap/FormControl';
 import { createRoot } from 'react-dom/client';
 import { RunData, RunDataActiveRun } from 'speedcontrol-util/types/speedcontrol';
-import { Split, Splits } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
+
+import { getNodeCG } from '@/common/utils';
+import { formatTeamName } from '@/common/utils/formats';
+import { Split, Splits } from '@/types/schemas';
 
 import { sendToF } from '../messages';
 

@@ -1,18 +1,19 @@
 import '../reader.graphic.css';
 
-import {
-    Amount, Milestone, Milestones, Poll, Polls, Reward, Rewards, Target, Targets, Total
-} from 'types/schemas/tiltify';
 import { useState } from 'react';
+import { BarChartFill, FlagFill, StarFill } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import { useReplicant } from 'use-nodecg';
 
+import { formatTime } from '@/common/utils/formats';
+import {
+    Amount, Milestone, Milestones, Poll, Polls, Reward, Rewards, Target, Targets, Total
+} from '@/types/schemas/tiltify';
+
 import { formatAmount, sortMapSingle } from '../utils';
 import { ProgressBar } from './progress';
-import { BarChartFill, FlagFill, StarFill } from 'react-bootstrap-icons';
-import { formatTime } from '../../../../common/utils/formats';
 
 const hitBadge = <Badge bg="success-subtle" className="small text-success"> Hit</Badge>;
 

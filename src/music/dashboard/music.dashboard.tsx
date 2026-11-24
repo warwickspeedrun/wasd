@@ -1,15 +1,16 @@
-import '../../common/uwcs-bootstrap.css';
-import { createRoot } from 'react-dom/client';
+import '@/common/uwcs-bootstrap.css';
 
-
-import { CreateCommPointConnect } from '../../common/commpoint/login';
-import type { Replicants } from "../extension/foobar";
-import listeners, { ListenerTypes, sendToF } from '../messages';
-import { CurrentSong } from './song';
-import { Status } from 'types/schemas/music';
 import { Button, ButtonGroup } from 'react-bootstrap';
 import { FastForwardFill, PauseFill, PlayFill } from 'react-bootstrap-icons';
+import { createRoot } from 'react-dom/client';
 
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { Status } from '@/types/schemas/music';
+
+import listeners, { ListenerTypes, sendToF } from '../messages';
+import { CurrentSong } from './song';
+
+import type { Replicants } from "../extension/foobar";
 function PlayPause({ status }: { status: Status }) {
 	if (!status.connected) return <></>
 	return <>

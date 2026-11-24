@@ -1,7 +1,7 @@
 import type NodeCG from '@nodecg/types';
-import { Message, MsgRef } from 'types/schemas';
+import { getNodeCG } from '@/common/utils';
+import { Message, MsgRef } from '@/types/schemas';
 
-import { getNodeCG } from '../../common/utils';
 import { bank, current, pools, queue } from './replicants';
 
 const QUEUE_LEN = 12;

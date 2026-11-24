@@ -1,11 +1,11 @@
 import './song.scss';
 
+import { CSSProperties } from 'react';
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
 import { useReplicant } from 'use-nodecg';
 
-import { MusicData, Status } from 'types/schemas/music';
-import { CSSProperties } from 'react';
+import { MusicData, Status } from '@/types/schemas/music';
 
 export function CurrentSong({ height, maxFontSize }: { height?: number, maxFontSize?: number }) {
     const [track,] = useReplicant<MusicData>("musicData", null, { namespace: "music" });

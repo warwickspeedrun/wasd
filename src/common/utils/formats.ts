@@ -1,7 +1,8 @@
 
 
 import { RunData, RunDataTeam } from 'speedcontrol-util/types/speedcontrol';
-import { Amount, Donation } from 'types/schemas/tiltify';
+
+import { Amount, Donation } from '@/types/schemas/tiltify';
 
 export function baseCurrFormat(curr: string) {
     return new Intl.NumberFormat("en-GB", { style: 'currency', currency: curr, currencyDisplay: "narrowSymbol" });

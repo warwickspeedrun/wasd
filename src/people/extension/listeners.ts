@@ -1,12 +1,14 @@
+import { klona } from 'klona';
 import { RunDataPlayer } from 'speedcontrol-util/types/speedcontrol';
-import { getNodeCG, getSpeedControlUtil } from '../../common/utils';
+import { OengusImportStatus } from 'speedcontrol-util/types/speedcontrol/schemas';
+
+import { getNodeCG, getSpeedControlUtil } from '@/common/utils';
+import { Person } from '@/types/schemas';
+import NodeCG from '@nodecg/types';
+
 import { config } from '../../wasd/extension/replicants';
 import { listenTo } from '../messages';
 import { people, peopleBank } from './replicants';
-import { OengusImportStatus } from 'speedcontrol-util/types/speedcontrol/schemas';
-import NodeCG from '@nodecg/types';
-import { Person } from 'types/schemas';
-import { klona } from 'klona';
 
 const nodecg = getNodeCG();
 

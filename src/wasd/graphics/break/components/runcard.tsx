@@ -3,10 +3,11 @@ import './slides.scss';
 import Card from 'react-bootstrap/Card';
 import { Textfit } from 'react-textfit';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { StreamState } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
-import { formatRunPlayers, formatTime } from '../../../../common/utils/formats';
+import { formatRunPlayers, formatTime } from '@/common/utils/formats';
+import { StreamState } from '@/types/schemas';
+
 // import 'nodecg-dono-control/src/dashboard/reader/reader.graphic.css';
 import { msToApproxTimeString } from '../../../../countdown/utils';
 

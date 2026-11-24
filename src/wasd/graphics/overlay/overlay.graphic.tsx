@@ -1,13 +1,14 @@
-import '../../../common/uwcs-bootstrap.css';
-import "../assets/graphic.scss";
+import '@/common/uwcs-bootstrap.css';
+import '../assets/graphic.scss';
 import './overlay.graphic.scss';
 
 import clone from 'clone';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { SceneData, SceneInfo } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
+
+import { SceneData, SceneInfo } from '@/types/schemas';
 
 import { Camera, NewCamera, SceneInfoContext } from './components/cam';
 import { Game, TimerComp } from './components/game';
@@ -30,7 +31,7 @@ function aspectParse(aspect: string | null): [number, number] {
     return [16, 9];
 }
 
-function fetchFromParams(): URLParams {
+function fetchFromParams(blankIfNone: boolean = false): URLParams {
     const url = new URL(window.location.href);
     var params = url.searchParams;
     const aspect = params.get("aspect");

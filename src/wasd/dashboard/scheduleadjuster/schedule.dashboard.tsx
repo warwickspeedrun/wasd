@@ -1,11 +1,11 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { Config, StreamState } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
-import Editable from 'common/components/editable';
+import Editable from '@/common/components/editable';
+import { Config, StreamState } from '@/types/schemas';
 
 function ScheduleAdjuster() {
 	const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });

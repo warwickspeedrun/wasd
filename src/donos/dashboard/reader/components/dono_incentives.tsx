@@ -1,5 +1,6 @@
-import { Polls, Rewards, Targets } from 'types/schemas/tiltify';
 import { useReplicant } from 'use-nodecg';
+
+import { Polls, Rewards, Targets } from '@/types/schemas/tiltify';
 
 import { truncate } from '../utils/index';
 

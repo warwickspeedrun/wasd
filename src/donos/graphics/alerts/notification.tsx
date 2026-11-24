@@ -1,6 +1,5 @@
-import { Donation } from 'types/schemas/tiltify';
-
-import { formatAmount } from '../../dashboard/reader/utils';
+import { formatAmount } from '@/donos/dashboard/reader/utils';
+import { Donation } from '@/types/schemas/tiltify';
 
 export function Notification({ dono }: { dono: Donation }) {
     return (

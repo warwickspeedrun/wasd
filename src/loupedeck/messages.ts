@@ -1,5 +1,5 @@
-import { createMessageListenersBundle } from '../common/messages';
-import { Login } from '../types/schemas/loupedeck';
+import { createMessageListenersBundle } from '@/common/messages';
+import { Login } from '@/types/schemas/loupedeck';
 
 export type ListenerTypes = {
     "connect": Partial<Login>,

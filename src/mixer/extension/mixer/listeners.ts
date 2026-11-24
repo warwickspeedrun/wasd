@@ -1,10 +1,11 @@
 
-import { Channels, Login, Muted, TechMuted } from 'types/schemas';
+import { F, I } from 'osc';
 
-import { getNodeCG, Replicant, sendError, sendSuccess, storeNodeCG } from '../../../common/utils';
+import { getNodeCG, Replicant, sendError, sendSuccess, storeNodeCG } from '@/common/utils';
+import { Channels, Login, Muted, TechMuted } from '@/types/schemas';
+
 import { listenTo } from '../../messages';
 import { getX32 } from './utils';
-import { F, I } from 'osc';
 
 const x32 = getX32();
 

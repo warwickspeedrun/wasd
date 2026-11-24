@@ -3,10 +3,11 @@ import './pool.scss';
 import { Droppable } from 'react-beautiful-dnd';
 import { ThreeDots } from 'react-bootstrap-icons';
 import Accordion from 'react-bootstrap/Accordion';
-import { Message, MsgRef, Pool } from 'types/schemas';
 
-import { DnDTransitionsList } from '../../../../common/components/dndlist';
-import Editable from '../../../../common/components/editable';
+import { DnDTransitionsList } from '@/common/components/dndlist';
+import Editable from '@/common/components/editable';
+import { Message, MsgRef, Pool } from '@/types/schemas';
+
 import { InsertHandle, QueueMsg } from './msgqueue';
 
 import type { PreludeInfo } from '../tickercontrol.dashboard';
@@ -23,7 +24,7 @@ function PoolTitle(props: PoolProps) {
     return (<h3 className="m-1 d-flex gap-2">
         <Editable text={pool.name} className="flex-grow-1"
             setText={(v) => pool.name = v} />
-        <Editable type="number" className='priority'
+        <Editable  className='priority'
             text={pool.priority.toString()} setText={v => pool.priority = Number(v)} />
     </h3>)
 }
@@ -88,7 +89,7 @@ export function PoolComp(props: PoolProps) {
                             <h2 className="accordion-header m-1 d-flex flex-grow-1 gap-2 me-3 justify-content-between" >
                                 {pid != "archive" ? <>
                                     <Editable text={pool.name} setText={(v) => pool.name = v} container={true} />
-                                    <Editable type="number" className='priority' text={pool.priority.toString()} setText={v => pool.priority = Number(v)} container={true} />
+                                    <Editable className='priority' text={pool.priority.toString()} setText={v => pool.priority = Number(v)} container={true} />
                                 </> : pool.name
                                 }
                             </h2>

@@ -1,7 +1,9 @@
-import { Donations, Donors, Milestones, Polls, Rewards, Schedule, Targets } from "types/schemas/tiltify";
-import type TiltifyClient from "..";
-import { getNodeCG } from "../../../../common/utils";
+import { getNodeCG } from '@/common/utils';
+import {
+    Donations, Donors, Milestones, Polls, Rewards, Schedule, Targets
+} from '@/types/schemas/tiltify';
 
+import type TiltifyClient from "..";
 export default class Campaign {
     parent: TiltifyClient;
 

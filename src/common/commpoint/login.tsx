@@ -1,17 +1,17 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { FormEvent, useRef } from 'react';
+import { FloatingLabel } from 'react-bootstrap';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { useReplicant } from 'use-nodecg';
 
+import { ListenersT } from '@/common/messages';
+import { Configschema } from '@/types/schemas';
 import NodeCG from '@nodecg/types';
 
-import { ListenersT } from '../../common/messages';
-import { Configschema } from '../../types/schemas';
 import { ConnStatus, Messages, ReplicantTypes } from './commpoint';
-import { FloatingLabel } from 'react-bootstrap';
 
 declare const nodecg: NodeCG.ClientAPI<Configschema>;
 
@@ -38,7 +38,7 @@ export function CreateCommPointConnect<
     R extends ReplicantTypes<S, L>,
     S extends { connected: ConnStatus; } = R["status"],
     L = R["login"]
->(namespace: string, listeners: ListenersT<M>, fields: { [key in keyof Partial<L>]-?: string }, defaultLogin: L, defaultStatus: S, ExtraStatus?: (props: { status: S }) => React.JSX.Element | undefined, transformLogin?: (login: Partial<L>) => void) {
+>(namespace: string, listeners: ListenersT<M>, fields: { [key in keyof Partial<L>]: string }, defaultLogin: L, defaultStatus: S, ExtraStatus?: (props: { status: S }) => React.JSX.Element | undefined, transformLogin?: (login: Partial<L>) => void) {
 
     function ConnectForm() {
         const [login,] = useReplicant<L>("login", defaultLogin, { namespace: namespace });
@@ -68,7 +68,7 @@ export function CreateCommPointConnect<
 
     function FormInput(props: { field: string, label: string, defaultValue: string, refs: React.MutableRefObject<{ [key: string]: HTMLInputElement }> }) {
         return <FloatingLabel className="flex-grow-1" controlId={props.field} label={props.label}>
-            <Form.Control ref={e => props.refs.current[props.field] = e!} defaultValue={props.defaultValue} />
+            <Form.Control ref={(e: HTMLInputElement) => props.refs.current[props.field] = e} defaultValue={props.defaultValue} />
         </FloatingLabel>
     }
 

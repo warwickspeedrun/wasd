@@ -1,7 +1,7 @@
 import { MessageCreateOptions, MessagePayload } from 'discord.js';
-import { Login } from 'types/schemas/discord';
 
-import { createMessageListenersBundle, createUnlistener } from '../common/messages';
+import { createMessageListenersBundle, createUnlistener } from '@/common/messages';
+import { Login } from '@/types/schemas/discord';
 
 export type ListenerTypes = {
     connect: Partial<Login>,

@@ -1,24 +1,25 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import './reader.graphic.css';
 
 import { useEffect, useState } from 'react';
+import { Button } from 'react-bootstrap';
+import { ExclamationTriangleFill, Search } from 'react-bootstrap-icons';
 import Container from 'react-bootstrap/Container';
-import { createRoot } from 'react-dom/client';
 import FormControl from 'react-bootstrap/FormControl';
+import { createRoot } from 'react-dom/client';
+import { useReplicant } from 'use-nodecg';
+
+import { CommPointStatus } from '@/common/commpoint/login';
+import { getNodeCG } from '@/common/utils';
+import { APPROVED } from '@/tiltify/extension/utils/mod';
+import { sendTo, sendToF } from '@/tiltify/messages';
+import { Status, Total } from '@/types/schemas/tiltify';
 
 import { AllDonations, DonorsComp, LiveDonations } from './components/donolists';
 import * as icons from './components/icons';
 import { Incentives } from './components/incentives';
 import { Settings, SettingsBasics, SortSettings, TabSetting } from './components/settings';
-import { ExclamationTriangleFill, Search } from 'react-bootstrap-icons';
-import { useReplicant } from 'use-nodecg';
-import { Status, Total } from 'types/schemas/tiltify';
 import { formatAmount } from './utils';
-import { getNodeCG } from 'common/utils';
-import { CommPointStatus } from 'common/commpoint/login';
-import { Button } from 'react-bootstrap';
-import { sendTo, sendToF } from "../../../tiltify/messages";
-import { APPROVED } from 'tiltify/extension/utils/mod';
 
 export const defaultSettings: SortSettings = { list: "live", sort: "time", dir: "dsc", show: ["unread", "approved", "undecided"], term: "" };
 

@@ -1,15 +1,14 @@
 import './people.scss';
 
 import clone from 'clone';
-import {
-    Category, Icon, People, PeopleBank, Person, Social, Socials
-} from 'types/schemas';
 import { useEffect, useState } from 'react';
 import { At } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/badge';
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
 import { useReplicant } from 'use-nodecg';
+
+import { Category, Icon, People, PeopleBank, Person, Social, Socials } from '@/types/schemas';
 
 import { FittingText } from './FittingText';
 

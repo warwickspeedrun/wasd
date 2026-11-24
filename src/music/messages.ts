@@ -1,5 +1,5 @@
-import { Login } from 'types/schemas/music';
-import { createMessageListenersBundle, } from '../common/messages';
+import { createMessageListenersBundle } from '@/common/messages';
+import { Login } from '@/types/schemas/music';
 
 export type ListenerTypes = {
     connect: Partial<Login>,

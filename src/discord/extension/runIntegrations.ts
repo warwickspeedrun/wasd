@@ -2,11 +2,11 @@ import {
     GuildScheduledEventCreateOptions, GuildScheduledEventEntityType,
     GuildScheduledEventPrivacyLevel, GuildScheduledEventStatus, TextChannel
 } from 'discord.js';
-import { Config, StreamState } from 'types/schemas/wasd';
 
-import {
-    getNodeCG, getSpeedControlUtil, Replicant, sendError, sendSuccess
-} from '../../common/utils';
+import { getNodeCG, getSpeedControlUtil, Replicant, sendError, sendSuccess } from '@/common/utils';
+import { formatRunPlayers } from '@/common/utils/formats';
+import { Config, StreamState } from '@/types/schemas/wasd';
+
 import { listenTo, sendTo } from '../messages';
 import { discord } from './index.extension';
 
@@ -37,7 +37,7 @@ sc.runDataActiveRun.on("change", async (newVal) => {
         let message = formats[Math.floor(Math.random() * formats.length)]
             .replace("%game%", newVal.game || "")
             .replace("%category%", newVal.category || "")
-            .replace("%players%", newVal.teams.map(t => t.players.map(p => p.name).join(" & ")).join(" vs. "));
+            .replace("%players%", formatRunPlayers(newVal));
 
         if (runStatus.eventID) {
             const event = (await discord.getGuild())?.scheduledEvents.cache.get(runStatus.eventID);
@@ -78,7 +78,7 @@ listenTo("updateEvents", async (_, ack) => {
         if (!run.category || run.category == "Setup") continue;
         try {
             const runStatus = events[run.id];
-            const players = run.teams.map(t => t.players.map(p => p.name).join(" & ")).join(" vs. ");
+            const players = formatRunPlayers(run);
             // Calculate adjusted time TODO: read off rundata - if active, make
             let baseTime = 1000 * (run.scheduledS || 0) + 1000 * 60 * (streamState.value.minsBehind || 0);
             discord.log.info("Adjusted start time is", new Date(baseTime));
@@ -181,8 +181,23 @@ sc.runDataActiveRun.on("change", async (newVal, oldVal) => {
     if (!oldVal || !oldVal.category || oldVal.category == "Setup") return;
     if (!(await discord.isConnected())) return;
 
-    const eventStatuses = discord.replicants.eventStatuses.value;
-    let runStatus = eventStatuses[oldVal.id] || {};
+    const events = discord.replicants.events.value;
+    let runStatus = events[oldVal.id] || {};
+
+    if (runStatus.eventID) {     // If discord event recorded, start it
+        discord.log.info("Ending event for", oldVal.game, runStatus.eventID);
+        await discord.setEventStatus(runStatus.eventID, GuildScheduledEventStatus.Completed);
+    }
+})
+
+// Delay events so they don't start until necessary
+sc.runDataActiveRun.on("change", async (newVal, oldVal) => {
+    if (!discord.replicants.status.value.startAndEndEvents) return;
+    if (!oldVal || !oldVal.category || oldVal.category == "Setup") return;
+    if (!(await discord.isConnected())) return;
+
+    const events = discord.replicants.events.value;
+    let runStatus = events[oldVal.id] || {};
 
     if (runStatus.eventID) {     // If discord event recorded, start it
         discord.log.info("Ending event for", oldVal.game, runStatus.eventID);

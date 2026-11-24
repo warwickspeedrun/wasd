@@ -1,11 +1,12 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { githubDarkTheme, JsonEditor } from 'json-edit-react';
 import { Suspense, useEffect, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { ReplicantList } from 'types/schemas';
+
+import { ReplicantList } from '@/types/schemas';
 
 import { RepEditor } from './codeeditor';
 import { useReplicant } from './useNodeCGCustom';

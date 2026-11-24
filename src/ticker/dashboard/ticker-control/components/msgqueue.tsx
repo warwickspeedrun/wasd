@@ -4,12 +4,13 @@ import { DraggableProvided } from 'react-beautiful-dnd';
 import { FastForward, GripVertical, Link45deg, Pen, XLg } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
-import { Message, MsgRef } from 'types/schemas';
 
-import add from '../../../../common/components/add.svg';
-import Editable from '../../../../common/components/editable';
+import add from '@/common/components/add.svg';
+import Editable from '@/common/components/editable';
+import { SafeMarkdown } from '@/common/utils/barmarkdown';
+import { Message, MsgRef } from '@/types/schemas';
+
 import { sendTo, sendToF } from '../../../messages';
-import { SafeMarkdown } from '../../../../common/utils/barmarkdown';
 
 interface MessageProps {
     id: MsgRef;

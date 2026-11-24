@@ -1,17 +1,21 @@
 import './slides.scss';
 
 import Markdown from 'markdown-to-jsx';
-import { useReplicant } from 'use-nodecg';
-import { findMilestones, MilestoneCard, PollCard, RewardCard, TargetCard } from 'donos/dashboard/reader/components/incentives';
-import { sortMapSingle } from 'donos/dashboard/reader/utils';
-import { Milestones, Polls, Rewards, Targets, Total } from 'types/schemas/tiltify';
 import React, { useEffect, useState } from 'react';
+import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
 import { RunData, RunDataArray } from 'speedcontrol-util/types/speedcontrol';
 import { RunDataActiveRunSurrounding } from 'speedcontrol-util/types/speedcontrol/schemas';
-import { CustomBreakText, StreamState } from 'types/schemas';
+import { useReplicant } from 'use-nodecg';
+
+import {
+    findMilestones, MilestoneCard, PollCard, RewardCard, TargetCard
+} from '@/donos/dashboard/reader/components/incentives';
+import { sortMapSingle } from '@/donos/dashboard/reader/utils';
+import { CustomBreakText, StreamState } from '@/types/schemas';
+import { Milestones, Polls, Rewards, Targets, Total } from '@/types/schemas/tiltify';
+
 import { RunCard } from './runcard';
-import ReactCSSTransitionReplace from 'react-css-transition-replace';
 
 interface PageArgs {
     total?: Total;

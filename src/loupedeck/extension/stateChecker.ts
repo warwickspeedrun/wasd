@@ -1,13 +1,14 @@
 import { log } from 'console';
 import { ValueOf } from 'ts-essentials';
 
-import { getNodeCG } from '../../common/utils';
-import { CellData, Condition } from '../../types/schemas/loupedeck';
+import { getNodeCG } from '@/common/utils';
+import { getRepValAt } from '@/loupedeck/common/jsonDeep';
+import { CellData, Condition } from '@/types/schemas/loupedeck';
+
 import { listenTo } from '../messages';
 import { loupedeck } from './index.extension';
 import { redrawIfNecessary, resetCache } from './redraw';
 import { getReplicant } from './utils';
-import { getRepValAt } from '../common/jsonDeep';
 
 import type NodeCG from '@nodecg/types';
 const nodecg = getNodeCG();

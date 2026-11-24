@@ -1,12 +1,13 @@
-import { APPROVED, CENSORED, ModStatus, UNDECIDED } from 'tiltify/extension/utils/mod';
 import Button from 'react-bootstrap/Button';
 import { useReplicant } from 'use-nodecg';
 
+import { APPROVED, CENSORED, ModStatus, UNDECIDED } from '@/tiltify/extension/utils/mod';
+import { sendTo } from '@/tiltify/messages';
+import { Donation, DonoSettings } from '@/types/schemas';
+import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
+
 import { DonoProp } from '../utils';
 import * as icons from './icons';
-import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
-import { DonoSettings, Donation } from 'types/schemas';
-import { sendTo } from '../../../../tiltify/messages';
 
 function changeModStatus(dono: Donation, to: ModStatus | boolean, property: "modstatus" | "read" = "modstatus") {
     return () => {

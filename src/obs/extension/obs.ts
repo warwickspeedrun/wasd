@@ -1,17 +1,17 @@
 import fsPromises from 'fs/promises';
 import OBSWebSocket, { OBSRequestTypes } from 'obs-websocket-js';
 import path from 'path';
-import {
-    Login, ObsScene, ObsSource, PreviewScene, ProgramScene, SceneList, Status
-} from 'types/schemas/obs';
 
-import NodeCG from '@nodecg/types';
-
-import { CommPoint } from '../../common/commpoint/commpoint';
+import { CommPoint } from '@/common/commpoint/commpoint';
 import {
     BundleReplicant, getNodeCG, getSpeedControlUtil, sendError, sendSuccess
-} from '../../common/utils';
-import { formatRunPlayers } from '../../common/utils/formats';
+} from '@/common/utils';
+import { formatRunPlayers } from '@/common/utils/formats';
+import {
+    Login, ObsScene, ObsSource, PreviewScene, ProgramScene, SceneList, Status
+} from '@/types/schemas/obs';
+import NodeCG from '@nodecg/types';
+
 import listeners, { ListenerTypes, listenTo, sendTo } from '../messages';
 
 export type Replicants = {

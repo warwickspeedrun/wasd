@@ -1,8 +1,9 @@
 import { EventEmitter } from 'events';
 
-import { getNodeCG } from '../../common/utils';
+import { getNodeCG } from '@/common/utils';
+
 import { listenTo } from '../messages';
-import { countdown } from '../extension/replicants';
+import { countdown } from './replicants';
 
 const nodecg = getNodeCG();
 const log = new nodecg.Logger("count");

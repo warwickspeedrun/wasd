@@ -1,10 +1,11 @@
+import '@/common/uwcs-bootstrap.css';
+
 import { createRoot } from 'react-dom/client';
-import '../../../common/uwcs-bootstrap.css';
 
-import { CreateCommPointConnect } from '../../../common/commpoint/login';
-import type { Replicants } from "../../extension/discord";
-import listeners, { ListenerTypes } from '../../messages';
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import listeners, { ListenerTypes } from '@/discord/messages';
 
+import type { Replicants } from "@/discord/extension/discord";
 
 const ControlForm = CreateCommPointConnect<ListenerTypes, Replicants>("discord", listeners, {
 	appID: "Discord App ID",

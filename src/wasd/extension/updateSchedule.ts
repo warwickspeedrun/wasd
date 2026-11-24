@@ -1,5 +1,7 @@
-import { getNodeCG, getSpeedControlUtil } from '../../common/utils';
+import { getNodeCG, getSpeedControlUtil } from '@/common/utils';
+
 import { config, streamState } from './replicants';
+
 const nodecg = getNodeCG();
 
 

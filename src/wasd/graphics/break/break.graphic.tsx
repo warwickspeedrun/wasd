@@ -1,19 +1,19 @@
-import '../../../common/uwcs-bootstrap.css';
-import "../assets/graphic.scss";
+import '@/common/uwcs-bootstrap.css';
+import '../assets/graphic.scss';
 import './break.scss';
 import '../overlay/overlay.graphic.scss';
-import '../../../common/custom.d';
+import '@/common/custom.d';
 
 import { createRoot } from 'react-dom/client';
-
-import { CountdownComp } from './components/countdown';
-import { Slides } from './components/slides';
-import { CurrentSong } from '../../../music/dashboard/song';
-import { CustomBreakText } from '../../../types/schemas';
 import { useReplicant } from 'use-nodecg';
 
+import { CustomBreakText } from '@/types/schemas';
+
+import { CurrentSong } from '../../../music/dashboard/song';
 import SpecialEffect from '../assets/specialeffect-dark.png';
 import WASDKeys from '../assets/wasd-keys.svg';
+import { CountdownComp } from './components/countdown';
+import { Slides } from './components/slides';
 
 function VR() {
     return <div style={{ height: "100%", width: "var(--bw)", backgroundColor: "var(--bs-heading-color)" }} />

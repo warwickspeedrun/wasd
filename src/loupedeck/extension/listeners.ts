@@ -1,10 +1,11 @@
-import { sendError, sendSuccess } from '../../common/utils';
+import { sendError, sendSuccess } from '@/common/utils';
+import { getX32 } from '@/mixer/extension/mixer/utils';
+import { Screen } from '@/types/schemas/loupedeck';
+
 import { listenTo, sendTo } from '../messages';
 import { Action, doInteraction } from './actions';
 import { loupedeck } from './index.extension';
 import { getCellStateData } from './utils';
-import { Screen } from '../../types/schemas/loupedeck';
-import { getX32 } from '../../mixer/extension/mixer/utils';
 
 listenTo("setPage", (page, ack) => {
     if (page in loupedeck.replicants.display.value.pages) {

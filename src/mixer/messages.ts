@@ -1,6 +1,9 @@
-import { Login } from 'types/schemas/mixer';
-import { createMessageListeners, createMessageListenersBundle, createUnlistener } from '../common/messages';
 import { OscMessage } from 'osc';
+
+import {
+    createMessageListeners, createMessageListenersBundle, createUnlistener
+} from '@/common/messages';
+import { Login } from '@/types/schemas/mixer';
 
 export type ListenerTypes = {
     connect: Partial<Login>,

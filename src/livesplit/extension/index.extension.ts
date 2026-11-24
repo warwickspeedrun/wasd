@@ -1,6 +1,6 @@
-import { Splits, Times } from 'types/schemas/livesplit';
+import { getNodeCG, getSpeedControlUtil, sendError } from '@/common/utils';
+import { Splits, Times } from '@/types/schemas/livesplit';
 
-import { getNodeCG, getSpeedControlUtil, sendError } from '../../common/utils';
 import { listenTo } from '../messages';
 import { splits } from './replicants';
 

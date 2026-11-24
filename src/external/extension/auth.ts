@@ -2,9 +2,8 @@ import cookie from 'cookie';
 import http from 'http';
 import path from 'path';
 
+import { getNodeCG } from '@/common/utils';
 import { databaseAdapter } from '@nodecg/database-adapter-sqlite-legacy';
-
-import { getNodeCG } from '../../common/utils';
 
 const log = new (getNodeCG().Logger)("ext-auth");
 

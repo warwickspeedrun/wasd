@@ -1,4 +1,4 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { klona } from 'klona';
 import { createRef, useEffect, useState } from 'react';
@@ -7,15 +7,15 @@ import { ArrowCounterclockwise, Pause, Play, PlusLg, Trash } from 'react-bootstr
 import Accordion from 'react-bootstrap/Accordion';
 import Button from 'react-bootstrap/Button';
 import { createRoot } from 'react-dom/client';
-import { Configschema } from "types/schemas";
-import { Bank, Current, MsgRef, Pools, Queue } from 'types/schemas/ticker';
 import { useReplicant } from 'use-nodecg';
 
+import { SafeMarkdown } from '@/common/utils/barmarkdown';
+import { Configschema } from '@/types/schemas';
+import { Bank, Current, MsgRef, Pools, Queue } from '@/types/schemas/ticker';
 import NodeCG from '@nodecg/types';
 
 import { sendTo, sendToF } from '../../messages';
 import { PoolComp } from './components/msgpool';
-import { SafeMarkdown } from '../../../common/utils/barmarkdown';
 
 declare const nodecg: NodeCG.ClientAPI<Configschema>;
 

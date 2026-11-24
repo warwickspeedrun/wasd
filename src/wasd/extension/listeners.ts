@@ -1,12 +1,13 @@
 import clone from 'clone';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { SceneData } from 'types/schemas';
-
-import { config, sceneData } from './replicants';
-import { getNodeCG, getSpeedControlUtil } from '../../common/utils';
-import { listenTo } from '../messages';
 import { TwitchAPIData } from 'speedcontrol-util/types/speedcontrol/schemas';
+
+import { getNodeCG, getSpeedControlUtil } from '@/common/utils';
+import { SceneData } from '@/types/schemas';
+
 import { obs } from '../../obs/extension/index.extension';
+import { listenTo } from '../messages';
+import { config, sceneData } from './replicants';
 
 function checkRun(run: RunData, assigned: SceneData) {
     const runSceneName = run.customData["scene"];

@@ -1,17 +1,19 @@
 import Canvas from 'canvas';
+import fs from 'fs';
 import drawText, { DrawOptions } from 'node-canvas-text';
 import opentype from 'opentype.js';
-import fs from "fs";
 
+import { CommPoint } from '@/common/commpoint/commpoint';
+import { addExitTask } from '@/common/exit-hooks';
+import { BundleReplicant, sendError, sendSuccess } from '@/common/utils';
+import {
+    CellData, Display, Graphic, Images, Login, Page, Screen, Status
+} from '@/types/schemas/loupedeck';
 import {
     listLoupedecks, LoupedeckBufferFormat, LoupedeckControlInfo, LoupedeckControlType,
     LoupedeckDevice, LoupedeckTouchEventData, openLoupedeck
 } from '@ericthelemur/node';
 
-import { CommPoint } from '../../common/commpoint/commpoint';
-import { addExitTask } from '../../common/exit-hooks';
-import { BundleReplicant, sendError, sendSuccess } from '../../common/utils';
-import { CellData, Display, Graphic, Images, Login, Page, Screen, Status } from '../../types/schemas/loupedeck';
 import listeners, { ListenerTypes, listenTo, sendTo } from '../messages';
 
 let titleFont: opentype.Font | null = null;

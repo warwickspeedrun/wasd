@@ -1,11 +1,13 @@
-import { Request, Response, Router } from "express";
-import localtunnel from "localtunnel";
-import { CommPoint } from "../../common/commpoint/commpoint";
-import { buildSchemaPath, BundleReplicant } from "../../common/utils";
-import { WebhookLogin, WebhookStatus } from "../../types/schemas/tiltify";
-import { webhookListeners, WebhookListenerTypes } from "../messages";
-import TiltifyClient from "./api-client";
-import { Tiltify } from "./tiltify";
+import { Request, Response, Router } from 'express';
+import localtunnel from 'localtunnel';
+
+import { WebhookLogin, WebhookStatus } from '@/types/schemas/tiltify';
+
+import { CommPoint } from '../../common/commpoint/commpoint';
+import { buildSchemaPath, BundleReplicant } from '../../common/utils';
+import { webhookListeners, WebhookListenerTypes } from '../messages';
+import TiltifyClient from './api-client';
+import { Tiltify } from './tiltify';
 
 export type WebhookReplicants = {
     status: WebhookStatus,

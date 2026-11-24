@@ -1,7 +1,6 @@
-import '../../../common/uwcs-bootstrap.css';
-import '../../dashboard/mixer-control/mixer.scss';
+import '@/common/uwcs-bootstrap.css';
+import '@/mixer/dashboard/mixer-control/mixer.scss';
 
-import { getNodeCG } from 'common/utils';
 import Cookies from 'js-cookie';
 import { useEffect, useState } from 'react';
 import { InputGroup } from 'react-bootstrap';
@@ -11,11 +10,13 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
 import { RunDataActiveRun, RunDataTeam, Timer } from 'speedcontrol-util/types/speedcontrol';
-import { Channels, Muted, Status, TechMuted } from 'types/schemas/mixer';
 import { useReplicant } from 'use-nodecg';
 
-import { CommPointStatus } from '../../../common/commpoint/login';
-import { formatTeamName } from '../../../common/utils/formats';
+import { CommPointStatus } from '@/common/commpoint/login';
+import { getNodeCG } from '@/common/utils';
+import { formatTeamName } from '@/common/utils/formats';
+import { Channels, Muted, Status, TechMuted } from '@/types/schemas/mixer';
+
 import { sendTo, sendToF } from '../../messages';
 
 function fetchFromParams() {

@@ -1,8 +1,10 @@
-import { msToApproxTimeString, msToTimeString } from '../../../../countdown/utils';
 import './countdown.scss';
 
-import { Countdown, CountdownText } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
+
+import { Countdown, CountdownText } from '@/types/schemas';
+
+import { msToApproxTimeString, msToTimeString } from '../../../../countdown/utils';
 
 export function CountdownComp() {
     const [countdown,] = useReplicant<Countdown>("countdown", { "value": 0, "state": "paused" });

@@ -1,5 +1,6 @@
 import Card from 'react-bootstrap/Card';
-import { tripleState } from 'tiltify/extension/utils/mod';
+
+import { tripleState } from '@/tiltify/extension/utils/mod';
 
 import { dateFormat, DonoProp, formatAmount, timeFormat } from '../utils';
 import { Buttons } from './buttons';

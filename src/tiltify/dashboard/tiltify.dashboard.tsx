@@ -1,15 +1,16 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
-import { createRoot } from 'react-dom/client';
-
-import { CreateCommPointConnect } from '../../common/commpoint/login';
-import listeners, { webhookListeners } from '../messages';
-import type { Replicants } from '../extension/tiltify';
-import { WebhookReplicants } from 'tiltify/extension/webhook';
-import { useReplicant } from 'use-nodecg';
-import { WebhookLogin, WebhookStatus } from 'types/schemas/tiltify';
 import Form from 'react-bootstrap/Form';
+import { createRoot } from 'react-dom/client';
+import { useReplicant } from 'use-nodecg';
 
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { WebhookReplicants } from '@/tiltify/extension/webhook';
+import { WebhookLogin, WebhookStatus } from '@/types/schemas/tiltify';
+
+import listeners, { webhookListeners } from '../messages';
+
+import type { Replicants } from '../extension/tiltify';
 const root = createRoot(document.getElementById('root')!);
 
 const ControlForm = CreateCommPointConnect("tiltify", listeners, {

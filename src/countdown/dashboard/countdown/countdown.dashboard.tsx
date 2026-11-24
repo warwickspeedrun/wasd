@@ -1,8 +1,8 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import {
-	ArrowCounterclockwise, PauseFill, PenFill, PlayFill, SendFill
+    ArrowCounterclockwise, PauseFill, PenFill, PlayFill, SendFill
 } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
@@ -11,14 +11,14 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Modal from 'react-bootstrap/Modal';
 import { createRoot } from 'react-dom/client';
-import { Configschema, Countdown, CountdownText } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
+import Editable from '@/common/components/editable';
+import { sendTo } from '@/countdown/messages';
+import { Configschema, Countdown, CountdownText } from '@/types/schemas';
 import NodeCG from '@nodecg/types';
 
-import Editable from '../../../common/components/editable';
-import { sendTo } from '../../messages';
-import { msToTimeString } from 'countdown/utils';
+import { msToTimeString } from '../../utils';
 
 declare const nodecg: NodeCG.ClientAPI<Configschema>;
 

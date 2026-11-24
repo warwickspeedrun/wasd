@@ -1,11 +1,10 @@
-import '../../../common/uwcs-bootstrap.css';
-import "../assets/graphic.scss";
+import '@/common/uwcs-bootstrap.css';
+import '../assets/graphic.scss';
 import '../overlay/overlay.graphic.scss';
 import './comms.scss';
 
 import { CSSProperties, PropsWithChildren } from 'react';
 import { createRoot } from 'react-dom/client';
-
 import { RunDataArray } from 'speedcontrol-util/types/speedcontrol';
 import { RunDataActiveRunSurrounding } from 'speedcontrol-util/types/speedcontrol/schemas';
 import { useReplicant } from 'use-nodecg';
@@ -13,7 +12,6 @@ import { useReplicant } from 'use-nodecg';
 import { RunCard } from '../break/components/runcard';
 import { Slides, UpNext } from '../break/components/slides';
 import { Camera, SceneInfoContext } from '../overlay/components/cam';
-
 
 function CurrentRun({ className }: { className?: string }) {
     const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });

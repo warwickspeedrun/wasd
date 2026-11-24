@@ -7,11 +7,12 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Modal from 'react-bootstrap/Modal';
-import { Icon, Person, Social, Socials } from 'types/schemas';
 import { useReplicant } from 'use-nodecg';
 
-import { DnDTransitionsList, InsertHandle } from '../../../common/components/dndlist';
-import Editable from '../../../common/components/editable';
+import { DnDTransitionsList, InsertHandle } from '@/common/components/dndlist';
+import Editable from '@/common/components/editable';
+import { Icon, Person, Social, Socials } from '@/types/schemas';
+
 import { sendTo } from '../../messages';
 
 export function SocialIcon({ icon }: { icon: Icon }) {

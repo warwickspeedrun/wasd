@@ -2,10 +2,11 @@ import {
     Client, Events, GatewayIntentBits, GuildScheduledEventCreateOptions, GuildScheduledEventManager,
     GuildScheduledEventStatus, MessageCreateOptions, MessagePayload, REST, Routes, TextChannel
 } from 'discord.js';
-import { Events as EventsRep, Login, Status } from 'types/schemas/discord';
 
-import { CommPoint } from '../../common/commpoint/commpoint';
-import { AllUndef, NoUndef } from '../../common/utils';
+import { CommPoint } from '@/common/commpoint/commpoint';
+import { AllUndef, NoUndef } from '@/common/utils';
+import { Events as EventsRep, Login, Status } from '@/types/schemas/discord';
+
 import listeners, { ListenerTypes, listenTo } from '../messages';
 
 const replicants = {

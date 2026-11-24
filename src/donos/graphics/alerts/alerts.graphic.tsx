@@ -1,15 +1,15 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import 'react-toastify/dist/ReactToastify.css';
 import './alerts.graphic.css';
 
 import { createRoot } from 'react-dom/client';
 import { toast, ToastContainer } from 'react-toastify';
 
+import { listenTo, sendTo } from '@/tiltify/messages';
+import { Donation } from '@/types/schemas/tiltify';
 import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
 
 import { Notification } from './notification';
-import { listenTo, sendTo } from '../../../tiltify/messages';
-import { Donation } from 'types/schemas/tiltify';
 
 declare var nodecg: NodeCGAPIClient;
 

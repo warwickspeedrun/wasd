@@ -1,13 +1,18 @@
-import NodeCG from "@nodecg/types";
-import clone from "clone";
-import diff from "microdiff";
-import { CommPoint } from "../../common/commpoint/commpoint";
-import { AllNulls, NoNulls, sendError, sendSuccess } from "../../common/utils";
-import { Alldonations, Campaign, Donation, Donations, Donors, Login, Milestones, Polls, Rewards, Schedule, Status, Targets, Total } from "../../types/schemas/tiltify";
-import listeners, { ListenerTypes, webhookListeners } from "../messages";
-import TiltifyClient from "./api-client";
-import { APPROVED, UNDECIDED } from "./utils/mod";
-import { WebhookCommPoint } from "./webhook";
+import clone from 'clone';
+import diff from 'microdiff';
+
+import {
+    Alldonations, Campaign, Donation, Donations, Donors, Login, Milestones, Polls, Rewards,
+    Schedule, Status, Targets, Total
+} from '@/types/schemas/tiltify';
+import NodeCG from '@nodecg/types';
+
+import { CommPoint } from '../../common/commpoint/commpoint';
+import { AllNulls, NoNulls, sendError, sendSuccess } from '../../common/utils';
+import listeners, { ListenerTypes, webhookListeners } from '../messages';
+import TiltifyClient from './api-client';
+import { APPROVED, UNDECIDED } from './utils/mod';
+import { WebhookCommPoint } from './webhook';
 
 const replicants = {
     status: null as null | Status,

@@ -1,6 +1,7 @@
 import clone from 'clone';
 
-import { Graphic } from '../../types/schemas/loupedeck';
+import { Graphic } from '@/types/schemas/loupedeck';
+
 import { loupedeck } from './index.extension';
 
 let currentGraphics: (Graphic | null)[] = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];

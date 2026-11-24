@@ -1,7 +1,6 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 import './obscontrol.scss';
 
-import { CreateCommPointConnect } from 'common/commpoint/login';
 import { RecordFill, Wifi } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
@@ -9,8 +8,10 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Stack from 'react-bootstrap/Stack';
 import { createRoot } from 'react-dom/client';
-import { PreviewScene, ProgramScene, SceneList, Status } from 'types/schemas/obs';
 import { useReplicant } from 'use-nodecg';
+
+import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { PreviewScene, ProgramScene, SceneList, Status } from '@/types/schemas/obs';
 
 import { Replicants } from '../../extension/obs';
 import listeners, { ListenerTypes, sendTo, sendToF } from '../../messages';

@@ -1,4 +1,4 @@
-import '../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { Card } from 'react-bootstrap';
 import { createRoot } from 'react-dom/client';
