@@ -139,6 +139,13 @@
         "headerColor": "#FF0000"
       },
       {
+        "name": "sceneinfo",
+        "title": "Scene Settings",
+        "width": 3,
+        "file": "wasd/dashboard/sceneinfo/sceneinfo.dashboard.html",
+        "headerColor": "#FF0000"
+      },
+      {
         "name": "editor",
         "title": "Replicant Editor",
         "width": 4,
