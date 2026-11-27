@@ -1,4 +1,4 @@
-import '../reader.graphic.css';
+import '../reader.dashboard.css';
 
 import { useState } from 'react';
 import { BarChartFill, FlagFill, StarFill } from 'react-bootstrap-icons';

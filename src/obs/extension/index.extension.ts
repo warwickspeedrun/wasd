@@ -1,5 +1,3 @@
-import { getNodeCG, getSpeedControlUtil } from '@/common/utils';
-
 import { sendTo } from '../messages';
 import { OBSCommPoint } from './obs';
 

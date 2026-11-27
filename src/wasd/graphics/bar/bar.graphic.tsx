@@ -1,7 +1,7 @@
 import '@/common/uwcs-bootstrap.css';
 import '../assets/graphic.scss';
 import './bar.scss';
-import '@/common/custom.d';
+import '@/common/custom.d.ts';
 
 import Markdown from 'markdown-to-jsx';
 import { useEffect, useState } from 'react';

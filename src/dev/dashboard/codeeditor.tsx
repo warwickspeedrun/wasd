@@ -1,12 +1,8 @@
-import { TextEditorProps } from 'json-edit-react';
-import React from 'react';
+import { githubDarkTheme, JsonEditor, TextEditorProps } from 'json-edit-react';
+import React, { Suspense } from 'react';
 
 import { json } from '@codemirror/lang-json';
 import CodeMirror from '@uiw/react-codemirror';
-
-import { githubDarkTheme, JsonEditor } from 'json-edit-react';
-import { Suspense } from 'react';
-
 
 export function RepEditor<T>(props: { data: T, setData: (newVal: T) => any, validate?: (newData: any) => any }) {
     return <JsonEditor
@@ -35,7 +31,7 @@ export function RepEditor<T>(props: { data: T, setData: (newVal: T) => any, vali
             (p) => (
                 <Suspense
                     fallback={
-                        <div className="loading" style={{ height: `${getLineHeight(props.data)}lh` }}>
+                        <div className="load   ing" style={{ height: `${getLineHeight(props.data)}lh` }}>
                             Loading code editor...
                         </div>
                     }
@@ -50,11 +46,11 @@ export function RepEditor<T>(props: { data: T, setData: (newVal: T) => any, vali
 const getLineHeight = (data: any) => JSON.stringify(data, null, 2).split('\n').length
 
 
-export const CodeEditor: React.FC<TextEditorProps> = ({
+export function CodeEditor({
     value,
     onChange,
     onKeyDown
-}) => {
+}: TextEditorProps) {
     return (
         <CodeMirror
             value={value}

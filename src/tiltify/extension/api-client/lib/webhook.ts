@@ -1,7 +1,6 @@
-import { NextFunction, Router } from 'express';
-import { Request, Response } from 'express-serve-static-core';
+import { NextFunction, Request, Response, Router } from 'express';
+import localtunnel from 'localtunnel';
 import { createHmac } from 'node:crypto';
-import localtunnel from "localtunnel";
 
 import type TiltifyClient from "..";
 

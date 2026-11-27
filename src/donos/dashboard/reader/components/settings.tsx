@@ -1,11 +1,11 @@
+import { ArrowCounterclockwise, GearFill, MoonFill } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import Nav from 'react-bootstrap/Nav';
 import ToggleButton from 'react-bootstrap/ToggleButton';
 import ToggleButtonGroup from 'react-bootstrap/ToggleButtonGroup';
 
-import { defaultSettings } from '../reader.graphic';
+import { defaultSettings } from '../reader.dashboard';
 import * as icons from './icons';
-import { ArrowCounterclockwise, GearFill, MoonFill } from 'react-bootstrap-icons';
 
 export interface SortSettings {
     list: string;

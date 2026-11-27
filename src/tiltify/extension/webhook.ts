@@ -1,4 +1,4 @@
-import { Request, Response, Router } from 'express';
+import { Request, Response } from 'express';
 import localtunnel from 'localtunnel';
 
 import { WebhookLogin, WebhookStatus } from '@/types/schemas/tiltify';
@@ -34,12 +34,12 @@ export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, WebhookRep
         this.client = client;
 
         // Create recieving endpoint for webhook
-        const app: Router = this.nodecg.Router();
+        const app = this.nodecg.Router();
         app.post('/tiltify/webhook', client.Webhook.validateSignature.bind(client.Webhook), (req: Request, res: Response) => {
             this.processWebhook(req, res);
         });
         app.post('/tiltify/test', (req: Request, res: Response) => { res.sendStatus(200) });
-        this.nodecg.mount(app);
+        this.nodecg.mount(app as any);
     }
 
     processWebhook(req: Request, res: Response) {

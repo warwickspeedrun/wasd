@@ -1,32 +1,60 @@
 {
 	"compilerOptions": {
-		// Required for parcel
-		"isolatedModules": true,
-		"jsx": "preserve",
-		// Output related
-		"target": "es2021",
-		"module": "esnext",
-		// Module resolution
+		"module": "ES2022",
+		"target": "ES2022",
 		"moduleResolution": "bundler",
-		"esModuleInterop": true,
-		"resolveJsonModule": true,
-		// Type checking
-		"strict": true,
-		// Extra output
-		"declaration": true,
-		"declarationMap": true,
+		"lib": ["ES2022"],
+		"types": [],
+		"jsx": "react-jsx",
+
 		"sourceMap": true,
-		"inlineSourceMap": false,
-		"rootDir": "./src",
-		"lib": [
-			"esnext"
-		],
+		"importHelpers": true,
+		"resolveJsonModule": true,
+
+		"strict": true,
+		// "noUnusedLocals": true,
+		// "noUnusedParameters": true,
+		// "noImplicitReturns": true,
+		// "noFallthroughCasesInSwitch": true,
+		// "noUncheckedIndexedAccess": true,
+		// "noImplicitOverride": false, // TODO: enable this
+		// "noPropertyAccessFromIndexSignature": true,
+		// "skipLibCheck": true,
+		// "forceConsistentCasingInFileNames": true,
+		"isolatedModules": true,
 		"paths": {
 			"@/*": ["./src/*"]
 		}
-	},
-	"include": [
-		"./src/**/*.ts",
-		"./src/**/*.tsx"
-	]
+	}
+
+	// "compilerOptions": {
+	// 	// Required for parcel
+	// 	"isolatedModules": true,
+	// 	"jsx": "preserve",
+	// 	// Output related
+	// 	"target": "es2021",
+	// 	"module": "esnext",
+	// 	// Module resolution
+	// 	"moduleResolution": "bundler",
+	// 	"esModuleInterop": true,
+	// 	"resolveJsonModule": true,
+	// 	// Type checking
+	// 	"strict": true,
+	// 	// Extra output
+	// 	"declaration": true,
+	// 	"declarationMap": true,
+	// 	"sourceMap": true,
+	// 	"inlineSourceMap": false,
+	// 	"rootDir": "./src",
+	// 	"lib": [
+	// 		"esnext"
+	// 	],
+	// 	"paths": {
+	// 		"@/*": ["./src/*"]
+	// 	}
+	// },
+	// "include": [
+	// 	"./src/**/*.ts",
+	// 	"./src/**/*.tsx"
+	// ]
 }

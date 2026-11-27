@@ -1,7 +1,6 @@
 import '@/common/uwcs-bootstrap.css';
 
-import { githubDarkTheme, JsonEditor } from 'json-edit-react';
-import { Suspense, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
@@ -31,7 +30,7 @@ export function EditConsole() {
             if (response) {
                 if (response.includes(".")) {
                     const [bundle, replicant] = response.split(".");
-                    setCurRepVal({ "name": "custom", "replicant": replicant, "bundle": bundle });
+                    setCurRepVal({ "name": "custom", "replicant": replicant!, "bundle": bundle! });
                 } else {
                     setCurRepVal({ "name": "custom", "replicant": response });
                 }

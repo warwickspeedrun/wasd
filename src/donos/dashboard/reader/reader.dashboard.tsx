@@ -1,5 +1,5 @@
 import '@/common/uwcs-bootstrap.css';
-import './reader.graphic.css';
+import './reader.dashboard.css';
 
 import { useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
@@ -10,7 +10,6 @@ import { createRoot } from 'react-dom/client';
 import { useReplicant } from 'use-nodecg';
 
 import { CommPointStatus } from '@/common/commpoint/login';
-import { getNodeCG } from '@/common/utils';
 import { APPROVED } from '@/tiltify/extension/utils/mod';
 import { sendTo, sendToF } from '@/tiltify/messages';
 import { Status, Total } from '@/types/schemas/tiltify';

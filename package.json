@@ -8,6 +8,12 @@
     "email": "owenconnors1@gmail.com",
     "url": ""
   },
+  "type": "module",
+  "imports": {
+    "@\\*": [
+      "./src/*"
+    ]
+  },
   "nodecg": {
     "compatibleRange": "^2.0.0",
     "bundleDependencies": {
@@ -39,14 +45,14 @@
       {
         "name": "dono-reader",
         "title": "Donation Reader",
-        "file": "donos/dashboard/reader/reader.graphic.html",
+        "file": "donos/dashboard/reader/reader.dashboard.html",
         "fullbleed": true,
         "headerColor": "#525F78"
       },
       {
         "name": "dono-small",
         "title": "Donation List",
-        "file": "donos/dashboard/reader/readersmall.graphic.html",
+        "file": "donos/dashboard/reader/readersmall.dashboard.html",
         "width": 3,
         "headerColor": "#525F78"
       },
@@ -244,6 +250,8 @@
     "@parcel/validator-typescript": "^2.12.0",
     "@types/js-cookie": "^3.0.6",
     "@uiw/react-codemirror": "^4.25.3",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@vitejs/plugin-react-swc": "^4.3.3",
     "canvas": "^3.2.0",
     "chalk": "5.3.0",
     "clone": "^2.1.2",
@@ -252,6 +260,7 @@
     "fs-extra": "11.2.0",
     "get-current-line": "^7.4.0",
     "http-proxy": "^1.18.1",
+    "jedison": "^1.32.0",
     "js-cookie": "^3.0.5",
     "json-edit-react": "^1.29.0",
     "json-schema-defaults": "0.4.0",
@@ -282,7 +291,8 @@
     "speedcontrol-util": "^0.6.1",
     "tiny-typed-emitter": "2.1.0",
     "ts-node": "^10.9.1",
-    "use-nodecg": "github:ericthelemur/use-nodecg"
+    "use-nodecg": "github:ericthelemur/use-nodecg",
+    "vite-plugin-require": "^1.4.0"
   },
   "devDependencies": {
     "@nodecg/types": "^2.0.0",
@@ -292,7 +302,7 @@
     "@types/node": "^22.9.0",
     "@types/node-canvas-text": "^1.0.3",
     "@types/obs-studio": "^2.17.2",
-    "@types/react": "18.3.12",
+    "@types/react": "18.3.32",
     "@types/react-beautiful-dnd": "13.1.8",
     "@types/react-css-transition-replace": "^2.1.7",
     "@types/react-dom": "18.3.1",
@@ -301,8 +311,16 @@
     "cross-env": "*",
     "glob": "^11.0.0",
     "nodemon": "*",
+    "rollup-plugin-esbuild": "^6.2.1",
+    "rollup-plugin-node-externals": "^8.1.2",
     "source-map-support": "^0.5.21",
-    "typescript": "^5.1.3"
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.1.3",
+    "vite": "^8.3.8",
+    "vite-tsconfig-paths": "^6.1.1"
+  },
+  "overrides": {
+    "@types/react": "18.3.32"
   },
   "license": "MIT",
   "@parcel/bundler-default": {

@@ -2,24 +2,24 @@
 import type NodeCG from '@nodecg/types';
 import { storeNodeCG } from './common/utils';
 
-module.exports = function (nodecg: NodeCG.ServerAPI) {
+export default async function (nodecg: NodeCG.ServerAPI) {
     storeNodeCG(nodecg);
     require("./common/exit-hooks");
 
-    require("./tiltify/extension/index.extension");
-    require("./countdown/extension/index.extension");
-    require("./dev/extension/index.extension");
-    require("./discord/extension/index.extension");
-    require("./donos/extension/index.extension");
-    require("./loupedeck/extension/index.extension");
-    require("./mixer/extension/index.extension");
-    require("./music/extension/index.extension");
-    require("./obs/extension/index.extension");
-    require("./people/extension/index.extension");
-    require("./ticker/extension/index.extension");
-    require("./wasd/extension/index.extension");
-    require("./external/extension/index.extension");
-    require("./livesplit/extension/index.extension");
+    await import("./tiltify/extension/index.extension");
+    await import("./countdown/extension/index.extension");
+    await import("./dev/extension/index.extension");
+    await import("./discord/extension/index.extension");
+    await import("./donos/extension/index.extension");
+    await import("./loupedeck/extension/index.extension");
+    await import("./mixer/extension/index.extension");
+    await import("./music/extension/index.extension");
+    await import("./obs/extension/index.extension");
+    await import("./people/extension/index.extension");
+    await import("./ticker/extension/index.extension");
+    await import("./wasd/extension/index.extension");
+    await import("./external/extension/index.extension");
+    await import("./livesplit/extension/index.extension");
 };
 
 // process.on("beforeExit", () => {
