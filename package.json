@@ -225,7 +225,7 @@
   },
   "scripts": {
     "start": "node -r source-map-support/register --trace-uncaught --unhandled-rejections none .\\node_modules\\nodecg\\index.js",
-    "build": "node scripts/build.mjs",
+    "build": "vite build",
     "watch": "npm run build -- --watch --browser",
     "clean": "npm run build -- --clean-only",
     "types": "node scripts/types.mjs",

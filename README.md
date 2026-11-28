@@ -1,6 +1,6 @@
-# WASD 2026 Livestream Graphics
+# WASD 2027 Livestream Graphics
 
-The main repository for the graphics for WASD 2024-26. This has been completely rewritten to use Typescript, React and NodeCG 2.
+The main repository for the graphics for WASD 2024-27. This has been completely rewritten to use Typescript, React and NodeCG 2.
 
 ## Installation
 
@@ -41,6 +41,7 @@ npm run build
 # npm run watch rebuilds the browser files (dashboard & graphics)
 # See scripts/build.mjs for all arguments
 ```
+TODO only full build works atm (will migrate others to vite at some point)
 
 6. Run NodeCG:
 ```sh
