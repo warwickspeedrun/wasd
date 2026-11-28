@@ -2,6 +2,16 @@
 <html lang="en" data-bs-theme="dark">
 
 <head>
+	<script>
+        function dark() {
+            var isDark = localStorage.getItem("dark_mode");
+            if (isDark === undefined) isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            else isDark = isDark === "dark";
+            document.documentElement.setAttribute('data-bs-theme', isDark ? "dark" : "light");
+        }
+        dark();
+    </script>
+
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 </head>

@@ -1,18 +1,7 @@
 import { getNodeCG } from '@/common/utils';
 import { NodecgReplicant } from '@/types/schemas/loupedeck';
-import NodeCG from '@nodecg/types';
 
-import { loupedeck } from './index.extension';
-import { getCellState } from './stateChecker';
-
-export function getCellStateData(index: number) {
-    const page = loupedeck.getCurrentPage();
-    if (!page) return;
-    const states = page.screen[index]?.states;
-    const stateKey = getCellState(index);
-    if (!states || !stateKey) return;
-    return states[stateKey];
-}
+import { loupedeck } from './loupedeck';
 
 export function getReplicant(rep: NodecgReplicant["replicant"]) {
     loupedeck.log.info("Getting replicant", rep);

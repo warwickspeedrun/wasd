@@ -6,7 +6,7 @@ import { getRepValAt } from '@/loupedeck/common/jsonDeep';
 import { CellData, Condition } from '@/types/schemas/loupedeck';
 
 import { listenTo } from '../messages';
-import { loupedeck } from './index.extension';
+import { loupedeck } from './loupedeck';
 import { redrawIfNecessary, resetCache } from './redraw';
 import { getReplicant } from './utils';
 
@@ -28,10 +28,21 @@ function getOrAddRep(index: number, key: string, rep: ValueOf<NonNullable<CellDa
     return cellReps[key];
 }
 
+
 const cellStates: (string | null)[] = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
 export function getCellState(index: number) {
     return cellStates[index];
 }
+
+export function getCellStateData(index: number) {
+    const page = loupedeck.getCurrentPage();
+    if (!page) return;
+    const states = page.screen[index]?.states;
+    const stateKey = getCellState(index);
+    if (!states || !stateKey) return;
+    return states[stateKey];
+}
+
 
 // const stateBuffers = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
 export function checkButton(index: number) {   // Check if button state has been changed by replicant update
@@ -147,4 +158,3 @@ function evalCondition(condition: Condition, cellRep: CellRep): boolean {
     // If reached this point, no conditions have been breached, so must be matched
     return true;
 }
-

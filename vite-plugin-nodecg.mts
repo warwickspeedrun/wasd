@@ -147,7 +147,6 @@ export default async ({
 			templateHtml: string,
 			outputDir: string,
 		) => {
-			input = input.replace(/^\.\//, "");
 			const head: string[] = [];
 
 			if (config.command === "serve") {
@@ -165,26 +164,29 @@ export default async ({
 				`);
 				head.push(
 					`<script type="module" src="${new URL(
-						join(config.base, "@vite/client"),
+						path.posix.join(config.base, "@vite/client"),
 						origin,
 					)}"></script>`,
 				);
 				head.push(
 					`<script type="module" src="${new URL(
-						join(config.base, input),
+						path.posix.join(config.base, input.replace(/\\/g, "/")),
 						origin,
 					)}"></script>`,
 				);
 			}
 
 			if (config.command === "build") {
-				const entryChunk = manifest?.[input];
+				const manifestKey = input
+					.replace(/\\/g, "/")
+					.replace(/^\.\//, "");
+				const entryChunk = manifest?.[manifestKey];
 
 				const checkCss = (chunk: ManifestChunk) => {
 					if (chunk.css) {
 						for (const css of chunk.css) {
 							head.push(
-								`<link rel="stylesheet" href="${join(config.base, css)}">`,
+								`<link rel="stylesheet" href="${path.posix.join(config.base, css)}">`,
 							);
 						}
 					}
@@ -204,9 +206,9 @@ export default async ({
 
 				if (entryChunk?.file) {
 					head.push(
-						`<script type="module" src="${join(
-							config.base,
-							entryChunk.file,
+						`<script type="module" src="${path.posix.join(
+							config.base.replace(/\\/g, "/"),
+							entryChunk.file.replace(/\\/g, "/"),
 						)}"></script>`,
 					);
 				}

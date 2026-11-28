@@ -380,6 +380,9 @@ export class Loupedeck extends CommPoint<ListenerTypes, LoupeReplicants> {
     }
 }
 
+
+export const loupedeck = new Loupedeck();
+
 /*
 
 

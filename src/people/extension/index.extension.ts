@@ -1,4 +1,2 @@
-export { };
-
-require("./replicants");
-require("./listeners");
+import("./replicants");
+import("./listeners");

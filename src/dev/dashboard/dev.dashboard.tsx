@@ -1,4 +1,5 @@
 import '@/common/uwcs-bootstrap.css';
+import './dev.dashboard.css';
 
 import { useState } from 'react';
 import Container from 'react-bootstrap/Container';

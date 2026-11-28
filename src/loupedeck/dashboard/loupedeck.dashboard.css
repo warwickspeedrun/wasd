@@ -1,0 +1,25 @@
+.loupedeck-button:active {
+    filter: grayscale() brightness(500)
+}
+
+textarea,
+input {
+    color: white !important;
+}
+
+.cm-theme-dark {
+    width: 100%;
+}
+
+.cm-editor {
+    height: 400px;
+}
+
+.container-lg {
+    position: fixed;
+    inset: 0;
+}
+
+#root {
+    min-height: 600px !important;
+}

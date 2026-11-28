@@ -6,13 +6,7 @@
   "author": {
     "name": "ericthelemur",
     "email": "owenconnors1@gmail.com",
-    "url": ""
-  },
-  "type": "module",
-  "imports": {
-    "@\\*": [
-      "./src/*"
-    ]
+    "url": "https://warwickspeed.run"
   },
   "nodecg": {
     "compatibleRange": "^2.0.0",
@@ -24,35 +18,35 @@
         "name": "countdown",
         "title": "Break Countdown",
         "width": 2,
-        "file": "countdown/dashboard/countdown/countdown.dashboard.html",
+        "file": "countdown.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "discord",
         "title": "Discord Control",
         "width": 3,
-        "file": "discord/dashboard/discord/discord.dashboard.html",
+        "file": "discord.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "discord-connection",
         "title": "Discord Connection",
         "width": 3,
-        "file": "discord/dashboard/connection/connection.dashboard.html",
+        "file": "connection.dashboard.html",
         "headerColor": "#525F78",
         "workspace": "Connection Settings"
       },
       {
         "name": "dono-reader",
         "title": "Donation Reader",
-        "file": "donos/dashboard/reader/reader.dashboard.html",
+        "file": "reader.dashboard.html",
         "fullbleed": true,
         "headerColor": "#525F78"
       },
       {
         "name": "dono-small",
         "title": "Donation List",
-        "file": "donos/dashboard/reader/readersmall.dashboard.html",
+        "file": "readersmall.dashboard.html",
         "width": 3,
         "headerColor": "#525F78"
       },
@@ -60,21 +54,21 @@
         "name": "livesplit-control",
         "title": "Splits Control",
         "width": 3,
-        "file": "livesplit/dashboard/splits.dashboard.html",
+        "file": "splits.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "loupedeck-control",
         "title": "Loupedeck Control",
         "width": 3,
-        "file": "loupedeck/dashboard/loupedeck.dashboard.html",
+        "file": "loupedeck.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "mixer-control",
         "title": "Mixer Control",
         "width": 3,
-        "file": "mixer/dashboard/mixer-control/mixer.dashboard.html",
+        "file": "mixer.dashboard.html",
         "workspace": "Connection Settings",
         "headerColor": "#525F78"
       },
@@ -82,7 +76,7 @@
         "name": "music-control",
         "title": "Music Control",
         "width": 3,
-        "file": "music/dashboard/music.dashboard.html",
+        "file": "music.dashboard.html",
         "workspace": "Connection Settings",
         "headerColor": "#525F78"
       },
@@ -90,28 +84,28 @@
         "name": "mute-control",
         "title": "Commentator Mute Control",
         "width": 3,
-        "file": "mixer/dashboard/mute/mute.dashboard.html",
+        "file": "mute.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "obs-control",
         "title": "OBS Control",
         "width": 3,
-        "file": "obs/dashboard/obs-control/obscontrol.dashboard.html",
+        "file": "obscontrol.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "people",
         "title": "People",
         "width": 3,
-        "file": "people/dashboard/people-control/people.dashboard.html",
+        "file": "people.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "people-run",
         "title": "People",
         "width": 4,
-        "file": "people/dashboard/people-control/people.dashboard.html",
+        "file": "people.dashboard.html",
         "workspace": "run modifications",
         "headerColor": "#525F78"
       },
@@ -119,14 +113,14 @@
         "name": "ticker-control",
         "title": "Ticker Control",
         "fullbleed": true,
-        "file": "ticker/dashboard/ticker-control/tickercontrol.dashboard.html",
+        "file": "tickercontrol.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "tiltify-control",
         "title": "Tiltify Control",
         "width": 3,
-        "file": "tiltify/dashboard/tiltify.dashboard.html",
+        "file": "tiltify.dashboard.html",
         "workspace": "Connection Settings",
         "headerColor": "#525F78"
       },
@@ -134,95 +128,95 @@
         "name": "scheduleadjuster",
         "title": "Schedule Adjuster",
         "width": 2,
-        "file": "wasd/dashboard/scheduleadjuster/schedule.dashboard.html",
+        "file": "schedule.dashboard.html",
         "headerColor": "#525F78"
       },
       {
         "name": "main",
         "title": "Main",
         "width": 3,
-        "file": "wasd/dashboard/main/main.dashboard.html",
+        "file": "main.dashboard.html",
         "headerColor": "#FF0000"
       },
       {
         "name": "sceneinfo",
         "title": "Scene Settings",
         "width": 3,
-        "file": "wasd/dashboard/sceneinfo/sceneinfo.dashboard.html",
+        "file": "sceneinfo.dashboard.html",
         "headerColor": "#FF0000"
       },
       {
         "name": "editor",
         "title": "Replicant Editor",
         "width": 4,
-        "file": "dev/dashboard/dev.dashboard.html",
+        "file": "dev.dashboard.html",
         "headerColor": "#525F78",
         "workspace": "ZZZ - Dev"
       }
     ],
     "graphics": [
       {
-        "file": "wasd/graphics/bar/bar.graphic.html",
+        "file": "bar.graphic.html",
         "width": 1920,
         "height": 70,
         "singleInstance": false
       },
       {
-        "file": "wasd/graphics/background/background.graphic.html",
+        "file": "background.graphic.html",
         "width": 1920,
         "height": 1080,
         "singleInstance": false
       },
       {
-        "file": "wasd/graphics/overlay/RUN-1.html",
+        "file": "RUN-1.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/overlay/RUN-2.html",
+        "file": "RUN-2.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/overlay/RUN-RACE.html",
+        "file": "RUN-RACE.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/overlay/RUN-BACKUP.html",
+        "file": "RUN-BACKUP.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/break/BREAK.html",
+        "file": "BREAK.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": false
       },
       {
-        "file": "wasd/graphics/comms/COMMS.html",
+        "file": "COMMS.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/comms/COMMS-1.html",
+        "file": "COMMS-1.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/comms/COMMS-2.html",
+        "file": "COMMS-2.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true
       },
       {
-        "file": "wasd/graphics/comms/COMMS-RACE.html",
+        "file": "COMMS-RACE.graphic.html",
         "width": 1920,
         "height": 1010,
         "singleInstance": true

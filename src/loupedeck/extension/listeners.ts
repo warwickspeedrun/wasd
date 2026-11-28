@@ -4,8 +4,8 @@ import { Screen } from '@/types/schemas/loupedeck';
 
 import { listenTo, sendTo } from '../messages';
 import { Action, doInteraction } from './actions';
-import { loupedeck } from './index.extension';
-import { getCellStateData } from './utils';
+import { loupedeck } from './loupedeck';
+import { getCellStateData } from './stateChecker';
 
 listenTo("setPage", (page, ack) => {
     if (page in loupedeck.replicants.display.value.pages) {

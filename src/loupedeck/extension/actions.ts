@@ -2,7 +2,7 @@ import { getNodeCG } from '@/common/utils';
 import { getRepParentAt } from '@/loupedeck/common/jsonDeep';
 import { CellData, State } from '@/types/schemas/loupedeck';
 
-import { loupedeck } from './index.extension';
+import { loupedeck } from './loupedeck';
 import { getReplicant } from './utils';
 
 const nodecg = getNodeCG();

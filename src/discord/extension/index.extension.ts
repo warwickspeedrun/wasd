@@ -1,5 +1,5 @@
-import { DiscordCommPoint } from "./discord";
+import { DiscordCommPoint } from './discord';
 
 export const discord = new DiscordCommPoint();
 
-require("./runIntegrations");
+import("./runIntegrations");

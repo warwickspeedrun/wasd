@@ -1,3 +1,5 @@
+import './background.css';
+
 import { createRoot } from 'react-dom/client';
 
 import bg from '../assets/bg.png';

@@ -1,4 +1,5 @@
 import '@/common/uwcs-bootstrap.css';
+import './loupedeck.dashboard.css';
 
 import clone from 'clone';
 import { useState } from 'react';

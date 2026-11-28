@@ -19,9 +19,10 @@
 		// "noUncheckedIndexedAccess": true,
 		// "noImplicitOverride": false, // TODO: enable this
 		// "noPropertyAccessFromIndexSignature": true,
-		// "skipLibCheck": true,
+		"skipLibCheck": true,
 		// "forceConsistentCasingInFileNames": true,
 		"isolatedModules": true,
+		"esModuleInterop": true,
 		"paths": {
 			"@/*": ["./src/*"]
 		}

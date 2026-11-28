@@ -2,7 +2,7 @@ import clone from 'clone';
 
 import { Graphic } from '@/types/schemas/loupedeck';
 
-import { loupedeck } from './index.extension';
+import { loupedeck } from './loupedeck';
 
 let currentGraphics: (Graphic | null)[] = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
 

@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 import react from '@vitejs/plugin-react';
 
-import nodecg from './vite-plugin-nodecg.mjs';
+import nodecg from './vite-plugin-nodecg.mts';
 
 const extensionPathAlias = {
     name: 'extension-path-alias',
@@ -33,9 +33,12 @@ export default defineConfig({
             bundleName: "wasd",
             graphics: "./src/*/graphics/**/*.graphic.tsx",
             dashboard: "./src/*/dashboard/**/*.dashboard.tsx",
-            template: "./src/common/dashboard.template.html",
+            template: {
+                dashboard: "./src/common/dashboard.template.html",
+                graphics: "./src/common/graphic.template.html",
+            },
             extension: {
-                input: "./src/index.extension.ts",
+                input: "./src/index.ts",
                 plugins: [extensionPathAlias, rollupEsbuild(), rollupExternals()],
             },
         }),

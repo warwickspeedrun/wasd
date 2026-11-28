@@ -1,7 +1,3 @@
-import { listenTo } from '../messages';
-import { Loupedeck } from './loupedeck';
+import './stateChecker';
 
-export const loupedeck = new Loupedeck();
-
-const listeners = require("./listeners");
-const buttonStateChecker = require("./stateChecker");
+import("./listeners");

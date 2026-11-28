@@ -1,10 +1,11 @@
 
 import type NodeCG from '@nodecg/types';
+import './common/exit-hooks';
+
 import { storeNodeCG } from './common/utils';
 
 export default async function (nodecg: NodeCG.ServerAPI) {
     storeNodeCG(nodecg);
-    require("./common/exit-hooks");
 
     await import("./tiltify/extension/index.extension");
     await import("./countdown/extension/index.extension");
