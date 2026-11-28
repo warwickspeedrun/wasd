@@ -220,6 +220,12 @@
         "width": 1920,
         "height": 1010,
         "singleInstance": true
+      },
+      {
+        "file": "splits.graphic.html",
+        "width": 1920,
+        "height": 1010,
+        "singleInstance": false
       }
     ]
   },

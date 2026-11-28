@@ -2,7 +2,7 @@ import '@/common/uwcs-bootstrap.css';
 import './splits.dashboard.css';
 
 import moment from 'moment';
-import { useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import { ArrowCounterclockwise, TrashFill, X } from 'react-bootstrap-icons';
 import Container from 'react-bootstrap/Container';
@@ -106,9 +106,10 @@ function SplitsView({splits, setSplits}: {splits: Splits, setSplits: (s: Splits)
 }
 
 function SplitButtons({run, splits} : {run : RunData, splits: Splits}) {
-    if (!splits) return;
+    if (!splits || !run || !run.teams[0]) return;
 
     return <div className="vstack mt-3 gap-2">
+        <div className="split-progress" style={{"--prog": splits.splits[splits.current[run.teams[0].id]-1]?.progress || 0} as CSSProperties}></div>
         {run.teams.map((t) => {
             const started = splits.current[t.id] != 0;
             const ended = splits.current[t.id] >= splits.splits.length;
