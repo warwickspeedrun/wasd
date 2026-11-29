@@ -4,16 +4,36 @@
     initial-value: 0;
 }
 
-.split-progress {
+.split-bar {
     position: absolute;
     left: 50px;
     right: 50px;
     bottom: 50px;
     height: 50px;
-    --col1: red;
-    --col2: blue;
 
-    --progress: calc(var(--prog) * 100%);
+    --col1: #55555588;
+    --col2: var(--bs-primary);
+}
+
+.split-progress {
+    position: absolute;
+    height: 75%;
+    bottom: 0;
+    border-radius: 5px;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+    overflow-x: visible;
+    text-wrap: nowrap;
+    padding: 1px 4px;
+    color: transparent;
+
+    --progress: calc(var(--prog) * 105%);
     background: var(--col1) linear-gradient(to right, var(--col2) 0%, var(--col2) var(--progress), var(--col1) var(--progress), var(--col1) 100%);
-    transition: --prog 1s;
+    transition: --prog 1s, height 1s, color 1s;
+}
+
+.split-progress.within {
+    color: inherit;
+    height: 100%;
 }

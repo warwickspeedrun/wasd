@@ -105,11 +105,32 @@ function SplitsView({splits, setSplits}: {splits: Splits, setSplits: (s: Splits)
     </>
 }
 
+function NotchedProgressBar({splits, value, label}: {splits: Split[], value: number, label: string}) {
+    let sections = [];
+    console.log(splits, value);
+    for (let i = 0; i < splits.length; i++) {
+        const start = (i == 0 ? 0 : splits[i-1].progress);
+        const width = splits[i].progress - start;
+        const within = start <= value && value < start + width;
+        sections.push(<div className={"split-progress" + (within ? " within" : "")} style={{
+            left: `calc(${start * 100}% + 5px)`, 
+            width: `calc(${width * 100}% - 5px)`,
+            "--prog": (value-start) / width,
+        } as CSSProperties}>{splits[i].name}</div>);
+    }
+    return <div className="split-bar">
+        {sections}
+    </div>
+
+}
+
 function SplitButtons({run, splits} : {run : RunData, splits: Splits}) {
     if (!splits || !run || !run.teams[0]) return;
+    const current = splits.splits[splits.current[run.teams[0].id]-1];
 
     return <div className="vstack mt-3 gap-2">
-        <div className="split-progress" style={{"--prog": splits.splits[splits.current[run.teams[0].id]-1]?.progress || 0} as CSSProperties}></div>
+        {/* <div className="split-progress" style={{"--prog": splits.splits[splits.current[run.teams[0].id]-1]?.progress || 0} as CSSProperties}></div> */}
+        <NotchedProgressBar splits={splits.splits} value={current?.progress || 0} />
         {run.teams.map((t) => {
             const started = splits.current[t.id] != 0;
             const ended = splits.current[t.id] >= splits.splits.length;
@@ -125,13 +146,11 @@ function SplitButtons({run, splits} : {run : RunData, splits: Splits}) {
 }
 
 function SplitDisplay({run, split}: {run : RunData, split: Split}) {
-    console.log(split.name, Object.entries(split.times).filter(([_, time]) => time.state == "completed"));
     return <>
         <span style={{font: "mono"}}>{split.time}</span> {split.name} <i>({Math.round(split.progress * 100)}%)</i>
         {Object.keys(split.times).length != 0 && <ul>
             {Object.entries(split.times).filter(([_, time]) => time.state == "completed")
                 .map(([teamId, time]) => {
-                    console.log("TIME", split.name, teamId, time);
                     const team = run.teams.find((team) => team.id == teamId);
                     return <li>{team ? formatTeamName(team) : "Unknown Team"}: {time.time}</li>
                 })}

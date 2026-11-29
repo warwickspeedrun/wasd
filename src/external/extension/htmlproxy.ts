@@ -149,6 +149,6 @@ function insertScripts(content: string) {
 }
 
 
-externalServer.listen(8080, () => {
-    log.info('External server running on port 8080');
+externalServer.listen(80, () => {
+    log.info('External server running on port 80');
 });

@@ -13,10 +13,6 @@ import type {
 	RollupWatcher,
 } from "rollup";
 
-// Join with /, remove starting ./
-const join = (...args: string[]) => path.posix.join(...args).replace(/\\/g, "/").replace(/^\.\//, "")
-
-
 const setupExtensionBuild = async (options: RollupOptions) => {
 	const inputOptions: InputOptions = {
 		...options,

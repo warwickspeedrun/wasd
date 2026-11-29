@@ -28,8 +28,14 @@ const extensionPathAlias = {
 
 export default defineConfig({
     clearScreen: true,
+    server: {
+        port: 9091
+    },
     plugins: [
         nodecg({
+            server: {
+                port: 9091
+            },
             bundleName: "wasd",
             graphics: "./src/*/graphics/**/*.graphic.tsx",
             dashboard: "./src/*/dashboard/**/*.dashboard.tsx",
@@ -40,7 +46,7 @@ export default defineConfig({
             extension: {
                 input: "./src/index.ts",
                 plugins: [extensionPathAlias, rollupEsbuild(), rollupExternals()],
-            },
+            }
         }),
         react(),
     ],
