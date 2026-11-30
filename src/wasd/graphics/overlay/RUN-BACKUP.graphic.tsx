@@ -1,4 +1,4 @@
-export const defaultScene = undefined;
+(globalThis as any).defaultScene = undefined;
 
 import './overlay.tsx';
 
