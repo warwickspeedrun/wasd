@@ -25,3 +25,20 @@ listenTo("split", ({teamId, forfeit}, ack) => {
     const currSplit = splits.value.splits[currIndex];
     currSplit.times[teamId] = newVal;
 });
+
+listenTo("undo", ({teamId}, ack) => {
+    if (!splits.value) return false;
+    // Decrement split counter for team
+    const indexToUndo = splits.value.current[teamId] || 0;
+    if (indexToUndo <= 0) sendError(ack, "Cannot undo at start");
+    splits.value.current[teamId] = indexToUndo - 1;
+
+    // Remove split time record
+    const splitToUndo = splits.value.splits[indexToUndo-1];
+    if (splitToUndo) delete splitToUndo.times[teamId];
+
+    // Restart timer if undoing last split
+    if (indexToUndo == splits.value.splits.length) {
+        getSpeedControlUtil().sendMessage("timerUndo", teamId);
+    }
+});

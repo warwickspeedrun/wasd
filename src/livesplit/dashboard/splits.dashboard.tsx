@@ -8,7 +8,7 @@ import { ArrowCounterclockwise, TrashFill, X } from 'react-bootstrap-icons';
 import Container from 'react-bootstrap/Container';
 import FormControl from 'react-bootstrap/FormControl';
 import { createRoot } from 'react-dom/client';
-import { RunData, RunDataActiveRun } from 'speedcontrol-util/types/speedcontrol';
+import { RunData, RunDataActiveRun, RunDataTeam } from 'speedcontrol-util/types/speedcontrol';
 import { useReplicant } from 'use-nodecg';
 
 import { getNodeCG } from '@/common/utils';
@@ -105,18 +105,19 @@ function SplitsView({splits, setSplits}: {splits: Splits, setSplits: (s: Splits)
     </>
 }
 
-function NotchedProgressBar({splits, value, label}: {splits: Split[], value: number, label: string}) {
+function NotchedProgressBar({splits, value}: {splits: Split[], value: number}) {
     let sections = [];
-    console.log(splits, value);
+
+    const gap = 10;
     for (let i = 0; i < splits.length; i++) {
         const start = (i == 0 ? 0 : splits[i-1].progress);
         const width = splits[i].progress - start;
         const within = start <= value && value < start + width;
-        sections.push(<div className={"split-progress" + (within ? " within" : "")} style={{
-            left: `calc(${start * 100}% + 5px)`, 
-            width: `calc(${width * 100}% - 5px)`,
+        sections.push(<div className={"split-progress" + (within ? " within" : "") + (start < 0.05 ? " justify-content-start" : "")} style={{
+            left: `calc(${start * 100}% + ${gap}px)`,
+            width: `calc(${width * 100}% - ${gap}px)`,
             "--prog": (value-start) / width,
-        } as CSSProperties}>{splits[i].name}</div>);
+        } as CSSProperties}><h4>{splits[i].name}</h4></div>);
     }
     return <div className="split-bar">
         {sections}
@@ -131,17 +132,24 @@ function SplitButtons({run, splits} : {run : RunData, splits: Splits}) {
     return <div className="vstack mt-3 gap-2">
         {/* <div className="split-progress" style={{"--prog": splits.splits[splits.current[run.teams[0].id]-1]?.progress || 0} as CSSProperties}></div> */}
         <NotchedProgressBar splits={splits.splits} value={current?.progress || 0} />
-        {run.teams.map((t) => {
-            const started = splits.current[t.id] != 0;
-            const ended = splits.current[t.id] >= splits.splits.length;
-            return <div className="btn-group flex-grow-1 display-block" role="group" key={t.id}>
-                <Button className='flex-grow-1' variant='primary' onClick={sendToF("split", {teamId: t.id, forfeit: false})} disabled={ended}>
-                    Split  {run.teams.length > 1 && <>for {formatTeamName(t)}</>}{ended && <small><br />{splits.splits[splits.current[t.id] || 0]?.name}</small>}
-                </Button>
-                <Button className='flex-grow-0' variant='outline-secondary' onClick={sendToF("split", {teamId: t.id, forfeit: true})} disabled={ended}><X /></Button>
-                <Button className='flex-grow-0' variant='outline-danger' onClick={sendToF("undo", {teamId: t.id})} disabled={!started}><ArrowCounterclockwise /></Button>
-            </div>
-        })}
+        <div className="split-buttons gap-2 my-2">
+            {run.teams.map((t) => <SplitButton key={t.id} team={t} includeName={run.teams.length > 1} index={splits.current[t.id] || 0} splits={splits.splits} />)}
+        </div>
+    </div>
+}
+
+export function SplitButton({team, includeName, index, splits}: {team: RunDataTeam, includeName: boolean, index: number, splits: Split[]}) {
+    const started = index != 0;
+    const ended = index >= splits.length;
+
+    return <div className="btn-group flex-grow-1 display-block" role="group">
+        <Button className='flex-grow-1 lh-1' variant='primary' onClick={sendToF("split", {teamId: team.id, forfeit: false})} disabled={ended}>
+            Split 
+            {includeName && <> for {formatTeamName(team)}</>} 
+            {!ended && <small><br />{splits[index]?.name} ({index+1} / {splits.length})</small>}
+        </Button>
+        <Button className='flex-grow-0' variant={ended ? 'secondary' : 'danger'} onClick={sendToF("split", {teamId: team.id, forfeit: true})} disabled={ended}><X /></Button>
+        <Button className='flex-grow-0' variant='outline-danger' onClick={sendToF("undo", {teamId: team.id})} disabled={!started}><ArrowCounterclockwise /></Button>
     </div>
 }
 

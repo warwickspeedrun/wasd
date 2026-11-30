@@ -1,3 +1,14 @@
+.split-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.split-buttons > div {
+    flex-shrink: 0;
+}
+
+
 @property --prog {
     syntax: "<number>";
     inherits: true;
@@ -5,11 +16,14 @@
 }
 
 .split-bar {
+    --pad: 25px;
+    --thickness: 50px;
+
     position: absolute;
-    left: 50px;
-    right: 50px;
-    bottom: 50px;
-    height: 50px;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: var(--pad);
+    height: var(--thickness);
 
     --col1: #55555588;
     --col2: var(--bs-primary);
@@ -19,13 +33,13 @@
     position: absolute;
     height: 75%;
     bottom: 0;
-    border-radius: 5px;
+    border-radius: 10px;
     display: flex;
     align-items: end;
     justify-content: end;
     overflow-x: visible;
     text-wrap: nowrap;
-    padding: 1px 4px;
+    padding: 0.1em 0.4em;
     color: transparent;
 
     --progress: calc(var(--prog) * 105%);
@@ -36,4 +50,10 @@
 .split-progress.within {
     color: inherit;
     height: 100%;
+}
+
+.split-progress > h4 {
+    margin: 0;
+    padding: 0;
+    z-index: 999;
 }
