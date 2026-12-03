@@ -3,14 +3,14 @@ import '../assets/graphic.scss';
 import './overlay.graphic.scss';
 
 import clone from 'clone';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, CSSProperties, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
 import { useReplicant } from 'use-nodecg';
 
 import { SceneData, SceneInfo } from '@/types/schemas';
 
-import { Camera, NewCamera, SceneInfoContext } from './components/cam';
+import { Camera, FourStack, NewCamera, NewStack, SceneInfoContext } from './components/cam';
 import { Game, TimerComp } from './components/game';
 import { Sidebar } from './components/sidebar';
 
@@ -47,18 +47,25 @@ function VR() {
 function Overlay({ aspect }: { aspect: [number, number] }) {
     const sceneInfo = useContext(SceneInfoContext);
 
+    const aspectString = `${aspect[0]} / ${aspect[1]}`;
     const infoInSidebar = 9 * aspect[0] < 16 * aspect[1];
-    console.log(aspect, infoInSidebar);
+    
+    const is4Player = sceneInfo.name == "RUN-FOURRACE";
+    console.log(aspect, infoInSidebar, sceneInfo.name, is4Player);
+    const cams = !is4Player ? <NewCamera cam={sceneInfo.cams && sceneInfo.cams["GAME"]} aspectRatio={aspectString} dims={infoInSidebar ? [null, 1010] : [1520, null]} />
+        : <FourStack stack="GAMES" dims={infoInSidebar ? [null, 1010] : [1520, null]} aspect={aspectString} />
 
     return <div className="fill d-flex outer" style={{ fontFamily: "Montserrat", fontWeight: "600", width: 1920, height: 1010, overflow: "hidden" }}>
         <Sidebar className="flex-gs" vertical={infoInSidebar} style={{ marginRight: "var(--bw)" }} />
         <div className="d-flex flex-column">
-            <NewCamera cam={sceneInfo.cams && sceneInfo.cams["GAME"]} aspectRatio={`${aspect[0]} / ${aspect[1]}`} dims={infoInSidebar ? [null, 1010] : [1520, null]} />
-            {!infoInSidebar && <div className="d-flex vcentre flex-gs px-4 py-2 gap-3" style={{ borderLeft: "var(--bw) var(--bs-border-color) solid" }}>
-                <Game />
-                {!sceneInfo.hideTimer && <VR />}
-                {!sceneInfo.hideTimer && <TimerComp />}
-            </div>}
+            {cams}
+            {!infoInSidebar && 
+                <div className="d-flex vcentre flex-gs px-4 py-2 gap-3" style={{ borderLeft: "var(--bw) var(--bs-border-color) solid" }}>
+                    <Game />
+                    {!sceneInfo.hideTimer && <VR />}
+                    {!sceneInfo.hideTimer && <TimerComp />}
+                </div>
+            }
         </div>
     </div>
 }

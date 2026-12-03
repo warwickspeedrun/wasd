@@ -145,7 +145,7 @@ export function NewCamera({ cam, aspectRatio, dims, style, flexGrow }: { cam?: C
         };
     }, [cam, ref, sceneSource, lastPos]);
 
-    if (!cam) return;
+    // if (!cam) return;
 
     const camStyle: CSSProperties = { aspectRatio: calcAspectRatio };
     if (dims && dims[0] !== null) camStyle.width = dims[0];
@@ -155,7 +155,7 @@ export function NewCamera({ cam, aspectRatio, dims, style, flexGrow }: { cam?: C
         camStyle.flexShrink = flexGrow;
     }
 
-    return <div ref={ref} id={cam.sourceName} className="cam" style={{ ...camStyle, ...style }} />;
+    return <div ref={ref} id={cam?.sourceName} className="cam" style={{ ...camStyle, ...style }} />;
 }
 
 
@@ -175,5 +175,25 @@ export function NewStack({ stack, dims }: { stack: string, dims?: [number | stri
 
     return <div className={`d-flex ${stackContent.direction != "horizontal" ? "flex-column" : ""}`}>
         {stackContent.cams?.map((c, i) => <NewCamera key={c} cam={sceneInfo.cams && sceneInfo.cams[c]} dims={dims} style={i != 0 ? camStyle : {}} />)}
+    </div>
+}
+
+export function FourStack({ stack, dims, aspect }: { stack: string, dims?: [number | string | null, number | string | null], aspect: string }) {
+    const sceneInfo = useContext(SceneInfoContext);
+    const stackContent = sceneInfo.camStack && sceneInfo.camStack[stack];
+
+    if (!sceneInfo || !stackContent || !stackContent.cams || !sceneInfo.cams) return;
+    
+    let quarterWidth = "50% - 1.5 * var(--bw)";    // 1xbw for outer edge, bw/2 for inner edge (split between neighbours)
+    if (stackContent.gap) quarterWidth += " - " + stackContent.gap
+    const camStyle: CSSProperties & { "--w": string } = { "--w": `calc(${quarterWidth})` };
+    if (dims && dims[0] !== null) camStyle.width = dims[0];
+    if (dims && dims[1] !== null) camStyle.height = dims[1];
+
+    return <div style={{aspectRatio: aspect, position: "relative", ...camStyle} as CSSProperties}>
+        <NewCamera cam={sceneInfo.cams[stackContent.cams[0]]} dims={["var(--w)", "var(--w)"]} style={{position: "absolute" }} />
+        <NewCamera cam={sceneInfo.cams[stackContent.cams[1]]} dims={["var(--w)", "var(--w)"]} style={{position: "absolute", right: 0}} />
+        <NewCamera cam={sceneInfo.cams[stackContent.cams[2]]} dims={["var(--w)", "var(--w)"]} style={{position: "absolute", bottom: 0}} />
+        <NewCamera cam={sceneInfo.cams[stackContent.cams[3]]} dims={["var(--w)", "var(--w)"]} style={{position: "absolute", right: 0, bottom: 0}} />
     </div>
 }

@@ -186,6 +186,12 @@
         "singleInstance": true
       },
       {
+        "file": "RUN-FOURRACE.graphic.html",
+        "width": 1920,
+        "height": 1010,
+        "singleInstance": true
+      },
+      {
         "file": "RUN-BACKUP.graphic.html",
         "width": 1920,
         "height": 1010,

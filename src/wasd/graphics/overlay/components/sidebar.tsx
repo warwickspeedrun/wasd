@@ -1,22 +1,18 @@
 import { useContext } from 'react';
 
+import SpecialEffect from '../../assets/specialeffect-dark.png';
+import WASDKeys from '../../assets/wasd-keys.svg';
 import { Camera, NewCamera, NewStack, SceneInfoContext } from './cam';
 import { Game, TimerComp } from './game';
 import { PeopleComp } from './people';
-
-import SpecialEffect from '../../assets/specialeffect-dark.png';
-import WASDKeys from '../../assets/wasd-keys.svg';
 
 interface SidebarArgs extends React.HTMLAttributes<HTMLDivElement> {
     camWidth?: number | string;
     vertical?: boolean;
 }
 
-export function Sidebar(props: SidebarArgs) {
+export function Sidebar({ children, className, vertical, ...divProps }: SidebarArgs) {
     const sceneInfo = useContext(SceneInfoContext);
-
-    const { children, className, vertical, ...divProps } = props;
-    const cn2 = className + (vertical ? " me-3" : "")
 
     return <div className={className} {...divProps}>
         <div style={{ maxWidth: 400, margin: "auto", display: "flex", flexDirection: "column", height: "100%" }}>

@@ -54,7 +54,8 @@
                     "direction": {
                         "enum": [
                             "horizontal",
-                            "vertical"
+                            "vertical",
+                            "four"
                         ]
                     },
                     "gap": {

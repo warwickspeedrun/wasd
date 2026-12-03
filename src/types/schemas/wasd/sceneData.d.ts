@@ -14,7 +14,7 @@ export interface SceneInfo {
 	run: RunData | null;
 	camStack?: {
 		[k: string]: {
-			direction?: 'horizontal' | 'vertical';
+			direction?: 'horizontal' | 'vertical' | 'four';
 			gap?: number;
 			cams?: string[];
 			[k: string]: unknown;

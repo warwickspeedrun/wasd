@@ -7,15 +7,135 @@
   "default": {
     "RUN-1": {
       "name": "RUN-1",
-      "run": null
+      "run": null,
+      "cams": {
+        "GAME": {
+          "sourceName": "GAME-1",
+          "crop": "center"
+        },
+        "CAM": {
+          "sourceName": "CAM-1",
+          "crop": "center",
+          "aspectRatio": "4/3"
+        }
+      },
+      "camStack": {
+        "CAMS": {
+          "direction": "vertical",
+          "cams": [
+            "CAM"
+          ]
+        }
+      }
     },
     "RUN-2": {
       "name": "RUN-2",
-      "run": null
+      "run": null,
+      "cams": {
+        "GAME": {
+          "sourceName": "GAME-2",
+          "crop": "center"
+        },
+        "CAM": {
+          "sourceName": "CAM-2",
+          "crop": "center",
+          "aspectRatio": "4/3"
+        }
+      },
+      "camStack": {
+        "CAMS": {
+          "direction": "vertical",
+          "cams": [
+            "CAM"
+          ]
+        }
+      }
     },
     "RUN-RACE": {
       "name": "RUN-RACE",
-      "run": null
+      "run": null,
+      "cams": {
+        "GAME-1": {
+          "sourceName": "GAME-1",
+          "crop": "center"
+        },
+        "GAME-2": {
+          "sourceName": "GAME-2",
+          "crop": "center"
+        },
+        "CAM-1": {
+          "sourceName": "CAM-1",
+          "crop": "center",
+          "aspectRatio": "1/1"
+        },
+        "CAM-2": {
+          "sourceName": "CAM-2",
+          "crop": "center",
+          "aspectRatio": "1/1"
+        }
+      }
+    },
+    "RUN-FOURRACE": {
+      "name": "RUN-FOURRACE",
+      "run": null,
+      "cams": {
+        "GAME-1": {
+          "sourceName": "GAME-1",
+          "crop": "center"
+        },
+        "GAME-2": {
+          "sourceName": "GAME-2",
+          "crop": "center"
+        },
+        "GAME-3": {
+          "sourceName": "GAME-3",
+          "crop": "center"
+        },
+        "GAME-4": {
+          "sourceName": "GAME-4",
+          "crop": "center"
+        },
+        "CAM-1": {
+          "sourceName": "CAM-1",
+          "crop": "center",
+          "aspectRatio": "4/2.5"
+        },
+        "CAM-2": {
+          "sourceName": "CAM-2",
+          "crop": "center",
+          "aspectRatio": "4/2.5"
+        },
+        "CAM-3": {
+          "sourceName": "CAM-3",
+          "crop": "center",
+          "aspectRatio": "4/2.5"
+        },
+        "CAM-4": {
+          "sourceName": "CAM-4",
+          "crop": "center",
+          "aspectRatio": "4/2.5"
+        }
+      },
+      "camStack": {
+        "CAMS": {
+          "direction": "vertical",
+          "cams": [
+            "CAM-1",
+            "CAM-2",
+            "CAM-3",
+            "CAM-4"
+          ]
+        },
+        "GAMES": {
+          "direction": "four",
+          "cams": [
+            "GAME-1",
+            "GAME-2",
+            "GAME-3",
+            "GAME-4"
+          ]
+        }
+      }
     }
   }
 }
