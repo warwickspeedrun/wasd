@@ -1,4 +1,4 @@
-import { BundleReplicant } from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
 import { Splits } from '@/types/schemas';
 
 export const splits = BundleReplicant("splits", "livesplit");

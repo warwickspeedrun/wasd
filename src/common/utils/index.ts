@@ -1,9 +1,5 @@
-import fs from 'fs';
-import path from 'path';
 import SpeedcontrolUtil from 'speedcontrol-util';
 import { NodeCGServer } from 'speedcontrol-util/types/nodecg/lib/nodecg-instance';
-
-import { AllReps, Bundle, Replicant, ReplicantType } from '../replicant-types';
 
 import type NodeCG from 'nodecg/types';
 
@@ -13,31 +9,6 @@ export type AllNulls<T> = { [P in keyof T]: null; };
 
 export type NoUndef<T> = { [P in keyof T]: Exclude<T[P], undefined>; };
 export type AllUndef<T> = { [P in keyof T]: undefined; };
-
-// Define typed replicant, find schema in schemas/component/name.json
-// export function Replicant<T>(name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-//     const path = "schemaPath" in args ? args["schemaPath"] : buildSchemaPath(component, name);
-//     if (path && !fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${component}/${name}`);
-//     return ncg.Replicant<T>(name, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
-// }
-
-export function BundleReplicant<
-    T extends AllReps[B][R], R extends keyof AllReps[B] & string, B extends keyof AllReps & string
->(name: R, bundle: B, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-    const path = args["schemaPath"] ? args["schemaPath"] : buildSchemaPath(bundle, name);
-    if (!fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${bundle}/${name}`);
-    return ncg.Replicant<T>(name, bundle, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
-}
-
-
-// export function addPrefix(prefix: string | undefined, name: string) {
-//     return prefix ? `${prefix}:${name}` : name;
-// }
-
-// export function PrefixedReplicant<T>(prefix: string, name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-//     const prefixed = addPrefix(prefix, name);
-//     return Replicant<T>(prefixed, component, { schemaPath: buildSchemaPath(component, name), ...args });
-// }
 
 
 // NodeCG Message send error or success ack
@@ -51,7 +22,7 @@ export function sendSuccess<T>(ack: NodeCG.Acknowledgement | undefined, value: T
 
 
 // Store NodeCG Singleton
-let ncg: NodeCG.ServerAPI<Configschema>;    // For server
+export let ncg: NodeCG.ServerAPI<Configschema>;    // For server
 declare const nodecg: NodeCG.ClientAPI<Configschema>;   // For browser
 
 export function storeNodeCG(nodecgObj: NodeCG.ServerAPI<Configschema>) {
@@ -75,9 +46,4 @@ export function getSpeedControlUtil(): SpeedcontrolUtil {
     return speedcontrolUtil;
 }
 
-export function buildSchemaPath(parent: string, schemaName: string) {
-    // const p = path.resolve(process.cwd(), 'bundles', 'wasd', 'src', parent, 'schemas', `${encodeURIComponent(schemaName)}.json`);
-    const p = path.resolve(process.cwd(), 'src', parent, 'schemas', `${encodeURIComponent(schemaName)}.json`);
-    return p;
-}
 

@@ -1,4 +1,4 @@
-import { BundleReplicant } from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
 import { People, PeopleBank, Socials } from '@/types/schemas/people';
 
 export const people = BundleReplicant("people", "people");

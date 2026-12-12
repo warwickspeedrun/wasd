@@ -1,5 +1,4 @@
-import { BundleReplicant } from '@/common/utils';
-import { Bank, Current, Pools, Queue } from '@/types/schemas';
+import { BundleReplicant } from '@/common/replicants';
 
 export const bank = BundleReplicant("bank", "ticker");
 export const pools = BundleReplicant("pools", "ticker");

@@ -1,8 +1,6 @@
 import { createParser, EventSourceMessage, EventSourceParser } from 'eventsource-parser';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
-import { AllUndef, NoUndef } from '@/common/utils';
-import { Login, MusicData, Status } from '@/types/schemas/music';
 
 import listeners, { ListenerTypes, listenTo } from '../messages';
 import { Foobar2000 } from './foobar2000';

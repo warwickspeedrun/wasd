@@ -31,12 +31,14 @@ async function loadOengusPeople() {
         // Fetch info from Oengus
         // const schList = await fetch(`https://oengus.io/api/v1/marathons/${code}/schedule`, { headers: { accept: "application/json" } });
 
-        const schList = await fetch(`https://oengus.io/api/v2/marathons/${code}/schedules/for-slug/${slug}`, { headers: { accept: "application/json" } });
+        const schList = await fetch(`https://oengus.io/api/v2/marathons/${code}/schedules/for-slug/${slug}`, { headers: { accept: "application/json", "user-agent": "nodecg/wasd" } });
+        console.log(schList);
         if (schList.status == 404) return nodecg.log.error("Marathon code", code, "does not exist");
+        if (schList.status != 200) return nodecg.log.error("Error fetching Oengus schedule", schList.status, schList.statusText);
         const lines = await schList.json();
         nodecg.log.info("Loaded schedule JSON");
 
-        // Fetch info from 
+        // Save info of runners of each run
         let schPeople: { [name: string]: { scID?: string, id: number, name: string, pronouns: string, socials: { id: string, social: string, name: string }[] } } = {};
         lines.lines.map((line: any) => {
             line.runners.map((r: any) => {
@@ -63,13 +65,15 @@ async function loadOengusPeople() {
             })
         });
 
-        getSpeedControlUtil().getRunDataArray().forEach((run) => {
+        getSpeedControlUtil().getRunDataArray().forEach((run) => {  // Save existing ID from speedcontrol (so loading when switching runs works)
             run.teams.forEach(team => {
                 team.players.forEach(player => {
                     const pdata = schPeople[player.name];
+                    if (!pdata) return console.log("Skip", player.name);
                     pdata.scID = player.id;
-                    if (!pdata.pronouns && player.pronouns) pdata.pronouns = player.pronouns;
 
+                    // Save pronouns & twitch too if present (speedcontrol looks at speedrun.com profile too if it can)
+                    if (!pdata.pronouns && player.pronouns) pdata.pronouns = player.pronouns;
                     if (player.social.twitch) {
                         const twitchSocial = pdata.socials.find(s => s.social == "twitch");
                         if (twitchSocial) twitchSocial.name = player.social.twitch;
@@ -79,6 +83,7 @@ async function loadOengusPeople() {
             })
         });
 
+        // Save found people into all list
         Object.values(schPeople).forEach(p => {
             let id = p.id != -1 ? p.id.toString() : p.name;
             peopleBank.value[id] = p;

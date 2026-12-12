@@ -5,10 +5,9 @@ import opentype from 'opentype.js';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
 import { addExitTask } from '@/common/exit-hooks';
-import { BundleReplicant, sendError, sendSuccess } from '@/common/utils';
-import {
-    CellData, Display, Graphic, Images, Login, Page, Screen, Status
-} from '@/types/schemas/loupedeck';
+import { BundleReplicant } from '@/common/replicants';
+import { sendError, sendSuccess } from '@/common/utils';
+import { Display, Graphic, Images, Login, Page, Screen, Status } from '@/types/schemas/loupedeck';
 import {
     listLoupedecks, LoupedeckBufferFormat, LoupedeckControlInfo, LoupedeckControlType,
     LoupedeckDevice, LoupedeckTouchEventData, openLoupedeck

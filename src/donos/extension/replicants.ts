@@ -1,3 +1,3 @@
-import { BundleReplicant } from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
 
 export const donoSettings = BundleReplicant("donoSettings", "donos");

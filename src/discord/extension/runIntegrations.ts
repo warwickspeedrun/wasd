@@ -3,9 +3,8 @@ import {
     GuildScheduledEventPrivacyLevel, GuildScheduledEventStatus, TextChannel
 } from 'discord.js';
 
-import {
-    BundleReplicant, getNodeCG, getSpeedControlUtil, sendError, sendSuccess
-} from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
+import { getNodeCG, getSpeedControlUtil, sendError, sendSuccess } from '@/common/utils';
 import { formatRunPlayers } from '@/common/utils/formats';
 
 import { listenTo, sendTo } from '../messages';

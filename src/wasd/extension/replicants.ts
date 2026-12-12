@@ -1,7 +1,8 @@
 import { readFile } from 'fs';
 import { Configschema } from 'speedcontrol-util/types/speedcontrol/schemas';
 
-import { BundleReplicant, getNodeCG } from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
+import { getNodeCG } from '@/common/utils';
 
 const nodecg = getNodeCG();
 

@@ -4,9 +4,8 @@ import OBSWebSocket, { OBSRequestTypes } from 'obs-websocket-js';
 import path from 'path';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
-import {
-    BundleReplicant, getNodeCG, getSpeedControlUtil, sendError, sendSuccess
-} from '@/common/utils';
+import { BundleReplicant } from '@/common/replicants';
+import { getNodeCG, getSpeedControlUtil, sendError, sendSuccess } from '@/common/utils';
 import { formatRunPlayers } from '@/common/utils/formats';
 import {
     Login, ObsScene, ObsSource, PreviewScene, ProgramScene, SceneList, Status

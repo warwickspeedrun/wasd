@@ -1,8 +1,7 @@
 import osc, { Arguments, F, OscMessage } from 'osc';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
-import { AllNulls, NoNulls, sendSuccess } from '@/common/utils';
-import { Channels, Login, Muted, Status, TechMuted } from '@/types/schemas/mixer';
+import { sendSuccess } from '@/common/utils';
 
 import listeners, { ListenerTypes, listenTo, sendTo } from '../../messages';
 

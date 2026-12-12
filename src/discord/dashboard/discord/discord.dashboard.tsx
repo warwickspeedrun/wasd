@@ -17,7 +17,6 @@ function DiscordControl() {
 	const [msg, setMsg] = useState<null | { isJSON: boolean, channelID: string, channelName?: string, runID?: string }>(null);
 	const channelID = msg && msg.channelID ? msg.channelID : login?.scheduleChannel;
 	const msgRef = useRef<HTMLTextAreaElement>(null);
-	if (!status) return <></>;
 	
 	// Recieve previewMessage and display preview
 	useEffect(() => {
@@ -34,6 +33,8 @@ function DiscordControl() {
 		listenTo("previewMessage", listener);
 		return () => unlistenTo("previewMessage", listener);
 	}, []);
+	
+	if (!status) return <></>;
 
 	async function post() {
 		let content = msgRef.current?.value;

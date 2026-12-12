@@ -2,7 +2,8 @@ import type NodeCG from 'nodecg/types';
 
 import { ListenersT } from '../messages';
 import { AllReps, Bundle } from '../replicant-types';
-import { BundleReplicant, getNodeCG, sendError, sendSuccess } from '../utils';
+import { BundleReplicant } from '../replicants';
+import { getNodeCG, sendError, sendSuccess } from '../utils';
 
 type PartialNull<T> = { [P in keyof T]: T[P] | null | undefined };
 
