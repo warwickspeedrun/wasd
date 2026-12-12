@@ -3,19 +3,16 @@ import diff from 'microdiff';
 import NodeCG from 'nodecg/types';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
-import { AllNulls, NoNulls, sendError, sendSuccess } from '@/common/utils';
-import {
-    Alldonations, Campaign, Donation, Donations, Donors, Login, Milestones, Polls, Rewards,
-    Schedule, Status, Targets, Total
-} from '@/types/schemas/tiltify';
+import { sendError, sendSuccess } from '@/common/utils';
+import { listeners as webhookListeners } from '@/tiltify-webhook/messages';
+import { Campaign } from '@/types/campaign';
+import { Donation } from '@/types/schemas/tiltify';
 
-import listeners, { ListenerTypes, webhookListeners } from '../messages';
+import listeners, { ListenerTypes } from '../messages';
 import TiltifyClient from './api-client';
 import { APPROVED, UNDECIDED } from './utils/mod';
 
 import type { WebhookCommPoint } from '@/tiltify-webhook/extension/webhook';
-
-
 export class Tiltify extends CommPoint<ListenerTypes, "tiltify"> {
     client: TiltifyClient;
     public webhook: WebhookCommPoint | null = null;
@@ -25,7 +22,7 @@ export class Tiltify extends CommPoint<ListenerTypes, "tiltify"> {
     allDonoPoll?: NodeJS.Timeout;
 
     constructor() {
-        super("tiltify", { status: null, login: null, donations: null, alldonations: null, total: null, polls: null, schedule: null, targets: null, rewards: null, milestones: null, donors: null, campaign: null }, listeners);
+        super("tiltify", { status: null, login: null, donations: null, alldonations: null, total: null, polls: null, schedule: null, targets: null, rewards: null, milestones: null, donors: null }, listeners);
 
         this.client = new TiltifyClient(undefined, undefined, (...args) => this.log.info(...args), (...args) => { this.log.error(...args); this.reconnect() });
 

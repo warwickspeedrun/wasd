@@ -5,10 +5,11 @@ import { createRoot } from 'react-dom/client';
 
 import { CreateCommPointConnect } from '@/common/commpoint/login';
 import { useReplicant } from '@/common/react-hooks';
+import { listeners as WHListeners } from '@/tiltify-webhook/messages';
 import { Status } from '@/types/schemas/tiltify';
 import { Status as WHStatus } from '@/types/schemas/tiltify-webhook';
 
-import listeners, { webhookListeners } from '../messages';
+import listeners from '../messages';
 
 const root = createRoot(document.getElementById('root')!);
 
@@ -20,7 +21,7 @@ const ControlForm = CreateCommPointConnect("tiltify", listeners, {
     <div>Campaign Name: {status.campaignName}</div>
 </>);
 
-const WebhookControlForm = CreateCommPointConnect("tiltify-webhook", webhookListeners, {
+const WebhookControlForm = CreateCommPointConnect("tiltify-webhook", WHListeners, {
     webhookID: "Webhook ID",
     webhookSecret: "Webhook Signing ID",
     targetSubdomain: "Requested Subdomain (Optional, leave empty to not tunnel)"
@@ -38,7 +39,7 @@ function WebhookEnableDisable() {
 
     function toggle() {
         setLogin({ ...login, disabled: !(login?.disabled) });
-        if (status?.connected) webhookListeners.sendTo("disconnect");
+        if (status?.connected) WHListeners.sendTo("disconnect");
     }
 
     return <>

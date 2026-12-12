@@ -3,9 +3,10 @@ import {
     GuildScheduledEventPrivacyLevel, GuildScheduledEventStatus, TextChannel
 } from 'discord.js';
 
-import { getNodeCG, getSpeedControlUtil, Replicant, sendError, sendSuccess } from '@/common/utils';
+import {
+    BundleReplicant, getNodeCG, getSpeedControlUtil, sendError, sendSuccess
+} from '@/common/utils';
 import { formatRunPlayers } from '@/common/utils/formats';
-import { Config, StreamState } from '@/types/schemas/wasd';
 
 import { listenTo, sendTo } from '../messages';
 import { discord } from './index.extension';
@@ -64,7 +65,7 @@ listenTo("postMessage", async (data, ack) => {
 })
 
 // Full resync of discord events
-export const streamState = Replicant<StreamState>("streamState", "wasd");
+export const streamState = BundleReplicant("streamState", "wasd");
 listenTo("updateEvents", async (_, ack) => {
     if (!(await discord.isConnected())) return;
     const status = discord.replicants.status.value;

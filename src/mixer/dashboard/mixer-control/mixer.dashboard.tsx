@@ -12,7 +12,6 @@ import { Login, Status } from '@/types/schemas/mixer';
 
 import listeners, { ListenerTypes } from '../../messages';
 
-import type { Replicants } from "../../extension/mixer/mixer";
 function SurpressSwitch({ status }: { status: Status }) {
 	const [login, setLogin] = useReplicant("login", "mixer");
 

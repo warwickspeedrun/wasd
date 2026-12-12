@@ -1,6 +1,6 @@
 import type NodeCG from 'nodecg/types';
 
-import { addPrefix, getNodeCG } from './utils';
+import { getNodeCG } from './utils';
 
 var ncg: NodeCG.ClientAPI | NodeCG.ServerAPI;
 declare var nodecg: NodeCG.ClientAPI;
@@ -29,34 +29,34 @@ export type ListenersT<X extends Dict> = {
     };
 }
 
-export function createMessageListeners<X extends Dict>(): ListenersT<X> {
-    // Deprecated
-    function listenTo<T extends keyof X & string>(name: T, listener: Listener<X[T]>, prefix: string | undefined = undefined) {
-        const prename = addPrefix(prefix, name);
-        ncg.listenFor(prename, (data, ack) => {
-            console.debug("Calling", prename, "with", data);
-            try {
-                listener(data, ack);
-            } catch (e) {
-                console.log(`Error handling to ${name} ${e}`);
-            }
-        })
-    }
+// export function createMessageListeners<X extends Dict>(): ListenersT<X> {
+//     // Deprecated
+//     function listenTo<T extends keyof X & string>(name: T, listener: Listener<X[T]>, prefix: string | undefined = undefined) {
+//         const prename = addPrefix(prefix, name);
+//         ncg.listenFor(prename, (data, ack) => {
+//             console.debug("Calling", prename, "with", data);
+//             try {
+//                 listener(data, ack);
+//             } catch (e) {
+//                 console.log(`Error handling to ${name} ${e}`);
+//             }
+//         })
+//     }
 
-    function sendToF(name: string, data: any, prefix?: string) {
-        const prename = addPrefix(prefix, name);
-        return () => {
-            console.log("Sending", prename, "with", data);
-            return ncg.sendMessage(prename, data);
-        }
-    }
+//     function sendToF(name: string, data: any, prefix?: string) {
+//         const prename = addPrefix(prefix, name);
+//         return () => {
+//             console.log("Sending", prename, "with", data);
+//             return ncg.sendMessage(prename, data);
+//         }
+//     }
 
-    function sendTo(name: string, data: any, prefix?: string) {
-        return sendToF(name, data, prefix)();
-    }
+//     function sendTo(name: string, data: any, prefix?: string) {
+//         return sendToF(name, data, prefix)();
+//     }
 
-    return { listenTo, sendTo, sendToF }
-}
+//     return { listenTo, sendTo, sendToF }
+// }
 
 export function createMessageListenersBundle<X extends Dict>(namespace?: string, noLogList: (keyof X)[] = []): ListenersT<X> {
     const bundle = namespace || "wasd";

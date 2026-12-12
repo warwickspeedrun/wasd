@@ -23,7 +23,7 @@ export type Replicants = {
     sceneList: SceneList
 };
 
-export class OBSCommPoint extends CommPoint<ListenerTypes, Replicants> {
+export class OBSCommPoint extends CommPoint<ListenerTypes, "obs"> {
     obs: OBSWebSocket = new OBSWebSocket();
 
     // Used to avoid accidental double transitions

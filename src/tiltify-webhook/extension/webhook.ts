@@ -5,7 +5,7 @@ import TiltifyClient from '@/tiltify/extension/api-client';
 import { Tiltify } from '@/tiltify/extension/tiltify';
 
 import { CommPoint } from '../../common/commpoint/commpoint';
-import { webhookListeners, WebhookListenerTypes } from '../messages';
+import { listeners, WebhookListenerTypes } from '../messages';
 import Webhook from './api-client/lib/webhook';
 
 export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, "tiltify-webhook"> {
@@ -17,7 +17,7 @@ export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, "tiltify-w
     connectionPoll?: NodeJS.Timeout;
 
     constructor(tiltify: Tiltify, client: TiltifyClient) {
-        super("tiltify-webhook", { status: null, login: null }, webhookListeners);
+        super("tiltify-webhook", { status: null, login: null }, listeners);
 
         this.tiltify = tiltify;
         tiltify.webhook = this;

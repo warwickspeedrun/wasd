@@ -1,5 +1,5 @@
 import { createMessageListenersBundle } from '@/common/messages';
-import { Donation, Login, WebhookLogin } from '@/types/schemas/tiltify';
+import { Donation, Login } from '@/types/schemas/tiltify';
 
 import { ModStatus } from './extension/utils/mod';
 
@@ -20,15 +20,6 @@ export type ListenerTypes = {
     "set-donation-modstatus": [Donation | { id: string }, ModStatus],
 }
 
-const listeners = createMessageListenersBundle<ListenerTypes>("tiltify");
+export const listeners = createMessageListenersBundle<ListenerTypes>("tiltify");
 export default listeners;
 export const { listenTo, sendTo, sendToF } = listeners;
-
-
-export type WebhookListenerTypes = {
-    "connect": Partial<WebhookLogin>,
-    "disconnect": undefined,
-    "connected": undefined
-}
-
-export const webhookListeners = createMessageListenersBundle<WebhookListenerTypes>("tiltify-webhook");

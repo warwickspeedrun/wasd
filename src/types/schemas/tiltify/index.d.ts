@@ -2,8 +2,6 @@
 // @ts-ignore
 export * from './alldonations';
 // @ts-ignore
-export * from './campaign';
-// @ts-ignore
 export * from './donations';
 // @ts-ignore
 export * from './donors';
@@ -26,7 +24,6 @@ export * from './total';
 
 export type Replicants = {
     "alldonations": import("./alldonations").Alldonations,
-    "campaign": import("./campaign").Campaign,
     "donations": import("./donations").Donations,
     "donors": import("./donors").Donors,
     "login": import("./login").Login,

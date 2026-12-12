@@ -1,16 +1,15 @@
 import { readFile } from 'fs';
 import { Configschema } from 'speedcontrol-util/types/speedcontrol/schemas';
 
-import { getNodeCG, Replicant } from '@/common/utils';
-import { Config, Countdown, CustomBreakText, SceneData, StreamState } from '@/types/schemas/wasd';
+import { BundleReplicant, getNodeCG } from '@/common/utils';
 
 const nodecg = getNodeCG();
 
-export const sceneData = Replicant<SceneData>("sceneData", "wasd");
-export const cusomBreakText = Replicant<CustomBreakText>("customBreakText", "wasd");
-export const countdown = Replicant<Countdown>('countdown', "wasd");
-export const config = Replicant<Config>("config", "wasd");
-export const streamState = Replicant<StreamState>("streamState", "wasd");
+export const sceneData = BundleReplicant("sceneData", "wasd");
+export const cusomBreakText = BundleReplicant("customBreakText", "wasd");
+export const countdown = BundleReplicant("countdown", "countdown");
+export const config = BundleReplicant("config", "wasd");
+export const streamState = BundleReplicant("streamState", "wasd");
 
 try {
     // Hacky way to read the default marathon code from speedcontrol

@@ -1,8 +1,8 @@
 
-import { F, I } from 'osc';
+import { I } from 'osc';
 
-import { getNodeCG, Replicant, sendError, sendSuccess, storeNodeCG } from '@/common/utils';
-import { Channels, Login, Muted, TechMuted } from '@/types/schemas';
+import { getNodeCG, sendError, sendSuccess } from '@/common/utils';
+import { Channels } from '@/types/schemas';
 
 import { listenTo } from '../../messages';
 import { getX32 } from './utils';

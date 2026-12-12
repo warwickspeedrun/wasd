@@ -187,7 +187,7 @@ export class FoobarCommPoint extends CommPoint<ListenerTypes, "music"> {
                     let artwork = musicData?.artwork;
                     if (newSong) {  // If new song, fetch artwork
                         try {   // Fetch artwork and convert to base64 - currently hardcoded to png
-                            const imgBytes = await this.request("get", "/artwork/current").then(r => r.bytes());
+                            const imgBytes = await this.request("get", "/artwork/current").then((r: any) => r.bytes());
                             const imgStr = Buffer.from(imgBytes).toString("base64");
                             artwork = `data:image/png;base64,${imgStr}`;
                         } catch (e) {
