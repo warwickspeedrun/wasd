@@ -1,5 +1,5 @@
 
-import type NodeCG from '@nodecg/types';
+import type NodeCG from 'nodecg/types';
 import './common/exit-hooks';
 
 import { storeNodeCG } from './common/utils';

@@ -6,8 +6,8 @@ import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
 import { RunData, RunDataArray } from 'speedcontrol-util/types/speedcontrol';
 import { RunDataActiveRunSurrounding } from 'speedcontrol-util/types/speedcontrol/schemas';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import {
     findMilestones, MilestoneCard, PollCard, RewardCard, TargetCard
 } from '@/donos/dashboard/reader/components/incentives';
@@ -178,8 +178,8 @@ function HR() {
 }
 
 export function UpNext({ className }: { className?: string }) {
-    const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });
-    const [runDataActiveRunSurrounding,] = useReplicant<RunDataActiveRunSurrounding>("runDataActiveRunSurrounding", { previous: undefined, current: undefined, next: undefined }, { namespace: "nodecg-speedcontrol" });
+    const [runDataArray,] = useReplicant("runDataArray", "nodecg-speedcontrol");
+    const [runDataActiveRunSurrounding,] = useReplicant("runDataActiveRunSurrounding", "nodecg-speedcontrol");
 
     const runId = runDataActiveRunSurrounding?.next;
     const run = runDataArray && runId ? runDataArray.find(r => r.id === runId) : undefined;
@@ -194,15 +194,15 @@ export function Slides({ side }: { side?: boolean }) {
     const [index, setIndex] = useState(0);
     const [Func, setFunc] = useState<PageComp>(() => RunsComp);
 
-    const [total,] = useReplicant<Total>("total", { "currency": "GBP", "value": 0 });
-    const [milestones,] = useReplicant<Milestones>("milestones", [], { namespace: "tiltify" });
-    const [polls,] = useReplicant<Polls>("polls", [], { namespace: "tiltify" });
-    const [targets,] = useReplicant<Targets>("targets", [], { namespace: "tiltify" });
-    const [rewards,] = useReplicant<Rewards>("rewards", [], { namespace: "tiltify" });
-    const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });
-    const [runDataActiveRunSurrounding,] = useReplicant<RunDataActiveRunSurrounding>("runDataActiveRunSurrounding", { previous: undefined, current: undefined, next: undefined }, { namespace: "nodecg-speedcontrol" });
-    const [custom,] = useReplicant<CustomBreakText>("customBreakText", {});
-    const [state,] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
+    const [total,] = useReplicant("total", "tiltify");
+    const [milestones,] = useReplicant("milestones", "tiltify");
+    const [polls,] = useReplicant("polls", "tiltify");
+    const [targets,] = useReplicant("targets", "tiltify");
+    const [rewards,] = useReplicant("rewards", "tiltify");
+    const [runDataArray,] = useReplicant("runDataArray", "nodecg-speedcontrol");
+    const [runDataActiveRunSurrounding,] = useReplicant("runDataActiveRunSurrounding", "nodecg-speedcontrol");
+    const [custom,] = useReplicant("customBreakText", "wasd");
+    const [state,] = useReplicant("streamState", "wasd");
     const [refreshTime, setRefreshTime] = useState<number>(Date.now());
 
     const args = { total, milestones, polls, targets, rewards, custom, runDataArray, runDataActiveRunSurrounding, state };

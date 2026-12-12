@@ -1,4 +1,3 @@
-import type NodeCG from '@nodecg/types';
 import { getNodeCG } from '@/common/utils';
 import { Message, MsgRef } from '@/types/schemas';
 

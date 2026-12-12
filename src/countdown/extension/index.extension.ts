@@ -68,10 +68,10 @@ const instance = new CountdownTimer();
 instance.on('tick', (value, state) => { countdown.value = { value, state } });
 instance.update();
 
-listenTo("countdown.start", () => instance.start());
-listenTo("countdown.reset", () => instance._reset());
-listenTo("countdown.pause", () => instance.pause());
-listenTo("countdown.unpause", () => instance.start());
-listenTo("countdown.add", (ms) => instance.add(ms));
-listenTo("countdown.set", (ms) => instance.setRemaining(ms));
+listenTo("start", () => instance.start());
+listenTo("reset", () => instance._reset());
+listenTo("pause", () => instance.pause());
+listenTo("unpause", () => instance.start());
+listenTo("add", (ms) => instance.add(ms));
+listenTo("set", (ms) => instance.setRemaining(ms));
 

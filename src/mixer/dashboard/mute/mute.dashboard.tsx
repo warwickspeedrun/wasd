@@ -10,9 +10,9 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
 import { RunDataActiveRun, RunDataTeam, Timer } from 'speedcontrol-util/types/speedcontrol';
-import { useReplicant } from 'use-nodecg';
 
 import { CommPointStatus } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
 import { getNodeCG } from '@/common/utils';
 import { formatTeamName } from '@/common/utils/formats';
 import { Channels, Muted, Status, TechMuted } from '@/types/schemas/mixer';
@@ -52,7 +52,7 @@ function copyToParams(mic: string | null) {
 }
 
 function MicChoice({ setMic }: { setMic: (m: string) => void }) {
-	const [channels,] = useReplicant<Channels>("channels", { dcas: {}, mics: {}, tech: -1, scenes: {}, mutegroups: {} }, { namespace: "mixer" });
+	const [channels,] = useReplicant("channels", "mixer");
 
 	if (!channels || !channels.mics) return <>No active mics</>;
 	const url = new URL(window.location.href);
@@ -65,8 +65,8 @@ function MicChoice({ setMic }: { setMic: (m: string) => void }) {
 }
 
 function TimerButtons(props: { mic: string }) {
-	const [run,] = useReplicant<RunDataActiveRun>("runDataActiveRun", { id: "", teams: [], customData: {} }, { namespace: "nodecg-speedcontrol" });
-	const [timer,] = useReplicant<Timer>("timer", { time: "", state: "finished", milliseconds: 0, timestamp: 0, teamFinishTimes: {} }, { namespace: "nodecg-speedcontrol" });
+	const [run,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
+	const [timer,] = useReplicant("timer", "nodecg-speedcontrol");
 
 	if (!run || !timer) return;
 	if (!run.teams || run.teams.length == 0 || run.teams.length > 2) return;
@@ -109,7 +109,7 @@ function MuteIndicator({ micMuted, talkback }: { micMuted: boolean | undefined, 
 }
 
 function MuteControl({ mic }: { mic: string }) {
-	const [muted,] = useReplicant<Muted>("muted", {}, { namespace: "mixer" });
+	const [muted,] = useReplicant("muted", "mixer");
 	const [held, setHeld] = useState(false);
 	const [wasMuted, setWasMuted] = useState<boolean | undefined>(undefined);
 	const [debounce, setDebounce] = useState<NodeJS.Timeout | undefined>(undefined);
@@ -154,8 +154,8 @@ function MuteControl({ mic }: { mic: string }) {
 }
 
 function TechMute() {
-	const [channels,] = useReplicant<Channels>("channels", { dcas: {}, mics: {}, tech: -1, scenes: {}, mutegroups: {} }, { namespace: "mixer" });
-	const [techMuted,] = useReplicant<TechMuted>("techMuted", {}, { namespace: "mixer" });
+	const [channels,] = useReplicant("channels", "mixer");
+	const [techMuted,] = useReplicant("techMuted", "mixer");
 
 	if (techMuted === undefined) return <></>;
 	function talkToggle(m: string) {
@@ -184,7 +184,7 @@ function TechMute() {
 
 
 function MutePanel() {
-	const [status,] = useReplicant<Status>("status", { "connected": "disconnected" }, { namespace: "mixer" });
+	const [status,] = useReplicant("status", "mixer");
 
 	const [mic, setMic] = useState(fetchFromParams());
 	useEffect(() => {

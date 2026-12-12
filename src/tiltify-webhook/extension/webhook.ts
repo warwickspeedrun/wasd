@@ -1,21 +1,14 @@
 import { Request, Response } from 'express';
 import localtunnel from 'localtunnel';
 
-import { WebhookLogin, WebhookStatus } from '@/types/schemas/tiltify';
+import TiltifyClient from '@/tiltify/extension/api-client';
+import { Tiltify } from '@/tiltify/extension/tiltify';
 
 import { CommPoint } from '../../common/commpoint/commpoint';
-import { buildSchemaPath, BundleReplicant } from '../../common/utils';
 import { webhookListeners, WebhookListenerTypes } from '../messages';
-import TiltifyClient from './api-client';
-import { Tiltify } from './tiltify';
+import Webhook from './api-client/lib/webhook';
 
-export type WebhookReplicants = {
-    status: WebhookStatus,
-    login: WebhookLogin
-}
-
-const tunnels: localtunnel.Tunnel[] = [];
-export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, WebhookReplicants> {
+export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, "tiltify-webhook"> {
     client: TiltifyClient;
     tunnel?: localtunnel.Tunnel;
 
@@ -24,13 +17,11 @@ export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, WebhookRep
     connectionPoll?: NodeJS.Timeout;
 
     constructor(tiltify: Tiltify, client: TiltifyClient) {
-        super("tiltify-webhook", {
-            status: BundleReplicant("status", "tiltify-webhook", { schemaPath: buildSchemaPath("tiltify", "webhookStatus") }),
-            login: BundleReplicant("login", "tiltify-webhook", { schemaPath: buildSchemaPath("tiltify", "webhookLogin") }),
-        }, webhookListeners);
+        super("tiltify-webhook", { status: null, login: null }, webhookListeners);
 
         this.tiltify = tiltify;
         tiltify.webhook = this;
+        client.Webhook = new Webhook(tiltify.client);
         this.client = client;
 
         // Create recieving endpoint for webhook
@@ -65,7 +56,7 @@ export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, WebhookRep
         this.replicants.status.value.url = null;
 
         // Save secret to authenticate incoming messages
-        this.client.Webhook.secret = login.webhookSecret;
+        this.client.Webhook!.secret = login.webhookSecret;
 
         // Activate webhook
         const activateData = await this.client._doRequest(`private/webhook_endpoints/${login.webhookID}/activate`, 'POST');
@@ -144,7 +135,7 @@ export class WebhookCommPoint extends CommPoint<WebhookListenerTypes, WebhookRep
         const webhookID = this.replicants.login.value.webhookID;
         const campaignID = this.tiltify?.replicants.login.value.campaignID;
         if (webhookID && campaignID && await this.isConnected()) {
-            this.client.Webhook.delete(webhookID, campaignID, d => this.log.info("Disconnected from webhook", d));
+            this.client.Webhook!.delete(webhookID, campaignID, d => this.log.info("Disconnected from webhook", d));
         }
     }
 }

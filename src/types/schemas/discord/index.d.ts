@@ -5,3 +5,9 @@ export * from './events';
 export * from './login';
 // @ts-ignore
 export * from './status';
+
+export type Replicants = {
+    "events": import("./events").Events,
+    "login": import("./login").Login,
+    "status": import("./status").Status
+}

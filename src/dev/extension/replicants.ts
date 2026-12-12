@@ -1,5 +1,4 @@
 
-import { Replicant } from '@/common/utils';
-import { ReplicantList } from '@/types/schemas/common';
+import { BundleReplicant } from '@/common/utils';
 
-export const people = Replicant<ReplicantList>("replicantList", "common");
+export const replicantList = BundleReplicant("replicantList", "dev");

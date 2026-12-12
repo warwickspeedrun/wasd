@@ -11,3 +11,12 @@ export * from './programScene';
 export * from './sceneList';
 // @ts-ignore
 export * from './status';
+
+export type Replicants = {
+    "login": import("./login").Login,
+    "namespaces": import("./namespaces").Namespaces,
+    "previewScene": import("./previewScene").PreviewScene,
+    "programScene": import("./programScene").ProgramScene,
+    "sceneList": import("./sceneList").SceneList,
+    "status": import("./status").Status
+}

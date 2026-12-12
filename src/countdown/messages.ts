@@ -1,12 +1,12 @@
-import { createMessageListeners } from '@/common/messages';
+import { createMessageListenersBundle } from '@/common/messages';
 
 type ListenerTypes = {
-    "countdown.start": undefined,
-    "countdown.reset": undefined,
-    "countdown.pause": undefined,
-    "countdown.unpause": undefined,
-    "countdown.add": number,
-    "countdown.set": number
+    "start": undefined,
+    "reset": undefined,
+    "pause": undefined,
+    "unpause": undefined,
+    "add": number,
+    "set": number
 }
 
-export const { sendTo, sendToF, listenTo } = createMessageListeners<ListenerTypes>();
+export const { sendTo, sendToF, listenTo } = createMessageListenersBundle<ListenerTypes>("countdown");

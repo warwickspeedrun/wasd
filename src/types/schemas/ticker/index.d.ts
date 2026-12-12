@@ -7,3 +7,10 @@ export * from './current';
 export * from './pools';
 // @ts-ignore
 export * from './queue';
+
+export type Replicants = {
+    "bank": import("./bank").Bank,
+    "current": import("./current").Current,
+    "pools": import("./pools").Pools,
+    "queue": import("./queue").Queue
+}

@@ -1,9 +1,11 @@
+import type NodeCG from 'nodecg/types';
 import { Server } from 'socket.io';
 import { io } from 'socket.io-client';
 
-import { ClientToServerEvents, ServerToClientEvents } from '@nodecg/types/types/socket-protocol';
-
 import { externalServer } from './htmlproxy';
+
+type ClientToServerEvents = NodeCG.SocketProtocol["clientToServer"];
+type ServerToClientEvents = NodeCG.SocketProtocol["serverToClient"]
 
 const ioServer = new Server(externalServer);
 

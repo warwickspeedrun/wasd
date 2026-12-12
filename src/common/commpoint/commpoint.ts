@@ -1,6 +1,7 @@
-import NodeCG from '@nodecg/types';
+import type NodeCG from 'nodecg/types';
 
 import { ListenersT } from '../messages';
+import { AllReps, Bundle } from '../replicant-types';
 import { BundleReplicant, getNodeCG, sendError, sendSuccess } from '../utils';
 
 type PartialNull<T> = { [P in keyof T]: T[P] | null | undefined };
@@ -13,25 +14,34 @@ export type Messages<C> = {
 };
 
 export type ConnStatus = "connected" | "connecting" | "disconnected" | "error" | "retrying";
-export type ReplicantTypes<S extends { connected: ConnStatus }, L> = {
-    status: S,
-    login: L
-}
+
+// Generates lists of bundles suitable for comm points with status & login replicants (doesn't type check them)
+// Cursed ternary notation, sorry not sorry
+export type CommPointBundles = {
+    [B in Bundle]: 
+        "status" extends keyof AllReps[B] ?
+        AllReps[B]["status"] extends { connected: ConnStatus } ?
+        "login" extends keyof AllReps[B] ? 
+        AllReps[B]["login"] extends { [field: string]: any } ? B
+        : never : never : never : never
+}[Bundle];
 
 // Type forces all replicants to be included
-export type Replicants<R> = { [replicant in keyof R]-?: NodeCG.ServerReplicantWithSchemaDefault<R[replicant]> };
+type ReplicantName<B extends CommPointBundles> = keyof AllReps[B] & string;
+export type Replicants<B extends CommPointBundles> = {
+    [repName in ReplicantName<B>]: NodeCG.ServerReplicantWithSchemaDefault<AllReps[B][repName]>
+};
 
 export abstract class CommPoint<
-    M extends Messages<L>,
-    R extends ReplicantTypes<S, L>,
-    S extends { connected: ConnStatus; } = R["status"],
-    L = R["login"]
+    M extends Messages<R["login"]>,
+    B extends CommPointBundles,
+    R extends AllReps[B] = AllReps[B]
 > {
-    protected namespace: string;
+    protected namespace: B;
     protected nodecg = getNodeCG();
     public log: NodeCG.Logger;
 
-    public replicants: Replicants<R>;
+    public replicants: Replicants<B>;
     protected listeners: ListenersT<M>;
 
     protected initialRetryPeriod = 1;
@@ -46,18 +56,19 @@ export abstract class CommPoint<
      * @param replicants List of all replicants. Values may be null, these will be created with BundleReplicant
      * @param listeners Listeners for the comm point. Created with createMessageListenersBundle
      */
-    constructor(namespace: string, replicants: PartialNull<Replicants<R>>, listeners: ListenersT<M>, checkConnection = false) {
+    constructor(namespace: B, replicants: PartialNull<Replicants<B>>, listeners: ListenersT<M>, checkConnection = false) {
         this.nodecg = getNodeCG();
         this.log = new this.nodecg.Logger(namespace);
         this.namespace = namespace;
 
         // Build any non-created replicants with default method
         for (const key in replicants) {
-            if (replicants[key] === null || replicants[key] === undefined) {
-                replicants[key] = BundleReplicant(key, this.namespace);
+            const replicantName = key as ReplicantName<B>;
+            if (replicants[replicantName] === null || replicants[replicantName] === undefined) {
+                replicants[replicantName] = BundleReplicant(replicantName, namespace);
             }
         }
-        this.replicants = replicants as Replicants<R>;
+        this.replicants = replicants as Replicants<B>;
         this.listeners = listeners;
 
         this.log.debug(`${namespace} comm point constructed`);

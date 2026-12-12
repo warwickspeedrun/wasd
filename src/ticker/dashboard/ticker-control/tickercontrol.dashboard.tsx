@@ -1,18 +1,18 @@
 import '@/common/uwcs-bootstrap.css';
 
 import { klona } from 'klona';
+import NodeCG from 'nodecg/types';
 import { createRef, useEffect, useState } from 'react';
 import { DragDropContext, DraggableLocation, DragStart, DropResult } from 'react-beautiful-dnd';
 import { ArrowCounterclockwise, Pause, Play, PlusLg, Trash } from 'react-bootstrap-icons';
 import Accordion from 'react-bootstrap/Accordion';
 import Button from 'react-bootstrap/Button';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { SafeMarkdown } from '@/common/utils/barmarkdown';
 import { Configschema } from '@/types/schemas';
 import { Bank, Current, MsgRef, Pools, Queue } from '@/types/schemas/ticker';
-import NodeCG from '@nodecg/types';
 
 import { sendTo, sendToF } from '../../messages';
 import { PoolComp } from './components/msgpool';
@@ -122,10 +122,10 @@ export function MsgControlPanel() {
 	const [hv, setHover] = useState<HoverStates>({ dragging: false, hoverQueue: false, showBin: false });
 	const [prelude, setPrelude] = useState<PreludeInfo>(defaultPrelude());
 
-	const [pools,] = useReplicant<Pools>("pools", {});
-	const [bank,] = useReplicant<Bank>("bank", {});
-	const [queue, setQueue] = useReplicant<Queue>("queue", { "name": "Queue", "priority": 0, "msgs": [] });
-	const [current, setCurrent] = useReplicant<Current>("current", { "text": "", "msgID": null, "endTime": 0 });
+	const [pools,] = useReplicant("pools", "ticker");
+	const [bank,] = useReplicant("bank", "ticker");
+	const [queue, setQueue] = useReplicant("queue", "ticker");
+	const [current, setCurrent] = useReplicant("current", "ticker");
 	// console.log(pools);
 	if (!pools) return <h2>Not loaded messages</h2>;
 

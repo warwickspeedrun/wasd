@@ -1,10 +1,9 @@
 import Button from 'react-bootstrap/Button';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { APPROVED, CENSORED, ModStatus, UNDECIDED } from '@/tiltify/extension/utils/mod';
 import { sendTo } from '@/tiltify/messages';
-import { Donation, DonoSettings } from '@/types/schemas';
-import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
+import { Donation } from '@/types/schemas';
 
 import { DonoProp } from '../utils';
 import * as icons from './icons';
@@ -45,7 +44,7 @@ export function ModButton(props: ModButtonProps) {
 }
 
 export function Buttons({ dono }: DonoProp) {
-    const [settings, _] = useReplicant<DonoSettings>("donoSettings", { autoapprove: false });
+    const [settings, _] = useReplicant("donoSettings", "donos");
     const whitelist = !settings?.autoapprove || dono.timeToApprove === 8.64e15;
 
     var censorBtn: React.JSX.Element;

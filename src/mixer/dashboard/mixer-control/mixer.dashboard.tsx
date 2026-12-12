@@ -5,16 +5,16 @@ import { ExclamationTriangleFill, InfoCircleFill } from 'react-bootstrap-icons';
 import Alert from 'react-bootstrap/Alert';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
 import { Login, Status } from '@/types/schemas/mixer';
 
 import listeners, { ListenerTypes } from '../../messages';
 
 import type { Replicants } from "../../extension/mixer/mixer";
 function SurpressSwitch({ status }: { status: Status }) {
-	const [login, setLogin] = useReplicant<Login>("login", { "ip": "", "port": 10024 }, { namespace: "mixer" });
+	const [login, setLogin] = useReplicant("login", "mixer");
 
 	return <>{(status.connected == "connected" && login) && <div className={login.suppress ? "text-danger mt-2" : "mt-2"}>
 		{login?.suppress ? <ExclamationTriangleFill /> : <InfoCircleFill />}
@@ -28,10 +28,10 @@ function SurpressSwitch({ status }: { status: Status }) {
 	</>
 }
 
-const ControlForm = CreateCommPointConnect<ListenerTypes, Replicants>("mixer", listeners, {
+const ControlForm = CreateCommPointConnect<ListenerTypes, "mixer">("mixer", listeners, {
 	ip: "Mixer IP",
 	port: "Mixer Port"
-} as const, { ip: "", port: 0 }, { connected: "disconnected" }, SurpressSwitch, l => l.port = Number(l.port));
+} as const, SurpressSwitch, l => l.port = Number(l.port));
 
 const root = createRoot(document.getElementById('root')!);
 root.render(<ControlForm />);

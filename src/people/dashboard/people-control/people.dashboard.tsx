@@ -1,18 +1,18 @@
 import '@/common/uwcs-bootstrap.css';
 import './people.scss';
 
+import NodeCG from 'nodecg/types';
 import { useState } from 'react';
 import { DragStart, DropResult } from 'react-beautiful-dnd';
 import { PenFill } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { GroupProps, TwoColDnD } from '@/common/components/dndlist';
 import Editable from '@/common/components/editable';
+import { useReplicant } from '@/common/react-hooks';
 import { Category, Config, Configschema, People, PeopleBank, Person } from '@/types/schemas';
-import NodeCG from '@nodecg/types';
 
 import { sendToF } from '../../messages';
 import { EditModal } from './editPerson';
@@ -20,8 +20,8 @@ import { EditModal } from './editPerson';
 declare const nodecg: NodeCG.ClientAPI<Configschema>;
 
 function ControlButtons() {
-	const [v,] = useReplicant<boolean>("timerChangesDisabled", false, { namespace: "nodecg-speedcontrol" });
-	const [config,] = useReplicant<Config>("config", { "oengusShortcode": "code", "oengusScheduleSlug": "slug" });
+	const [v,] = useReplicant("timerChangesDisabled", "nodecg-speedcontrol");
+	const [config,] = useReplicant("config", "wasd");
 
 	if (v === undefined) return null;
 	return <InputGroup className="p-2 w-100 bg-body" style={{ position: "absolute", bottom: 0, zIndex: 999 }} >
@@ -86,10 +86,12 @@ function onDragEnd({ source, destination }: DropResult, src: Category, dest: Cat
 
 
 export function PeoplePanel() {
-	const [people,] = useReplicant<People>("people", { all: { name: "", people: [] } });
-	const [peopleBank, setPeopleBank] = useReplicant<PeopleBank>("peopleBank", {});
+	const [people,] = useReplicant("people", "people");
+	const [peopleBank, setPeopleBank] = useReplicant("peopleBank", "people");
 	const [editPerson, setEditPerson] = useState<string | null>(null);
 	const [hv, setHover] = useState({ dragging: false, showBin: false });
+
+	if (!people || !peopleBank) return;
 
 	function changePersonProp(id: string, person: Person) {
 		console.log(id, person);

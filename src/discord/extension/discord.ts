@@ -1,30 +1,18 @@
 import {
-    Client, Events, GatewayIntentBits, GuildScheduledEventCreateOptions, GuildScheduledEventManager,
-    GuildScheduledEventStatus, MessageCreateOptions, MessagePayload, REST, Routes, TextChannel
+    Client, Events, GatewayIntentBits, GuildScheduledEventCreateOptions, GuildScheduledEventStatus,
+    MessageCreateOptions, MessagePayload, REST, Routes
 } from 'discord.js';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
-import { AllUndef, NoUndef } from '@/common/utils';
-import { Events as EventsRep, Login, Status } from '@/types/schemas/discord';
 
-import listeners, { ListenerTypes, listenTo } from '../messages';
+import listeners, { ListenerTypes } from '../messages';
 
-const replicants = {
-    status: undefined as undefined | Status,
-    login: undefined as undefined | Login,
-
-    events: undefined as undefined | EventsRep,
-}
-
-export type Replicants = NoUndef<typeof replicants>;
-const replicantNamesOnly = replicants as AllUndef<typeof replicants>;
-
-export class DiscordCommPoint extends CommPoint<ListenerTypes, Replicants> {
+export class DiscordCommPoint extends CommPoint<ListenerTypes, "discord"> {
     client: Client | undefined;
     rest: REST | undefined;
 
     constructor() {
-        super("discord", replicantNamesOnly, listeners);
+        super("discord", { "login": null, "status": null, "events": null }, listeners);
     }
 
     /**

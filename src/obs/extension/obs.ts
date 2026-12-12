@@ -1,4 +1,5 @@
 import fsPromises from 'fs/promises';
+import NodeCG from 'nodecg/types';
 import OBSWebSocket, { OBSRequestTypes } from 'obs-websocket-js';
 import path from 'path';
 
@@ -10,7 +11,6 @@ import { formatRunPlayers } from '@/common/utils/formats';
 import {
     Login, ObsScene, ObsSource, PreviewScene, ProgramScene, SceneList, Status
 } from '@/types/schemas/obs';
-import NodeCG from '@nodecg/types';
 
 import listeners, { ListenerTypes, listenTo, sendTo } from '../messages';
 

@@ -6,19 +6,7 @@ import { Channels, Login, Muted, Status, TechMuted } from '@/types/schemas/mixer
 
 import listeners, { ListenerTypes, listenTo, sendTo } from '../../messages';
 
-const replicants = {
-    status: null as null | Status,
-    login: null as null | Login,
-
-    muted: null as null | Muted,
-    techMuted: null as null | TechMuted,
-    channels: null as null | Channels
-}
-
-export type Replicants = NoNulls<typeof replicants>;
-const replicantNamesOnly = replicants as AllNulls<typeof replicants>;
-
-export class MixerCommPoint extends CommPoint<ListenerTypes, Replicants> {
+export class MixerCommPoint extends CommPoint<ListenerTypes, "mixer"> {
     private conn!: osc.UDPPort;
 
     // Refreshes fader subscription every 8 seconds
@@ -29,7 +17,7 @@ export class MixerCommPoint extends CommPoint<ListenerTypes, Replicants> {
     private faderIntervals: { [k: string]: NodeJS.Timeout } = {};
 
     constructor() {
-        super("mixer", replicantNamesOnly, listeners);
+        super("mixer", { status: null, login: null, muted: null, techMuted: null, channels: null }, listeners);
     }
 
     async _connect() {

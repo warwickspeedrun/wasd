@@ -1,17 +1,14 @@
+import '@/common/custom.d.ts';
 import '@/common/uwcs-bootstrap.css';
 import '../assets/graphic.scss';
 import './bar.scss';
-import '@/common/custom.d.ts';
 
-import Markdown from 'markdown-to-jsx';
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { SafeMarkdown } from '@/common/utils/barmarkdown';
-import { formatAmount, formatTime } from '@/common/utils/formats';
-import { Current } from '@/types/schemas';
-import { Total } from '@/types/schemas/tiltify';
+import { formatAmount } from '@/common/utils/formats';
 
 import specialeffect from '../assets/specialeffect-exclam.png';
 import logo from '../assets/wasd-w.svg';
@@ -22,7 +19,7 @@ function VR() {
 }
 
 export function Bar() {
-    const [total, _] = useReplicant<Total>("total", { "currency": "GBP", "value": 0 }, { namespace: "tiltify" });
+    const [total,] = useReplicant("total", "tiltify");
     const timeFormat = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "numeric" });
 
     const [time, setTime] = useState(timeFormat.format(Date.now()));
@@ -50,7 +47,7 @@ export function Bar() {
 }
 
 export function BarAnnouncement() {
-    const [current,] = useReplicant<Current>("current", { "text": "", "msgID": null, "endTime": 0 });
+    const [current,] = useReplicant("current", "ticker");
     return <div className="tickerouter">
         <AnimTextFit transitionName='fade-wait' enterTimeout={500} leaveTimeout={1000} animKey={current?.msgID ?? ""} className="ticker lh-1">
             <SafeMarkdown>{current?.text || ""}</SafeMarkdown>

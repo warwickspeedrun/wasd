@@ -1,5 +1,6 @@
 import clone from 'clone';
 import diff from 'microdiff';
+import NodeCG from 'nodecg/types';
 
 import { CommPoint } from '@/common/commpoint/commpoint';
 import { AllNulls, NoNulls, sendError, sendSuccess } from '@/common/utils';
@@ -7,53 +8,24 @@ import {
     Alldonations, Campaign, Donation, Donations, Donors, Login, Milestones, Polls, Rewards,
     Schedule, Status, Targets, Total
 } from '@/types/schemas/tiltify';
-import NodeCG from '@nodecg/types';
 
 import listeners, { ListenerTypes, webhookListeners } from '../messages';
 import TiltifyClient from './api-client';
 import { APPROVED, UNDECIDED } from './utils/mod';
 
-import type { WebhookCommPoint } from './webhook';
+import type { WebhookCommPoint } from '@/tiltify-webhook/extension/webhook';
 
-const replicants = {
-    status: null as null | Status,
-    login: null as null | Login,
 
-    donations: null as null | Donations,
-    alldonations: null as null | Alldonations,
-    total: null as null | Total,
-    polls: null as null | Polls,
-    schedule: null as null | Schedule,
-    targets: null as null | Targets,
-    rewards: null as null | Rewards,
-    milestones: null as null | Milestones,
-    donors: null as null | Donors
-    // login: Login,
-
-    // donations: Donations,
-    // allDonations: Alldonations,
-    // total: Total,
-    // polls: Polls,
-    // schedule: Schedule,
-    // targets: Targets,
-    // rewards: Rewards,
-    // milestones: Milestones,
-    // donors: Donors
-}
-
-export type Replicants = NoNulls<typeof replicants>;
-const replicantNamesOnly = replicants as AllNulls<typeof replicants>;
-
-export class Tiltify extends CommPoint<ListenerTypes, Replicants> {
+export class Tiltify extends CommPoint<ListenerTypes, "tiltify"> {
     client: TiltifyClient;
-    public webhook?: WebhookCommPoint;
+    public webhook: WebhookCommPoint | null = null;
 
     donoPoll?: NodeJS.Timeout;
     basicsPoll?: NodeJS.Timeout;
     allDonoPoll?: NodeJS.Timeout;
 
     constructor() {
-        super("tiltify", replicantNamesOnly, listeners);
+        super("tiltify", { status: null, login: null, donations: null, alldonations: null, total: null, polls: null, schedule: null, targets: null, rewards: null, milestones: null, donors: null, campaign: null }, listeners);
 
         this.client = new TiltifyClient(undefined, undefined, (...args) => this.log.info(...args), (...args) => { this.log.error(...args); this.reconnect() });
 

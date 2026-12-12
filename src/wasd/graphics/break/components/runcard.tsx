@@ -3,13 +3,10 @@ import './slides.scss';
 import Card from 'react-bootstrap/Card';
 import { Textfit } from 'react-textfit';
 import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { formatRunPlayers, formatTime } from '@/common/utils/formats';
-import { StreamState } from '@/types/schemas';
-
-// import 'nodecg-dono-control/src/dashboard/reader/reader.graphic.css';
-import { msToApproxTimeString } from '../../../../countdown/utils';
+import { msToApproxTimeString } from '@/countdown/utils';
 
 export function RunTime({ run, minsBehind, delay }: { run: RunData, minsBehind?: number, delay?: boolean }) {
     const date = new Date(run.scheduledS! * 1000);
@@ -24,7 +21,7 @@ export function RunTime({ run, minsBehind, delay }: { run: RunData, minsBehind?:
 
 
 export function RunCard({ run, delay, isNext }: { run: RunData, delay?: boolean, isNext?: boolean }) {
-    const [state,] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
+    const [state,] = useReplicant("streamState", "wasd");
     if (!run || !state) return null;
 
     const runners = formatRunPlayers(run);

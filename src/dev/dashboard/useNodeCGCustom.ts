@@ -1,9 +1,13 @@
-import { klona as clone } from 'klona/json';
-import { useEffect, useState } from 'react';
-
-import NodeCG from '@nodecg/types';
+import NodeCG from 'nodecg/types';
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 
 declare const nodecg: NodeCG.ClientAPI;
+
+type UseReplicantOptions<T> = {
+    defaultValue?: T;
+    bundle?: string;
+    persistent?: boolean;
+}
 
 /**
  * Subscribe to a replicant, returns tuple of the replicant value and `setValue` function.
@@ -13,58 +17,51 @@ declare const nodecg: NodeCG.ClientAPI;
  * @param initialValue Initial value to pass to `useState` function
  * @param options Options object. Currently supports the optional `namespace` option
  */
-export const useReplicant = <T>(
-    replicantName: string,
-    initialValue: T,
-    options?: NodeCG.Replicant.Options<T> & { namespace?: string },
-): [T | undefined, (newValue: T) => void, NodeCG.ClientReplicant<T>] => {
-    const [value, updateValue] = useState<T | undefined>(initialValue);
+export const useReplicant = <V, T = V>(
+	replicantName: string,
+	{ bundle, defaultValue, persistent }: UseReplicantOptions<T> = {},
+) => {
+	const replicant = useMemo(() => {
+		if (typeof bundle === "string") {
+			return nodecg.Replicant<T>(replicantName, bundle, {
+				defaultValue,
+				persistent,
+			});
+		}
+		return nodecg.Replicant<T>(replicantName, { defaultValue, persistent });
+	}, [bundle, defaultValue, persistent, replicantName]);
 
-    const replicantOptions =
-        options &&
-        ({
-            persistent: options.persistent,
-            schemaPath: options.schemaPath,
-        } satisfies typeof options);
+	const [value, setValue] = useState(replicant.value);
+	const [, forceUpdate] = useReducer((x: boolean) => !x, false);
 
-    if (options && 'defaultValue' in options) {
-        (
-            replicantOptions as NodeCG.Replicant.OptionsWithDefault<T>
-        ).defaultValue = options.defaultValue;
-    }
+	useEffect(() => {
+		const changeHandler = (newValue: T | undefined): void => {
+			setValue((oldValue) => {
+				if (newValue === oldValue) {
+					// return newValue;
+					forceUpdate();
+				}
+				// return clone(newValue);
+				return newValue;
+			});
+		};
+		replicant.on("change", changeHandler);
+		return () => {
+			replicant.removeListener("change", changeHandler);
+		};
+	}, [replicant]);
 
-    let replicant: NodeCG.ClientReplicant<T>;
-    if (options?.namespace) {
-        replicant = nodecg.Replicant(
-            replicantName,
-            options.namespace,
-            replicantOptions,
-        );
-    } else {
-        replicant = nodecg.Replicant(replicantName, replicantOptions);
-    }
+	const updateValue = useCallback(
+		(newValue: T | ((oldValue?: T) => void)) => {
+			if (typeof newValue === "function") {
+				// eslint-disable-next-line @typescript-eslint/no-unsafe-call
+				(newValue as any)(replicant.value);
+			} else {
+				replicant.value = newValue;
+			}
+		},
+		[replicant],
+	);
 
-    useEffect(() => {
-        const changeHandler = (newValue: T | undefined): void => {
-            updateValue((oldValue) => {
-                if (newValue !== oldValue) {
-                    return newValue;
-                }
-                // replicant.value has always the same reference. Cloning to cause re-rendering
-                return clone(newValue);
-            });
-        };
-        replicant.on('change', changeHandler);
-        return () => {
-            replicant.removeListener('change', changeHandler);
-        };
-    }, [replicant]);
-
-    return [
-        value,
-        (newValue) => {
-            replicant.value = newValue;
-        },
-        replicant
-    ];
+	return [value, updateValue, replicant] as const;
 };

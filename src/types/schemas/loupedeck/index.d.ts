@@ -7,3 +7,10 @@ export * from './images';
 export * from './login';
 // @ts-ignore
 export * from './status';
+
+export type Replicants = {
+    "display": import("./display").Display,
+    "images": import("./images").Images,
+    "login": import("./login").Login,
+    "status": import("./status").Status
+}

@@ -6,19 +6,18 @@ import { useState } from 'react';
 import { Modal } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { CreateCommPointConnect } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
 import { getParentAt } from '@/loupedeck/common/jsonDeep';
-import NodeCG from '@nodecg/types';
 
 import { RepEditor } from '../../dev/dashboard/codeeditor';
 import { useReplicant as useReplicantCustom } from '../../dev/dashboard/useNodeCGCustom';
 import listeners, { sendTo, sendToF } from '../messages';
 import Blank from './blank.png';
 
-import type { Display, Images } from '@/types/schemas/loupedeck';
-const ControlForm = CreateCommPointConnect("loupedeck", listeners, {}, {}, { connected: "disconnected" });
+import type { Display } from '@/types/schemas/loupedeck';
+const ControlForm = CreateCommPointConnect("loupedeck", listeners, {});
 
 const gridWidth = 5;
 const gridHeight = 3;
@@ -27,7 +26,8 @@ const pixelWidth = 96;
 const yCoords = Array(...Array(gridHeight).keys());
 const xCoords = Array(...Array(gridWidth).keys());
 
-function ButtonEditModal<T>(props: { label: string, path: string, rep: [T, (v: T) => any, NodeCG.ClientReplicant<T>], close: () => any }) {
+
+function ButtonEditModal<T>(props: { label: string, path: string, rep: ReturnType<typeof useReplicantCustom<T, T>>, close: () => any }) {
     if (!props.rep[0]) return;
     const [parent, child] = getParentAt(props.rep[0], props.path);
     if (!parent) props.close();
@@ -46,7 +46,7 @@ function ButtonEditModal<T>(props: { label: string, path: string, rep: [T, (v: T
     // }
 
     function insertData(v: any) {
-        const newData = clone(props.rep[0]);
+        const newData = clone(props.rep[0]) as T;
         const [newParent, newChild] = getParentAt(newData, props.path);
         newParent[newChild] = v;
         return newData;
@@ -55,7 +55,6 @@ function ButtonEditModal<T>(props: { label: string, path: string, rep: [T, (v: T
     function validate(v: any) {
         const newData = insertData(v);
 
-        let valid: any;
         try {
             const valid = props.rep[2].validate(newData);
             return valid;
@@ -80,8 +79,8 @@ function ButtonEditModal<T>(props: { label: string, path: string, rep: [T, (v: T
 }
 
 function LoupedeckPanel() {
-    const [images,] = useReplicant<Images | undefined>("images", undefined, { namespace: "loupedeck" });
-    const rep = useReplicantCustom<Display | undefined>("display", undefined, { namespace: "loupedeck" });
+    const [images,] = useReplicant("images", "loupedeck");
+    const rep = useReplicantCustom<Display, Display>("display", { bundle: "loupedeck" });
     const [display, ,] = rep;
     const [edit, setEdit] = useState<null | [string, string]>(null);
     if (!images || !display) return;
@@ -108,7 +107,7 @@ function LoupedeckPanel() {
             {yCoords.map(y => xCoords.map(x => <LoupedeckButton key={y * gridWidth + x} index={y * gridWidth + x} image={images[y * gridWidth + x]} />))}
         </div>
 
-        {edit && <ButtonEditModal<Display | undefined> label={edit[0]} path={edit[1]} rep={rep} close={() => setEdit(null)} />}
+        {edit && <ButtonEditModal label={edit[0]} path={edit[1]} rep={rep} close={() => setEdit(null)} />}
 
         <Form.Select aria-label="Edit Button" value={edit || "edit"} onChange={editClick}>
             <option value="edit">Edit Button</option>

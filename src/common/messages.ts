@@ -1,10 +1,9 @@
-import NodeCG from '@nodecg/types';
-import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
+import type NodeCG from 'nodecg/types';
 
 import { addPrefix, getNodeCG } from './utils';
 
-var ncg: NodeCGAPIClient | NodeCG.ServerAPI;
-declare var nodecg: NodeCGAPIClient;
+var ncg: NodeCG.ClientAPI | NodeCG.ServerAPI;
+declare var nodecg: NodeCG.ClientAPI;
 try {
     ncg = nodecg;
 } catch {

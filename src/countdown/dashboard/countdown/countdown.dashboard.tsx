@@ -1,5 +1,6 @@
 import '@/common/uwcs-bootstrap.css';
 
+import NodeCG from 'nodecg/types';
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import {
     ArrowCounterclockwise, PauseFill, PenFill, PlayFill, SendFill
@@ -11,12 +12,11 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Modal from 'react-bootstrap/Modal';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import Editable from '@/common/components/editable';
+import { useReplicant } from '@/common/react-hooks';
 import { sendTo } from '@/countdown/messages';
 import { Configschema, Countdown, CountdownText } from '@/types/schemas';
-import NodeCG from '@nodecg/types';
 
 import { msToTimeString } from '../../utils';
 
@@ -45,7 +45,7 @@ export function TimerEditModal({ countdown, setEditing }: { countdown: Countdown
 		const time = m * 60 + s;
 
 		if (time) {
-			sendTo("countdown.set", time * 1000);
+			sendTo("set", time * 1000);
 			setEditing(false);
 		}
 	}
@@ -72,11 +72,11 @@ export function TimerEditModal({ countdown, setEditing }: { countdown: Countdown
 
 
 function CountdownForm() {
-	const [cdText, setCDText] = useReplicant<CountdownText>("countdownText", "Back Soon");
+	const [cdText, setCDText] = useReplicant("countdownText", "countdown");
 
 	function resetCountdown(e: FormEvent) {
 		e.preventDefault();
-		sendTo("countdown.reset");
+		sendTo("reset");
 	}
 
 	return (
@@ -88,7 +88,7 @@ function CountdownForm() {
 }
 
 function CDForm({ resetCountdown }: { resetCountdown: (e: FormEvent) => void }) {
-	const [countdown,] = useReplicant<Countdown>("countdown", { "value": 0, "state": "paused" });
+	const [countdown,] = useReplicant("countdown", "countdown");
 
 	const [editing, setEditing] = useState<boolean>(false);
 
@@ -97,18 +97,18 @@ function CDForm({ resetCountdown }: { resetCountdown: (e: FormEvent) => void }) 
 	function playPauseCountdown(e: FormEvent) {
 		e.preventDefault();
 		if (countdown!.state == "ended") {
-			sendTo("countdown.start");
+			sendTo("start");
 		} else if (countdown!.state == "running") {
-			sendTo("countdown.pause");
+			sendTo("pause");
 		} else if (countdown!.state == "paused") {
-			sendTo("countdown.unpause");
+			sendTo("unpause");
 		}
 	}
 
 	function addTime(t: number) {
 		return (e: FormEvent) => {
 			e.preventDefault();
-			sendTo("countdown.add", t * 1000);
+			sendTo("add", t * 1000);
 		}
 	}
 

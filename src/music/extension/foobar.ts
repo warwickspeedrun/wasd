@@ -7,17 +7,7 @@ import { Login, MusicData, Status } from '@/types/schemas/music';
 import listeners, { ListenerTypes, listenTo } from '../messages';
 import { Foobar2000 } from './foobar2000';
 
-const replicants = {
-    status: undefined as undefined | Status,
-    login: undefined as undefined | Login,
-
-    musicData: undefined as undefined | MusicData,
-}
-
-export type Replicants = NoUndef<typeof replicants>;
-const replicantNamesOnly = replicants as AllUndef<typeof replicants>;
-
-export class FoobarCommPoint extends CommPoint<ListenerTypes, Replicants> {
+export class FoobarCommPoint extends CommPoint<ListenerTypes, "music"> {
 
     private auth: string | undefined;
     private headers: HeadersInit | undefined;
@@ -32,7 +22,7 @@ export class FoobarCommPoint extends CommPoint<ListenerTypes, Replicants> {
     // private positionInterval: NodeJS.Timeout | undefined;
 
     constructor() {
-        super("music", replicantNamesOnly, listeners);
+        super("music", { status: null, login: null, musicData: null }, listeners);
 
         // Function upon receiving update from Foobar: parse response and call processUpdate to update replicant
         const onEvent = (event: EventSourceMessage) => {

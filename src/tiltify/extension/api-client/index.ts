@@ -1,12 +1,8 @@
-import axios, { AxiosError, AxiosRequestConfig, Method } from "axios";
-import type { Router } from 'express';
-import type { Request, Response } from 'express-serve-static-core';
+import axios, { AxiosError, AxiosRequestConfig, Method } from 'axios';
 
-import Campaign from "./lib/campaign";
-import Webhook from "./lib/webhook";
+import Campaign from './lib/campaign';
 
-
-type TiltifyResponse<T> = { data: T, metadata: { after: string } };
+import type Webhook from '@/tiltify-webhook/extension/api-client/lib/webhook';
 
 export default class TiltifyClient {
     clientID?: string;
@@ -22,7 +18,7 @@ export default class TiltifyClient {
     oauthUrl = "https://v5api.tiltify.com/oauth/token";
 
     public Campaigns: Campaign;
-    public Webhook: Webhook;
+    public Webhook?: Webhook;
 
     /**
      * A TiltifyClient contains all of the sub-types that exist on the Tiltify API
@@ -41,7 +37,7 @@ export default class TiltifyClient {
         // this.FundraisingEvents = new FundraisingEvents(this);
         // this.Team = new Team(this);
         // this.User = new User(this);
-        this.Webhook = new Webhook(this);
+        // this.Webhook = new Webhook(this);
     }
 
     /**

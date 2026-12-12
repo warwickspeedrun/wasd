@@ -8,6 +8,7 @@ import { promisify } from 'util';
 import chalk from 'chalk';
 import fse from 'fs-extra';
 import { compileFromFile } from 'json-schema-to-typescript';
+import Utils from 'json-schema-to-typescript/dist/src/utils.js'
 
 const writeFilePromise = promisify(fs.writeFile);
 const deleteFilePromise = promisify(fs.rm);
@@ -20,6 +21,8 @@ const style = {
 const newFiles = [];
 const rootIndexFile = [];
 const targetDir = "src/types/schemas";
+
+const replicants = {};
 
 
 // Generate configschema.json
@@ -50,6 +53,7 @@ function config() {
 // TODO: Also copy schemas to extensions/schemas and reference from there
 function action(inDir) {
     console.log(inDir);
+    replicants[inDir] = [];
     const processCwd = process.cwd();
     const schemasDir = path.resolve(processCwd, "src", inDir, "schemas");
     if (!fs.existsSync(schemasDir)) {
@@ -82,19 +86,25 @@ function action(inDir) {
     const indexFiles = ['/* eslint-disable */'];
 
     for (const schema of schemas) {
+        const repName = schema.replace(/\.json$/i, '');
+        
         indexFiles.push('// @ts-ignore');
-        indexFiles.push(`export * from './${schema.replace(/\.json$/i, '')}';`);
+        indexFiles.push(`export * from './${repName}';`);
+        
+        replicants[inDir][repName] = Utils.toSafeString(repName);
 
         compile(
             path.resolve(schemasDir, schema),
-            path.resolve(outDir, schema.replace(/\.json$/i, '.d.ts')),
+            path.resolve(outDir, repName + '.d.ts'),
             schemasDir,
         );
     }
 
     // Build subdir index file
     const indexPath = path.resolve(outDir, 'index.d.ts');
-    const indexPromise = writeFilePromise(indexPath, `${indexFiles.join('\n')}\n`);
+    const repObj = Object.entries(replicants[inDir]).map(([k, v]) => `    "${k}": import("./${k}").${v}`).join(",\n");
+    const repDec = `export type Replicants = {\n${repObj}\n}`;
+    const indexPromise = writeFilePromise(indexPath, `${indexFiles.join('\n')}\n\n${repDec}\n`);
     newFiles.push(indexPath);
 
     rootIndexFile.push('// @ts-ignore');
@@ -119,7 +129,9 @@ export default function main() {
 
     // Build root index file
     const rootPath = path.resolve(targetDir, 'index.d.ts');
-    const rootPromise = writeFilePromise(rootPath, `${rootIndexFile.join('\n')}\n`);
+    const repObj = Object.entries(replicants).map(([k, v]) => `    "${k}": import("./${k}").Replicants;`).join("\n");
+    const repDec = `export type Replicants = {\n${repObj}\n}`;
+    const rootPromise = writeFilePromise(rootPath, `${rootIndexFile.join('\n')}\n\n${repDec}\n`);
     newFiles.push(rootPath);
     promises.push(rootPromise);
 

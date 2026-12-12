@@ -5,17 +5,18 @@ import { FloatingLabel } from 'react-bootstrap';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import { useReplicant } from 'use-nodecg';
 
 import { ListenersT } from '@/common/messages';
+import { useReplicant } from '@/common/react-hooks';
 import { Configschema } from '@/types/schemas';
-import NodeCG from '@nodecg/types';
 
-import { ConnStatus, Messages, ReplicantTypes } from './commpoint';
+import { AllReps } from '../replicant-types';
+import { CommPointBundles, ConnStatus, Messages } from './commpoint';
 
+import type NodeCG from 'nodecg/types';
 declare const nodecg: NodeCG.ClientAPI<Configschema>;
 
-export function CommPointStatus({ status, bundle }: { status?: ConnStatus, bundle?: string }) {
+export function CommPointStatus({ status, bundle }: { status?: ConnStatus, bundle?: CommPointBundles }) {
     if (bundle) return <CommPointStatusFromBundle bundle={bundle} />
     switch (status) {
         case "connected": return <Badge bg="success">Connected</Badge>
@@ -27,21 +28,26 @@ export function CommPointStatus({ status, bundle }: { status?: ConnStatus, bundl
     return null;
 }
 
-function CommPointStatusFromBundle({ bundle }: { bundle: string }) {
-    const [status,] = useReplicant<{ connected?: ConnStatus }>("status", { "connected": "disconnected" }, { namespace: bundle });
+function CommPointStatusFromBundle<B extends CommPointBundles>({ bundle }: { bundle: B }) {
+    const [status,] = useReplicant("status", bundle);
 
     return <CommPointStatus status={status?.connected} />
 }
 
-export function CreateCommPointConnect<
-    M extends Messages<L>,
-    R extends ReplicantTypes<S, L>,
-    S extends { connected: ConnStatus; } = R["status"],
-    L = R["login"]
->(namespace: string, listeners: ListenersT<M>, fields: { [key in keyof Partial<L>]: string }, defaultLogin: L, defaultStatus: S, ExtraStatus?: (props: { status: S }) => React.JSX.Element | undefined, transformLogin?: (login: Partial<L>) => void) {
 
+export function CreateCommPointConnect<
+    M extends Messages<R["login"]>,
+    B extends CommPointBundles,
+    R extends AllReps[B] = AllReps[B]
+>(
+    namespace: B,
+    listeners: ListenersT<M>,
+    fields: { [key in keyof Partial<R["login"]>]: string },
+    ExtraStatus?: (props: { status: R["status"] }) => React.JSX.Element | undefined,
+    transformLogin?: (login: Partial<R["login"]>) => void
+) {
     function ConnectForm() {
-        const [login,] = useReplicant<L>("login", defaultLogin, { namespace: namespace });
+        const [login,] = useReplicant("login", namespace);
         console.log(login);
         const refs = useRef<{ [key: string]: HTMLInputElement }>({});
 
@@ -52,14 +58,14 @@ export function CreateCommPointConnect<
             for (let key of Object.keys(fields)) {
                 login[key] = String(refs.current[key].value);
             }
-            if (transformLogin) transformLogin(login as Partial<L>);
+            if (transformLogin) transformLogin(login as Partial<R["login"]>);
 
-            listeners.sendTo("connect", login as Partial<L>);
+            listeners.sendTo("connect", login as Partial<R["login"]>);
         }
 
         return <Form onSubmit={connect} className="vstack gap-3">
             {Object.keys(fields).map((key) => {
-                const field = key as keyof L & string;
+                const field = key as keyof R["login"] & string;
                 return <FormInput key={field} field={field} label={fields[field]!} defaultValue={login ? String(login[field] || "") : ""} refs={refs} />;
             })}
             <Button type="submit">Connect</Button>
@@ -91,7 +97,7 @@ export function CreateCommPointConnect<
 
 
     function ControlForms() {
-        const [status,] = useReplicant<S>("status", defaultStatus, { "namespace": namespace });
+        const [status,] = useReplicant("status", namespace);
 
         const notConnecting = !status || status.connected === "disconnected" || status.connected === "error";
         return <div className="m-3">

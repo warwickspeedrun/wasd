@@ -7,11 +7,11 @@ import Dropdown from 'react-bootstrap/Dropdown';
 import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Modal from 'react-bootstrap/Modal';
-import { useReplicant } from 'use-nodecg';
 
 import { DnDTransitionsList, InsertHandle } from '@/common/components/dndlist';
 import Editable from '@/common/components/editable';
-import { Icon, Person, Social, Socials } from '@/types/schemas';
+import { useReplicant } from '@/common/react-hooks';
+import { Icon, Person, Social } from '@/types/schemas';
 
 import { sendTo } from '../../messages';
 
@@ -28,7 +28,7 @@ export function SocialIcon({ icon }: { icon: Icon }) {
 }
 
 function SocialSelect({ social, setSocial }: { social: string, setSocial: (s: string) => void }) {
-    const [socials,] = useReplicant<Socials>("socials", { "unknown": { "name": "Unknown", "iconType": "svg", "icon": "" } });
+    const [socials,] = useReplicant("socials", "people");
     var icon = socials![social];
     if (!icon) icon = socials!.unknown;
     return <Dropdown>

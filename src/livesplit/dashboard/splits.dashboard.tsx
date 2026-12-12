@@ -2,16 +2,13 @@ import '@/common/uwcs-bootstrap.css';
 import './splits.dashboard.css';
 
 import moment from 'moment';
-import { CSSProperties, useEffect, useState } from 'react';
+import { CSSProperties } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import { ArrowCounterclockwise, TrashFill, X } from 'react-bootstrap-icons';
-import Container from 'react-bootstrap/Container';
-import FormControl from 'react-bootstrap/FormControl';
 import { createRoot } from 'react-dom/client';
-import { RunData, RunDataActiveRun, RunDataTeam } from 'speedcontrol-util/types/speedcontrol';
-import { useReplicant } from 'use-nodecg';
+import { RunData, RunDataTeam } from 'speedcontrol-util/types/speedcontrol';
 
-import { getNodeCG } from '@/common/utils';
+import { useReplicant } from '@/common/react-hooks';
 import { formatTeamName } from '@/common/utils/formats';
 import { Split, Splits } from '@/types/schemas';
 
@@ -88,7 +85,7 @@ function SplitsUpload({setSplits}: {setSplits: (s: Splits) => any}) {
 }
 
 function SplitsView({splits, setSplits}: {splits: Splits, setSplits: (s: Splits) => any}) {
-    const [run,] = useReplicant<RunDataActiveRun>("runDataActiveRun", { id: "", teams: [], customData: {} }, { namespace: "nodecg-speedcontrol" });
+    const [run,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
     if (!run || !splits) return;
     console.log(run.teams);
     const inIframe = window.self !== window.top;
@@ -167,7 +164,7 @@ function SplitDisplay({run, split}: {run : RunData, split: Split}) {
 }
 
 export function SplitsComp() {
-    const [splits, setSplits] = useReplicant<Splits>("splits", null, { namespace: "livesplit" });
+    const [splits, setSplits] = useReplicant("splits", "livesplit");
     return <div className="m-3">
         {splits ? <SplitsView splits={splits!} setSplits={setSplits} />
                 : <SplitsUpload setSplits={setSplits} />}

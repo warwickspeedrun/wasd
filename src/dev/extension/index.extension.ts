@@ -1,4 +1,1 @@
-export { };
-
-import('./replicants'); // async (hopefully)
-
+import './replicants';

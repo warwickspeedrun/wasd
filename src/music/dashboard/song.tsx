@@ -3,13 +3,12 @@ import './song.scss';
 import { CSSProperties } from 'react';
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
-import { useReplicant } from 'use-nodecg';
 
-import { MusicData, Status } from '@/types/schemas/music';
+import { useReplicant } from '@/common/react-hooks';
 
 export function CurrentSong({ height, maxFontSize }: { height?: number, maxFontSize?: number }) {
-    const [track,] = useReplicant<MusicData>("musicData", null, { namespace: "music" });
-    const [status,] = useReplicant<Status>("status", { connected: "disconnected", playing: false }, { namespace: "music" });
+    const [track,] = useReplicant("musicData", "music");
+    const [status,] = useReplicant("status", "music");
 
     if (!status || status.connected != "connected" || !status.playing || !track) return null;
 

@@ -7,12 +7,11 @@ import { ExclamationTriangleFill, Search } from 'react-bootstrap-icons';
 import Container from 'react-bootstrap/Container';
 import FormControl from 'react-bootstrap/FormControl';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { CommPointStatus } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
 import { APPROVED } from '@/tiltify/extension/utils/mod';
-import { sendTo, sendToF } from '@/tiltify/messages';
-import { Status, Total } from '@/types/schemas/tiltify';
+import { sendTo } from '@/tiltify/messages';
 
 import { AllDonations, DonorsComp, LiveDonations } from './components/donolists';
 import * as icons from './components/icons';
@@ -47,12 +46,12 @@ function copyToParams(settings: SortSettings) {
 }
 
 function TotalComp() {
-	const [total,] = useReplicant<Total>("total", { currency: "GBP", value: 0 }, { namespace: "tiltify" });
+	const [total,] = useReplicant("total", "tiltify");
 	return <b>Total: {formatAmount(total)}</b>;
 }
 
 export function Reader() {
-	const [status,] = useReplicant<Status>("status", { "connected": "disconnected" }, { namespace: "tiltify" });
+	const [status,] = useReplicant("status", "tiltify");
 	const [sortSettings, setSortSettings] = useState(fetchFromParams());
 	const [showDanger, setShowDanger] = useState(false);
 	useEffect(() => {

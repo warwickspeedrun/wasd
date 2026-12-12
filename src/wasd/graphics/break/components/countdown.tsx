@@ -1,14 +1,11 @@
 import './countdown.scss';
 
-import { useReplicant } from 'use-nodecg';
-
-import { Countdown, CountdownText } from '@/types/schemas';
-
-import { msToApproxTimeString, msToTimeString } from '../../../../countdown/utils';
+import { useReplicant } from '@/common/react-hooks';
+import { msToApproxTimeString } from '@/countdown/utils';
 
 export function CountdownComp() {
-    const [countdown,] = useReplicant<Countdown>("countdown", { "value": 0, "state": "paused" });
-    const [cdText] = useReplicant<CountdownText>("countdownText", "Back Soon");
+    const [countdown,] = useReplicant("countdown", "countdown");
+    const [cdText] = useReplicant("countdownText", "countdown");
     if (!countdown) return null;
 
     return <div className="countdown fw-semibold">

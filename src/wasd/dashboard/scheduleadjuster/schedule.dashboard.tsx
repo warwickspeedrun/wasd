@@ -2,14 +2,13 @@ import '@/common/uwcs-bootstrap.css';
 
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import Editable from '@/common/components/editable';
-import { Config, StreamState } from '@/types/schemas';
+import { useReplicant } from '@/common/react-hooks';
 
 function ScheduleAdjuster() {
-	const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
-	const [config, setConfig] = useReplicant<Config>("config", { "oengusShortcode": "code", "oengusScheduleSlug": "slug" });
+	const [state,] = useReplicant("streamState", "wasd");
+	const [config, setConfig] = useReplicant("config", "wasd");
 	if (!state || !config) return;
 
 	return <div className="m-3">

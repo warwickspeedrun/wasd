@@ -3,10 +3,11 @@ import path from 'path';
 import SpeedcontrolUtil from 'speedcontrol-util';
 import { NodeCGServer } from 'speedcontrol-util/types/nodecg/lib/nodecg-instance';
 
-import type NodeCG from '@nodecg/types';
+import { AllReps, Bundle, Replicant, ReplicantType } from '../replicant-types';
+
+import type NodeCG from 'nodecg/types';
 
 import type { Configschema } from '@/types/schemas';
-
 export type NoNulls<T> = { [P in keyof T]: NonNullable<T[P]>; };
 export type AllNulls<T> = { [P in keyof T]: null; };
 
@@ -14,26 +15,29 @@ export type NoUndef<T> = { [P in keyof T]: Exclude<T[P], undefined>; };
 export type AllUndef<T> = { [P in keyof T]: undefined; };
 
 // Define typed replicant, find schema in schemas/component/name.json
-export function Replicant<T>(name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-    const path = "schemaPath" in args ? args["schemaPath"] : buildSchemaPath(component, name);
-    if (path && !fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${component}/${name}`);
-    return ncg.Replicant<T>(name, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
+// export function Replicant<T>(name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
+//     const path = "schemaPath" in args ? args["schemaPath"] : buildSchemaPath(component, name);
+//     if (path && !fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${component}/${name}`);
+//     return ncg.Replicant<T>(name, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
+// }
+
+export function BundleReplicant<
+    T extends AllReps[B][R], R extends keyof AllReps[B] & string, B extends keyof AllReps & string
+>(name: R, bundle: B, args: NodeCG.Replicant.OptionsNoDefault = {}) {
+    const path = args["schemaPath"] ? args["schemaPath"] : buildSchemaPath(bundle, name);
+    if (!fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${bundle}/${name}`);
+    return ncg.Replicant<T>(name, bundle, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
 }
 
-export function BundleReplicant<T>(name: string, namespace: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-    const path = args["schemaPath"] ? args["schemaPath"] : buildSchemaPath(namespace, name);
-    if (!fs.existsSync(path)) ncg.log.error(`Cannot find schema ${path} for replicant ${namespace}/${name}`);
-    return ncg.Replicant<T>(name, namespace, { "schemaPath": path, ...args }) as unknown as NodeCG.ServerReplicantWithSchemaDefault<T>;
-}
 
-export function addPrefix(prefix: string | undefined, name: string) {
-    return prefix ? `${prefix}:${name}` : name;
-}
+// export function addPrefix(prefix: string | undefined, name: string) {
+//     return prefix ? `${prefix}:${name}` : name;
+// }
 
-export function PrefixedReplicant<T>(prefix: string, name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
-    const prefixed = addPrefix(prefix, name);
-    return Replicant<T>(prefixed, component, { schemaPath: buildSchemaPath(component, name), ...args });
-}
+// export function PrefixedReplicant<T>(prefix: string, name: string, component: string, args: NodeCG.Replicant.OptionsNoDefault = {}) {
+//     const prefixed = addPrefix(prefix, name);
+//     return Replicant<T>(prefixed, component, { schemaPath: buildSchemaPath(component, name), ...args });
+// }
 
 
 // NodeCG Message send error or success ack

@@ -30,14 +30,14 @@ export type LoupeReplicants = {
     images: Images
 }
 
-export class Loupedeck extends CommPoint<ListenerTypes, LoupeReplicants> {
+export class Loupedeck extends CommPoint<ListenerTypes, "loupedeck"> {
     loupedeck: LoupedeckDevice | null = null;
     // currentDisplay: (CellData | null)[] = [];
-    currentBuffers: (Buffer<ArrayBuffer> | null)[] = [];
+    currentBuffers: (Buffer | null)[] = [];
     imgCache: { [url: string]: string } = {};
 
-    whiteBuffer: Buffer<ArrayBuffer> | null = null;
-    blackBuffer: Buffer<ArrayBuffer> | null = null;
+    whiteBuffer: Buffer | null = null;
+    blackBuffer: Buffer | null = null;
 
     constructor() {
         super("loupedeck", {
@@ -330,14 +330,14 @@ export class Loupedeck extends CommPoint<ListenerTypes, LoupeReplicants> {
         this.drawBuffer(index, output);
     }
 
-    async drawBuffer(index: number, output: Buffer<ArrayBuffer>) {
+    async drawBuffer(index: number, output: Buffer) {
         // Draw buffer, record currentBuffer
         if (!this.loupedeck) return;
         this.currentBuffers[index] = output;
         this.drawBufferTemp(index, output);
     }
 
-    async drawBufferTemp(index: number, output: Buffer<ArrayBuffer>) {
+    async drawBufferTemp(index: number, output: Buffer) {
         // Draw buffer, don't record currentBuffer
         if (!this.loupedeck) return;
         await this.loupedeck.drawKeyBuffer(index, output, LoupedeckBufferFormat.RGB)

@@ -1,13 +1,13 @@
-import '../../../common/uwcs-bootstrap.css';
+import '@/common/uwcs-bootstrap.css';
 
 import { useEffect, useRef, useState } from 'react';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
-import { SceneData, SceneInfo } from '@/types/schemas';
+import { useReplicant } from '@/common/react-hooks';
+import { SceneData, SceneInfo } from '@/types/schemas/wasd';
 
-import type NodeCG from '@nodecg/types';
+import type NodeCG from 'nodecg/types';
 declare const nodecg: NodeCG.ServerAPI;
 
 
@@ -118,7 +118,7 @@ function SceneEditor({ sceneInfo, setSceneInfo}: { sceneInfo: SceneInfo, setScen
 }
 
 function MainForm() {
-    const [sceneData, setSceneData] = useReplicant<SceneData>("sceneData", {});
+    const [sceneData, setSceneData] = useReplicant("sceneData", "wasd");
     const [selected, setSelected] = useState<string | undefined>(undefined);
 
     if (!sceneData) return;

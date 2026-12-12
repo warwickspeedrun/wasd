@@ -10,7 +10,7 @@ import { loupedeck } from './loupedeck';
 import { redrawIfNecessary, resetCache } from './redraw';
 import { getReplicant } from './utils';
 
-import type NodeCG from '@nodecg/types';
+import type NodeCG from 'nodecg/types';
 const nodecg = getNodeCG();
 
 type CellRep = { [name: string]: NodeCG.ServerReplicant<unknown> };

@@ -8,17 +8,17 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Stack from 'react-bootstrap/Stack';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { CreateCommPointConnect } from '@/common/commpoint/login';
-import { PreviewScene, ProgramScene, SceneList, Status } from '@/types/schemas/obs';
+import { useReplicant } from '@/common/react-hooks';
+import { Status } from '@/types/schemas/obs';
 
 import { Replicants } from '../../extension/obs';
 import listeners, { ListenerTypes, sendTo, sendToF } from '../../messages';
 
 export function OBSStatuses({ status }: { status: Status }) {
-	const [previewScene,] = useReplicant<PreviewScene>("previewScene", null, { namespace: "obs" });
-	const [programScene,] = useReplicant<ProgramScene>("programScene", null, { namespace: "obs" });
+	const [previewScene,] = useReplicant("previewScene", "obs");
+	const [programScene,] = useReplicant("programScene", "obs");
 	if (!status) return;
 
 	return <div className="mt-3">
@@ -42,10 +42,8 @@ function SceneButton(props: { sceneName: string, studio: boolean, disabled?: boo
 	</Button>
 }
 
-const defaultStatus = { "connected": "disconnected" as const, "streaming": false, "recording": false, "studioMode": false, "transitioning": false, "moveCams": false, "controlRecording": true };
-
 function OBSSettings() {
-	const [status, setStatus] = useReplicant<Status>("status", defaultStatus, { namespace: "obs" });
+	const [status, setStatus] = useReplicant("status", "obs");
 	return <details className="m-3 d-block card p-2">
 		<summary><span className="h6">Settings</span></summary>
 		<InputGroup className="mt-2">
@@ -73,10 +71,10 @@ function OBSSettings() {
 }
 
 function ScenesForm() {
-	const [sceneListRep,] = useReplicant<SceneList>("sceneList", [], { namespace: "obs" });
-	const [previewSceneRep,] = useReplicant<PreviewScene>("previewScene", null, { namespace: "obs" });
-	const [programSceneRep,] = useReplicant<ProgramScene>("programScene", null, { namespace: "obs" });
-	const [status,] = useReplicant<Status>("status", defaultStatus, { namespace: "obs" });
+	const [sceneListRep,] = useReplicant("sceneList", "obs");
+	const [previewSceneRep,] = useReplicant("previewScene", "obs");
+	const [programSceneRep,] = useReplicant("programScene", "obs");
+	const [status,] = useReplicant("status", "obs");
 
 	if (!status || status.connected != "connected") return null;
 	return <div className="vstack m-3">
@@ -91,10 +89,10 @@ function ScenesForm() {
 }
 
 
-const ControlForm = CreateCommPointConnect<ListenerTypes, Replicants>("obs", listeners, {
+const ControlForm = CreateCommPointConnect<ListenerTypes, "obs">("obs", listeners, {
 	ip: "OBS Websocket URL",
 	password: "OBS Websocket Password",
-} as const, { ip: "127.0.0.1", password: "" }, defaultStatus, OBSStatuses);
+} as const, OBSStatuses);
 
 const root = createRoot(document.getElementById('root')!);
 root.render(<div>

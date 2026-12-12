@@ -4,18 +4,15 @@ import '../overlay/overlay.graphic.scss';
 import './comms.scss';
 
 import { CSSProperties, PropsWithChildren } from 'react';
-import { createRoot } from 'react-dom/client';
-import { RunDataArray } from 'speedcontrol-util/types/speedcontrol';
-import { RunDataActiveRunSurrounding } from 'speedcontrol-util/types/speedcontrol/schemas';
-import { useReplicant } from 'use-nodecg';
+
+import { useReplicant } from '@/common/react-hooks';
 
 import { RunCard } from '../break/components/runcard';
-import { Slides, UpNext } from '../break/components/slides';
-import { Camera, SceneInfoContext } from '../overlay/components/cam';
+import { UpNext } from '../break/components/slides';
 
 function CurrentRun({ className }: { className?: string }) {
-    const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });
-    const [runDataActiveRunSurrounding,] = useReplicant<RunDataActiveRunSurrounding>("runDataActiveRunSurrounding", { previous: undefined, current: undefined, next: undefined }, { namespace: "nodecg-speedcontrol" });
+    const [runDataArray,] = useReplicant("runDataArray", "nodecg-speedcontrol");
+    const [runDataActiveRunSurrounding,] = useReplicant("runDataActiveRunSurrounding", "nodecg-speedcontrol");
 
     const runId = runDataActiveRunSurrounding?.current;
     const run = runDataArray && runId ? runDataArray.find(r => r.id === runId) : undefined;

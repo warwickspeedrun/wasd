@@ -1,6 +1,6 @@
-import React, { Ref, useContext } from 'react';
-import { RunData, Timer } from 'speedcontrol-util/types/speedcontrol';
-import { useReplicant } from 'use-nodecg';
+import { useContext } from 'react';
+
+import { useReplicant } from '@/common/react-hooks';
 
 import { SceneInfoContext } from './cam';
 import { FittingText } from './FittingText';
@@ -20,7 +20,7 @@ export function Game({ vertical, race }: { vertical?: boolean, race?: boolean })
 }
 
 export function TimerComp({ textfit }: { textfit?: boolean }) {
-    const [timer,] = useReplicant<Timer | undefined>("timer", undefined, { namespace: "nodecg-speedcontrol" })
+    const [timer,] = useReplicant("timer", "nodecg-speedcontrol");
     const sceneInfo = useContext(SceneInfoContext);
     const run = sceneInfo.run;
 

@@ -1,16 +1,11 @@
 import './cam.scss';
 
-import { it } from 'node:test';
 import { createContext, CSSProperties, useContext, useEffect, useRef, useState } from 'react';
-import { useReplicant } from 'use-nodecg';
 
-import { ObsSource, ObsTransform, SceneList } from '@/types/schemas/obs';
+import { useReplicant } from '@/common/react-hooks';
+import { listenTo, sendTo, unlistenTo } from '@/obs/messages';
+import { ObsSource, ObsTransform } from '@/types/schemas/obs';
 import { Cam, SceneInfo } from '@/types/schemas/wasd';
-import { NodeCGAPIClient } from '@nodecg/types/client/api/api.client';
-
-import {
-    ListenerTypes as OBSMsgTypes, listenTo, sendTo, unlistenTo
-} from '../../../../obs/messages';
 
 export const SceneInfoContext = createContext<SceneInfo>({ name: "Blank", run: null });
 
@@ -44,7 +39,7 @@ export function Camera({ camName, aspectRatio, dims, style, flexGrow }: { camNam
     const ref = useRef<HTMLDivElement>(null);
 
     const sceneInfo = useContext(SceneInfoContext);
-    const [scenes,] = useReplicant<SceneList>("sceneList", [], { namespace: "obs" });
+    const [scenes,] = useReplicant("sceneList", "obs");
     const [sceneSource, setSceneSource] = useState<ObsSource | null>(null);
 
     const [lastPos, setLastPos] = useState({ x: 0, y: 0, w: 0, h: 0 });
@@ -99,7 +94,7 @@ export function NewCamera({ cam, aspectRatio, dims, style, flexGrow }: { cam?: C
     const ref = useRef<HTMLDivElement>(null);
 
     const sceneInfo = useContext(SceneInfoContext);
-    const [scenes,] = useReplicant<SceneList>("sceneList", [], { namespace: "obs" });
+    const [scenes,] = useReplicant("sceneList", "obs");
     const [sceneSource, setSceneSource] = useState<ObsSource | null>(null);
 
     const calcAspectRatio = cam?.aspectRatio || aspectRatio || "16 / 9";

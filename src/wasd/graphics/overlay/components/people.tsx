@@ -3,12 +3,11 @@ import './people.scss';
 import clone from 'clone';
 import { useEffect, useState } from 'react';
 import { At } from 'react-bootstrap-icons';
-import Badge from 'react-bootstrap/badge';
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
-import { useReplicant } from 'use-nodecg';
 
-import { Category, Icon, People, PeopleBank, Person, Social, Socials } from '@/types/schemas';
+import { useReplicant } from '@/common/react-hooks';
+import { Category, Icon, Person, Social, Socials } from '@/types/schemas';
 
 import { FittingText } from './FittingText';
 
@@ -28,8 +27,8 @@ function IconComp({ icon }: { icon?: Icon }) {
 }
 
 function SocialIcon({ social }: { social: string }) {
-    const [socials,] = useReplicant<Socials>("socials", defaultSocials());
-    const icon = socials ? socials[social] : undefined;
+    const [socials,] = useReplicant("socials", "people");
+    const icon = socials?.[social];
     return <IconComp icon={icon} />;
 }
 
@@ -56,7 +55,7 @@ export function CategoryComp({ cat, hideSocials }: { cat: Category, hideSocials?
     // Quite ugly, but transition element is kinda awkward here
     if (!cat) return <div>No category exists</div>
 
-    const [bank,] = useReplicant<PeopleBank>("peopleBank", {})
+    const [bank,] = useReplicant("peopleBank", "people")
 
     const [personIndex, setPersonIndex] = useState<number>(0);
     const [personID, setPersonID] = useState<string>("");
@@ -148,7 +147,7 @@ export function CategoryComp({ cat, hideSocials }: { cat: Category, hideSocials?
 }
 
 export function PeopleComp({ cat, hideSocials }: { cat?: string, hideSocials?: boolean }) {
-    const [people,] = useReplicant<People>("people", { all: { name: "All", people: [] } })
+    const [people,] = useReplicant("people", "people");
     if (!people) return <></>;
     const category = people[cat ?? "all"];
     return <CategoryComp cat={category} hideSocials={hideSocials} />

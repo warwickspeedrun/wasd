@@ -5,9 +5,10 @@
  * and run json-schema-to-typescript to regenerate this file.
  */
 
-export interface WebhookLogin {
-	disabled?: boolean;
-	webhookID?: string;
-	webhookSecret?: string;
-	targetSubdomain?: null | string;
+export type ConnStatus = 'connected' | 'connecting' | 'disconnected' | 'error' | 'retrying';
+
+export interface Status {
+	connected: ConnStatus;
+	url: string | null;
+	[k: string]: unknown;
 }

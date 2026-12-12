@@ -5,12 +5,10 @@ import { BarChartFill, FlagFill, StarFill } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { formatTime } from '@/common/utils/formats';
-import {
-    Amount, Milestone, Milestones, Poll, Polls, Reward, Rewards, Target, Targets, Total
-} from '@/types/schemas/tiltify';
+import { Amount, Milestone, Poll, Reward, Target, Total } from '@/types/schemas/tiltify';
 
 import { formatAmount, sortMapSingle } from '../utils';
 import { ProgressBar } from './progress';
@@ -194,11 +192,11 @@ export function PollCard({ poll }: { poll: Poll }) {
 }
 
 export function Incentives() {
-    const [rewards,] = useReplicant<Rewards>("rewards", [], { namespace: "tiltify" });
-    const [targets,] = useReplicant<Targets>("targets", [], { namespace: "tiltify" });
-    const [polls,] = useReplicant<Polls>("polls", [], { namespace: "tiltify" });
-    const [milestones,] = useReplicant<Milestones>("milestones", [], { namespace: "tiltify" });
-    const [total,] = useReplicant<Total>("total", { "currency": "GBP", "value": 0 }, { namespace: "tiltify" });
+    const [rewards,] = useReplicant("rewards", "tiltify");
+    const [targets,] = useReplicant("targets", "tiltify");
+    const [polls,] = useReplicant("polls", "tiltify");
+    const [milestones,] = useReplicant("milestones", "tiltify");
+    const [total,] = useReplicant("total", "tiltify");
 
     return (
         <>

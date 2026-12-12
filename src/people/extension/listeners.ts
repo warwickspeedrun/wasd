@@ -1,10 +1,10 @@
 import { klona } from 'klona';
+import NodeCG from 'nodecg/types';
 import { RunDataPlayer } from 'speedcontrol-util/types/speedcontrol';
 import { OengusImportStatus } from 'speedcontrol-util/types/speedcontrol/schemas';
 
 import { getNodeCG, getSpeedControlUtil } from '@/common/utils';
 import { Person } from '@/types/schemas';
-import NodeCG from '@nodecg/types';
 
 import { config } from '../../wasd/extension/replicants';
 import { listenTo } from '../messages';

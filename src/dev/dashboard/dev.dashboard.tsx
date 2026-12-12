@@ -12,9 +12,9 @@ import { RepEditor } from './codeeditor';
 import { useReplicant } from './useNodeCGCustom';
 
 export function EditConsole() {
-    const [replicantList, ,] = useReplicant<ReplicantList>("replicantList", {});
+    const [replicantList,] = useReplicant<ReplicantList, ReplicantList>("replicantList", { bundle: "dev" });
     const [curRepVal, setCurRepVal] = useState<{ name?: string, replicant: string, bundle?: string | null }>({ "replicant": "" });
-    const [repVal, setRepVal, repRep] = useReplicant<unknown>(curRepVal?.replicant || "unknown", undefined, { namespace: curRepVal?.bundle || undefined });
+    const [repVal, setRepVal, repRep] = useReplicant<unknown>(curRepVal?.replicant || "unknown", { bundle: curRepVal?.bundle || undefined });
 
     function setRepIndex(i: number) {
         // If positive, use value in preset list
@@ -50,7 +50,7 @@ export function EditConsole() {
             {repRep && `Editing ${repRep.namespace}:${repRep.name}`}
             {!repRep.validate && "Replicant has no schema, be extra careful editing"}
 
-            {repVal && <RepEditor data={repRep.value} setData={(newVal) => setRepVal(newVal)} validate={repRep.validate} />}
+            {repVal && <RepEditor data={repRep.value} setData={(newVal) => setRepVal(newVal!)} validate={repRep.validate} />}
         </>
     </Container>
 }

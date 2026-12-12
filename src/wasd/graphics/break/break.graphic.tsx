@@ -1,14 +1,13 @@
 import '@/common/uwcs-bootstrap.css';
+import '@/common/custom.d.ts';
 import '../assets/graphic.scss';
-import './break.scss';
 import '../overlay/overlay.graphic.scss';
-import '../../../common/custom.d.ts';
+import './break.scss';
 
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
+import { useReplicant } from '@/common/react-hooks';
 import { CurrentSong } from '@/music/dashboard/song';
-import { CustomBreakText } from '@/types/schemas';
 
 import SpecialEffect from '../assets/specialeffect-dark.png';
 import WASDKeys from '../assets/wasd-keys.svg';
@@ -20,7 +19,7 @@ function VR() {
 }
 
 export function Break() {
-    const [custom,] = useReplicant<CustomBreakText>("customBreakText", {});
+    const [custom,] = useReplicant("customBreakText", "wasd");
 
     return <div className='break h-100 d-flex h1'>
         <div className="sidebar p-5">

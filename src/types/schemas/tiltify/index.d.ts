@@ -23,7 +23,18 @@ export * from './status';
 export * from './targets';
 // @ts-ignore
 export * from './total';
-// @ts-ignore
-export * from './webhookLogin';
-// @ts-ignore
-export * from './webhookStatus';
+
+export type Replicants = {
+    "alldonations": import("./alldonations").Alldonations,
+    "campaign": import("./campaign").Campaign,
+    "donations": import("./donations").Donations,
+    "donors": import("./donors").Donors,
+    "login": import("./login").Login,
+    "milestones": import("./milestones").Milestones,
+    "polls": import("./polls").Polls,
+    "rewards": import("./rewards").Rewards,
+    "schedule": import("./schedule").Schedule,
+    "status": import("./status").Status,
+    "targets": import("./targets").Targets,
+    "total": import("./total").Total
+}

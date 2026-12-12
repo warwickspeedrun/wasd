@@ -3,14 +3,13 @@ import '../assets/graphic.scss';
 import './overlay.graphic.scss';
 
 import clone from 'clone';
-import { createContext, CSSProperties, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { RunData } from 'speedcontrol-util/types/speedcontrol';
-import { useReplicant } from 'use-nodecg';
 
-import { SceneData, SceneInfo } from '@/types/schemas';
+import { useReplicant } from '@/common/react-hooks';
+import { SceneInfo } from '@/types/schemas';
 
-import { Camera, FourStack, NewCamera, NewStack, SceneInfoContext } from './components/cam';
+import { FourStack, NewCamera, SceneInfoContext } from './components/cam';
 import { Game, TimerComp } from './components/game';
 import { Sidebar } from './components/sidebar';
 
@@ -72,8 +71,8 @@ function Overlay({ aspect }: { aspect: [number, number] }) {
 
 function OverlayWrapper() {
     const [{ aspect, scene },] = useState<URLParams>(fetchFromParams());
-    const [sceneData,] = useReplicant<SceneData>("sceneData", {});
-    const [activeRun,] = useReplicant<RunData | undefined>("runDataActiveRun", undefined, { namespace: "nodecg-speedcontrol" });
+    const [sceneData,] = useReplicant("sceneData", "wasd");
+    const [activeRun,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
 
     const [info, setInfo] = useState<SceneInfo>({ name: "", run: null });
 

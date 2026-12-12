@@ -13,31 +13,27 @@ import Stack from 'react-bootstrap/Stack';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
 import { createRoot } from 'react-dom/client';
-import { RunData, RunDataActiveRun, RunDataArray } from 'speedcontrol-util/types/speedcontrol';
-import {
-    RunDataActiveRunSurrounding, TwitchCommercialTimer
-} from 'speedcontrol-util/types/speedcontrol/schemas';
-import { Timer } from 'speedcontrol-util/types/speedcontrol/schemas/timer';
-import { useReplicant } from 'use-nodecg';
+import { RunData, RunDataArray } from 'speedcontrol-util/types/speedcontrol';
+import { RunDataActiveRunSurrounding } from 'speedcontrol-util/types/speedcontrol/schemas';
 
+import { CommPointBundles } from '@/common/commpoint/commpoint';
 import { CommPointStatus } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
+import { sendTo as sendToCountdown } from '@/countdown/messages';
 import { msToTimeString } from '@/countdown/utils';
-import { ConnStatus, Countdown, StreamState } from '@/types/schemas';
-import { MusicData, Status as MusicStatus } from '@/types/schemas/music';
-import { PreviewScene, ProgramScene, Status as OBSStatus } from '@/types/schemas/obs';
+import { sendToF as sendToFMusic } from '@/music/messages';
+import { sendTo as sendToOBS } from '@/obs/messages';
+import { StreamState } from '@/types/schemas';
+import { ProgramScene } from '@/types/schemas/obs';
 
-import { sendTo as sendToCountdown } from '../../../countdown/messages';
-import { sendToF as sendToFMusic } from '../../../music/messages';
-import { sendTo as sendToOBS } from '../../../obs/messages';
-
-import type NodeCG from '@nodecg/types';
+import type NodeCG from 'nodecg/types';
 declare const nodecg: NodeCG.ServerAPI;
 
 // These should be imported from the relevant sections, but Parcel is having a fit, so not atm
 export function OBSStatuses() {
-    const [previewScene,] = useReplicant<PreviewScene>("previewScene", null, { namespace: "obs" });
-    const [programScene,] = useReplicant<ProgramScene>("programScene", null, { namespace: "obs" });
-    const [status,] = useReplicant<OBSStatus>("status", { "connected": "disconnected", "streaming": false, "recording": false, "studioMode": false, "transitioning": false, "moveCams": false, "controlRecording": false }, { namespace: "obs" });
+    const [previewScene,] = useReplicant("previewScene", "obs");
+    const [programScene,] = useReplicant("programScene", "obs");
+    const [status,] = useReplicant("status", "obs");
 
     return <div className="mt-0">
         <Stack direction="horizontal" gap={1}>
@@ -57,7 +53,7 @@ export function OBSStatuses() {
 }
 
 export function Statuses() {
-    const statuses = {
+    const statuses: { [display: string]: CommPointBundles } = {
         "Mixer": "mixer",
         "Loupedeck": "loupedeck",
         "Music": "music",
@@ -73,8 +69,8 @@ export function Statuses() {
     </div>;
 }
 
-function PartStatus(props: { namespace: string }) {
-    const [status,] = useReplicant<{ "connected": ConnStatus }>("status", { "connected": "disconnected" }, { "namespace": props.namespace });
+function PartStatus({ namespace }: { namespace: CommPointBundles }) {
+    const [status,] = useReplicant("status", namespace);
     return <CommPointStatus status={status?.connected} />;
 }
 
@@ -111,12 +107,12 @@ function findRunType(programScene: ProgramScene | undefined, runDataArray: RunDa
 function MainControls() {
     const [lastScene, setLastScene] = useState("");
     const [showReassignment, setReassignment] = useState<"current" | "next" | null>(null);
-    const [programScene,] = useReplicant<ProgramScene>("programScene", null, { namespace: "obs" });
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
-    const [obsStatus,] = useReplicant<OBSStatus>("status", { connected: "disconnected", "recording": false, "streaming": false, transitioning: false, studioMode: true, moveCams: true, controlRecording: false }, { namespace: "obs" });
-    const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });
-    const [runDataActiveRunSurrounding,] = useReplicant<RunDataActiveRunSurrounding>("runDataActiveRunSurrounding", { previous: undefined, current: undefined, next: undefined }, { namespace: "nodecg-speedcontrol" });
-    const [run,] = useReplicant<RunDataActiveRun>("runDataActiveRun", { id: "", teams: [], customData: {} }, { namespace: "nodecg-speedcontrol" });
+    const [programScene,] = useReplicant("programScene", "obs");
+    const [state, setState] = useReplicant("streamState", "wasd");
+    const [obsStatus,] = useReplicant("status", "obs");
+    const [runDataArray,] = useReplicant("runDataArray", "nodecg-speedcontrol");
+    const [runDataActiveRunSurrounding,] = useReplicant("runDataActiveRunSurrounding", "nodecg-speedcontrol");
+    const [run,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
 
     if (!state || !obsStatus) return null;
 
@@ -195,10 +191,10 @@ interface ControlPage {
 
 
 function ToBreakButton({ goToScene, programScene, controlRecording }: ControlPage) {
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
-    const [obsStatus,] = useReplicant<OBSStatus>("status", { connected: "disconnected", "recording": false, "streaming": false, transitioning: false, studioMode: true, moveCams: true, controlRecording: false }, { namespace: "obs" });
-    const [runDataArray,] = useReplicant<RunDataArray>("runDataArray", [], { namespace: "nodecg-speedcontrol" });
-    const [runDataActiveRunSurrounding,] = useReplicant<RunDataActiveRunSurrounding>("runDataActiveRunSurrounding", { previous: undefined, current: undefined, next: undefined }, { namespace: "nodecg-speedcontrol" });
+    const [state, setState] = useReplicant("streamState", "wasd");
+    const [obsStatus,] = useReplicant("status", "obs");
+    const [runDataArray,] = useReplicant("runDataArray", "nodecg-speedcontrol");
+    const [runDataActiveRunSurrounding,] = useReplicant("runDataActiveRunSurrounding", "nodecg-speedcontrol");
 
     const isRecording = controlRecording && obsStatus?.connected == "connected" && obsStatus?.recording;
     return <Button onClick={() => {
@@ -216,7 +212,7 @@ function ToBreakButton({ goToScene, programScene, controlRecording }: ControlPag
 
 function UnknownControls(args: ControlPage) {
     const { goToScene, programScene, controlRecording } = args;
-    const [run,] = useReplicant<RunDataActiveRun>("runDataActiveRun", { id: "", teams: [], customData: {} }, { namespace: "nodecg-speedcontrol" });
+    const [run,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
 
 
     return <div className="vstack gap-2">
@@ -227,22 +223,22 @@ function UnknownControls(args: ControlPage) {
 
 
 function CountdownRow() {
-    const [countdown,] = useReplicant<Countdown>("countdown", { "value": 0, "state": "paused" });
+    const [countdown,] = useReplicant("countdown", "countdown");
     if (!countdown) return null;
 
     function playPauseCountdown(e: FormEvent) {
         e.preventDefault();
-        if (countdown!.state == "ended") sendToCountdown("countdown.start");
-        else if (countdown!.state == "running") sendToCountdown("countdown.pause");
-        else if (countdown!.state == "paused") sendToCountdown("countdown.unpause");
+        if (countdown!.state == "ended") sendToCountdown("start");
+        else if (countdown!.state == "running") sendToCountdown("pause");
+        else if (countdown!.state == "paused") sendToCountdown("unpause");
     }
 
     const going = countdown.state == "running";
     return <InputGroup className="d-flex">
         <Button className="flex-grow-1" variant={going ? "outline-primary" : "primary"} onClick={playPauseCountdown}>{going ? "Pause" : "Play"} Countdown</Button>
         <InputGroup.Text className={going ? "text-danger" : ""}>{msToTimeString(countdown.value)}</InputGroup.Text>
-        <Button variant="outline-primary" style={{ flexGrow: 0 }} onClick={(e) => { e.preventDefault(); sendToCountdown("countdown.add", 60 * 1000); }}>+1m</Button>
-        <Button variant="outline-primary" style={{ flexGrow: 0 }} onClick={(e) => { e.preventDefault(); sendToCountdown("countdown.reset"); }}><ArrowCounterclockwise /></Button>
+        <Button variant="outline-primary" style={{ flexGrow: 0 }} onClick={(e) => { e.preventDefault(); sendToCountdown("add", 60 * 1000); }}>+1m</Button>
+        <Button variant="outline-primary" style={{ flexGrow: 0 }} onClick={(e) => { e.preventDefault(); sendToCountdown("reset"); }}><ArrowCounterclockwise /></Button>
     </InputGroup>
 }
 
@@ -257,7 +253,7 @@ function TwitchAdButton(props: { variant: string, duration: number, durationStri
 }
 
 function TwitchRow() {
-    const [adTimer,] = useReplicant<TwitchCommercialTimer>("twitchCommercialTimer", { secondsRemaining: 0, originalDuration: 0, timestamp: 0 }, { namespace: "nodecg-speedcontrol" });
+    const [adTimer,] = useReplicant("twitchCommercialTimer", "nodecg-speedcontrol");
 
     if (adTimer && adTimer.secondsRemaining) {
         return <Button variant="outline-primary" disabled={true}>{adTimer.secondsRemaining}s ads left</Button>
@@ -270,8 +266,8 @@ function TwitchRow() {
 }
 
 function MusicRow() {
-    const [musicStatus,] = useReplicant<MusicStatus>("status", { connected: "disconnected", playing: false }, { namespace: "music" });
-    const [musicData,] = useReplicant<MusicData>("musicData", {}, { namespace: "music" });
+    const [musicStatus,] = useReplicant("status", "music");
+    const [musicData,] = useReplicant("musicData", "music");
     if (!musicStatus) return;
     return <InputGroup style={{ flexWrap: "nowrap" }}>
         {!musicStatus.playing && <Button className="flex-grow-1" onClick={sendToFMusic("play")}><PlayFill /> Play Music</Button>}
@@ -282,7 +278,7 @@ function MusicRow() {
 }
 
 function BreakControls({ goToScene, programScene, controlRecording }: ControlPage) {
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
+    const [state, setState] = useReplicant("streamState", "wasd");
 
     return <div className="vstack gap-2">
         <CountdownRow />
@@ -300,8 +296,8 @@ function BreakControls({ goToScene, programScene, controlRecording }: ControlPag
 
 
 function IntroControls({ lastScene, goToScene, programScene, controlRecording, currentType: t }: ControlPage) {
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
-    const [obsStatus,] = useReplicant<OBSStatus>("status", { connected: "disconnected", "recording": false, "streaming": false, transitioning: false, studioMode: true, moveCams: true, controlRecording: false }, { namespace: "obs" });
+    const [state, setState] = useReplicant("streamState", "wasd");
+    const [obsStatus,] = useReplicant("status", "obs");
 
     return <div className="vstack gap-2">
         <Button disabled={programScene == "COMMS"} variant="outline-primary" onClick={() => goToScene("COMMS")}>Scene COMMS (no runner)</Button>
@@ -314,7 +310,7 @@ function IntroControls({ lastScene, goToScene, programScene, controlRecording, c
 
 function OutroControls(args: ControlPage) {
     const { lastScene, goToScene, programScene, controlRecording, currentType: t } = args;
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK" });
+    const [state, setState] = useReplicant("streamState", "wasd");
 
     return <div className="vstack gap-2">
         <Button disabled={programScene == `COMMS-${t}`} onClick={() => goToScene(`COMMS-${t}`)}>Scene COMMS-{t} (no game)</Button>
@@ -326,8 +322,8 @@ function OutroControls(args: ControlPage) {
 
 
 function TimerButton() {
-    const [run,] = useReplicant<RunDataActiveRun>("runDataActiveRun", { id: "", teams: [], customData: {} }, { namespace: "nodecg-speedcontrol" });
-    const [timer,] = useReplicant<Timer>("timer", { time: "", state: "finished", milliseconds: 0, timestamp: 0, teamFinishTimes: {} }, { namespace: "nodecg-speedcontrol" });
+    const [run,] = useReplicant("runDataActiveRun", "nodecg-speedcontrol");
+    const [timer,] = useReplicant("timer", "nodecg-speedcontrol");
 
     if (!run) return <Button disabled={true} />
     if (run.teams.length == 0) return <Button disabled={true}>No Teams</Button>;
@@ -348,7 +344,7 @@ function TimerButton() {
 }
 
 function RunControls({ lastScene, goToScene, programScene, currentType: t }: ControlPage) {
-    const [state, setState] = useReplicant<StreamState>("streamState", { "state": "BREAK", "minsBehind": 0 });
+    const [state, setState] = useReplicant("streamState", "wasd");
 
     return <div className="vstack gap-2">
         <TimerButton />
@@ -361,7 +357,7 @@ function RunControls({ lastScene, goToScene, programScene, currentType: t }: Con
 
 
 function MainForm() {
-    const [obsStatus,] = useReplicant<OBSStatus>("status", { connected: "disconnected", "recording": false, "streaming": false, transitioning: false, studioMode: true, moveCams: true, controlRecording: false }, { namespace: "obs" });
+    const [obsStatus,] = useReplicant("status", "obs");
 
     return <div className="m-3 vstack gap-3">
         <AllStatuses />

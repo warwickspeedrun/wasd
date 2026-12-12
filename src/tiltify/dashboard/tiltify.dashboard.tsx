@@ -2,22 +2,21 @@ import '@/common/uwcs-bootstrap.css';
 
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
 import { CreateCommPointConnect } from '@/common/commpoint/login';
-import { WebhookReplicants } from '@/tiltify/extension/webhook';
-import { WebhookLogin, WebhookStatus } from '@/types/schemas/tiltify';
+import { useReplicant } from '@/common/react-hooks';
+import { Status } from '@/types/schemas/tiltify';
+import { Status as WHStatus } from '@/types/schemas/tiltify-webhook';
 
 import listeners, { webhookListeners } from '../messages';
 
-import type { Replicants } from '../extension/tiltify';
 const root = createRoot(document.getElementById('root')!);
 
 const ControlForm = CreateCommPointConnect("tiltify", listeners, {
     clientID: "Client ID",
     clientSecret: "Client Secret",
     campaignID: "Campaign ID"
-} as const, {}, { connected: "disconnected" }, ({ status }: { status: Replicants["status"] }) => <>
+} as const, ({ status }: { status: Status }) => <>
     <div>Campaign Name: {status.campaignName}</div>
 </>);
 
@@ -25,16 +24,16 @@ const WebhookControlForm = CreateCommPointConnect("tiltify-webhook", webhookList
     webhookID: "Webhook ID",
     webhookSecret: "Webhook Signing ID",
     targetSubdomain: "Requested Subdomain (Optional, leave empty to not tunnel)"
-} as const, {}, { connected: "disconnected", url: null }, function ({ status }: { status: WebhookReplicants["status"] }) {
-    const [login,] = useReplicant<WebhookLogin>("login", {}, { namespace: "tiltify-webhook" });
+} as const, function ({ status }: { status: WHStatus }) {
+    const [login,] = useReplicant("login", "tiltify-webhook");
     return <>{status.connected == "connected" && login?.targetSubdomain &&
         <div className={status.url?.includes(login.targetSubdomain) ? "" : "text-danger"}>URL: {status.url || "Not Automatically Tunnelled"}</div>
     }</>;
 });
 
 function WebhookEnableDisable() {
-    const [login, setLogin] = useReplicant<WebhookLogin>("login", {}, { namespace: "tiltify-webhook" });
-    const [status,] = useReplicant<WebhookStatus>("status", { "connected": "disconnected", "url": "" }, { namespace: "tiltify-webhook" });
+    const [login, setLogin] = useReplicant("login", "tiltify-webhook");
+    const [status,] = useReplicant("status", "tiltify-webhook");
     if (!login || !status) return;
 
     function toggle() {

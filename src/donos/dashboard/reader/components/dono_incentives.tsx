@@ -1,11 +1,9 @@
-import { useReplicant } from 'use-nodecg';
-
-import { Polls, Rewards, Targets } from '@/types/schemas/tiltify';
+import { useReplicant } from '@/common/react-hooks';
 
 import { truncate } from '../utils/index';
 
 function Reward({ id }: { id: string }) {
-    const [rewards, _] = useReplicant<Rewards>("rewards", [], { namespace: "tiltify" });
+    const [rewards, _] = useReplicant("rewards", "tiltify");
     if (rewards === undefined) return null;
     const reward = rewards.find(r => r.id === id);
     if (reward === undefined) return null;
@@ -19,7 +17,7 @@ function Reward({ id }: { id: string }) {
 
 
 function Target({ id }: { id: string }) {
-    const [targets, _] = useReplicant<Targets>("targets", [], { namespace: "tiltify" });
+    const [targets, _] = useReplicant("targets", "tiltify");
     if (targets === undefined) return null;
     const target = targets.find(r => r.id === id);
     if (target === undefined) return null;
@@ -34,7 +32,7 @@ function Target({ id }: { id: string }) {
 
 function Poll({ id, option_id }: { id: string, option_id: string }) {
     console.log("args", id, option_id);
-    const [polls, _] = useReplicant<Polls>("polls", [], { namespace: "tiltify" });
+    const [polls, _] = useReplicant("polls", "tiltify");
     if (polls === undefined) return null;
 
     const poll = polls.find(r => r.id === id);

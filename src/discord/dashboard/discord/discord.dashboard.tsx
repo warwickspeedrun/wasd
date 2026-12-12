@@ -1,23 +1,19 @@
 import '@/common/uwcs-bootstrap.css';
 
 import { MessageCreateOptions } from 'discord.js';
-import { SetStateAction, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, ButtonGroup, FloatingLabel, InputGroup } from 'react-bootstrap';
 import { Ban, Send, TrashFill } from 'react-bootstrap-icons';
 import Form from 'react-bootstrap/Form';
 import { createRoot } from 'react-dom/client';
-import { useReplicant } from 'use-nodecg';
 
-import { CommPointStatus, CreateCommPointConnect } from '@/common/commpoint/login';
-import listeners, {
-    ListenerTypes, listenTo, sendTo, sendToF, unlistenTo
-} from '@/discord/messages';
-import { Login, Status } from '@/types/schemas/discord';
+import { CommPointStatus } from '@/common/commpoint/login';
+import { useReplicant } from '@/common/react-hooks';
+import { ListenerTypes, listenTo, sendTo, sendToF, unlistenTo } from '@/discord/messages';
 
-import type { Replicants } from "../../extension/discord";
 function DiscordControl() {
-	const [status, setStatus] = useReplicant<Status>("status", { "connected": "connected" }, { "namespace": "discord" });
-	const [login,] = useReplicant<Login>("login", { "appID": "", "server": "", "token": "" }, { "namespace": "discord" });
+	const [status, setStatus] = useReplicant("status", "discord");
+	const [login,] = useReplicant("login", "discord");
 	const [msg, setMsg] = useState<null | { isJSON: boolean, channelID: string, channelName?: string, runID?: string }>(null);
 	const channelID = msg && msg.channelID ? msg.channelID : login?.scheduleChannel;
 	const msgRef = useRef<HTMLTextAreaElement>(null);

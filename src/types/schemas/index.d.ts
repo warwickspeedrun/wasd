@@ -1,5 +1,7 @@
 // @ts-ignore
-export * from './common';
+export * from './countdown';
+// @ts-ignore
+export * from './dev';
 // @ts-ignore
 export * from './discord';
 // @ts-ignore
@@ -23,6 +25,26 @@ export * from './ticker';
 // @ts-ignore
 export * from './tiltify';
 // @ts-ignore
+export * from './tiltify-webhook';
+// @ts-ignore
 export * from './wasd';
 // @ts-ignore
 export * from './configschema';
+
+export type Replicants = {
+    "countdown": import("./countdown").Replicants;
+    "dev": import("./dev").Replicants;
+    "discord": import("./discord").Replicants;
+    "donos": import("./donos").Replicants;
+    "external": import("./external").Replicants;
+    "livesplit": import("./livesplit").Replicants;
+    "loupedeck": import("./loupedeck").Replicants;
+    "mixer": import("./mixer").Replicants;
+    "music": import("./music").Replicants;
+    "obs": import("./obs").Replicants;
+    "people": import("./people").Replicants;
+    "ticker": import("./ticker").Replicants;
+    "tiltify": import("./tiltify").Replicants;
+    "tiltify-webhook": import("./tiltify-webhook").Replicants;
+    "wasd": import("./wasd").Replicants;
+}

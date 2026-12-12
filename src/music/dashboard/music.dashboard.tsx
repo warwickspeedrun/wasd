@@ -10,7 +10,6 @@ import { Status } from '@/types/schemas/music';
 import listeners, { ListenerTypes, sendToF } from '../messages';
 import { CurrentSong } from './song';
 
-import type { Replicants } from "../extension/foobar";
 function PlayPause({ status }: { status: Status }) {
 	if (!status.connected) return <></>
 	return <>
@@ -24,11 +23,11 @@ function PlayPause({ status }: { status: Status }) {
 	</>
 }
 
-const ControlForm = CreateCommPointConnect<ListenerTypes, Replicants>("music", listeners, {
+const ControlForm = CreateCommPointConnect<ListenerTypes, "music">("music", listeners, {
 	address: "Foobar Address",
 	username: "Foobar Username",
 	password: "Foobar Password",
-} as const, { address: "127.0.0.1:8880" }, { connected: "disconnected", playing: false }, PlayPause);
+} as const, PlayPause);
 
 const root = createRoot(document.getElementById('root')!);
 root.render(<ControlForm />);

@@ -2,7 +2,7 @@ import { NextFunction, Request, Response, Router } from 'express';
 import localtunnel from 'localtunnel';
 import { createHmac } from 'node:crypto';
 
-import type TiltifyClient from "..";
+import type TiltifyClient from "@/tiltify/extension/api-client";
 
 
 export default class Webhook {
@@ -15,6 +15,7 @@ export default class Webhook {
      */
     constructor(parent: TiltifyClient) {
         this.parent = parent;
+        parent.Webhook = this;
     }
 
     /**
