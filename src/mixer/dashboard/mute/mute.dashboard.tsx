@@ -4,7 +4,7 @@ import '@/mixer/dashboard/mixer-control/mixer.scss';
 import Cookies from 'js-cookie';
 import { useEffect, useState } from 'react';
 import { InputGroup } from 'react-bootstrap';
-import { PauseFill } from 'react-bootstrap-icons';
+import { ArrowCounterclockwise, PauseFill } from 'react-bootstrap-icons';
 import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
@@ -69,7 +69,7 @@ function TimerButtons(props: { mic: string }) {
 	const [timer,] = useReplicant("timer", "nodecg-speedcontrol");
 
 	if (!run || !timer) return;
-	if (!run.teams || run.teams.length == 0 || run.teams.length > 2) return;
+	if (!run.teams || run.teams.length == 0) return;
 
 	let team: RunDataTeam | undefined;
 	if (run.customData.scene == "RUN-1" && props.mic == "RUN-1") team = run.teams[0];
@@ -78,25 +78,33 @@ function TimerButtons(props: { mic: string }) {
 
 	if (!team) return;
 	const name = formatTeamName(team);
-	const finishTime = team.id in timer.teamFinishTimes ? timer.teamFinishTimes[team.id].time : "";
-	const time = timer.timestamp == 0 ? "" : (finishTime || timer.time);
-	const running = timer?.state == "running" && !(team.id in timer.teamFinishTimes);
 
-	function startStopTimer() {
-		if (!running) {
-			getNodeCG().sendMessageToBundle("timerStart", "nodecg-speedcontrol");
-		} else {
-			getNodeCG().sendMessageToBundle("timerStop", "nodecg-speedcontrol", { id: team!.id });
-		}
+	function sendTimer(event: "timerStart" | "timerStop" | "timerPause" | "timerUndo", data?: any) {
+		if (data) getNodeCG().sendMessageToBundle(event, "nodecg-speedcontrol", data);
+		else getNodeCG().sendMessageToBundle(event, "nodecg-speedcontrol");
 	}
 
-	return <>{run.customData.scene == "RUN-RACE" && `Controlling timer for ${name}`}
-		<InputGroup style={{ marginBottom: "2em" }}>
-			<Button variant={!running ? "primary" : "danger"} disabled={Boolean(finishTime)} style={{ flex: "1 1 0", textWrap: "nowrap", padding: "2rem" }} onClick={startStopTimer}>
-				{!running ? "Start" : "Finish"} Run{time && ` (${time})`}
-			</Button>
-			{running && !finishTime && <Button variant="outline-primary" className="p-5" onClick={() => getNodeCG().sendMessageToBundle("timerPause", "nodecg-speedcontrol")}><PauseFill /></Button>}
-		</InputGroup>
+	const finishTime = timer.teamFinishTimes[team.id];
+	const showStop = (timer.state == "running" || timer.state == "paused") && !finishTime;
+	const showStart = (timer.state == "stopped" || timer.state == "paused") && !finishTime;
+	// const showPause = (timer.state == "running") && !finishTime;
+	const showUndo = (timer.state == "running" || timer.state == "finished") && finishTime;
+	const isForfeit = finishTime && finishTime.state == "forfeit";
+	const timeString = timer.timestamp == 0 || finishTime?.time || timer.time;
+	
+	const grow = { flex: "1 1 0", textWrap: "nowrap", padding: "2rem" };
+	return <>
+	{run.teams.length > 1 && `Controlling timer for ${name}`}
+	<InputGroup style={{ marginBottom: "2em" }}>
+		{showStop && <Button variant="danger" style={grow} onClick={() => sendTimer("timerStop", { id: team.id })}>Finish {timeString && `(${timeString})`}</Button>}
+		{showStart && <Button variant="primary" style={grow} onClick={() => sendTimer("timerStart")}>Start Timer</Button>}
+
+		{/* {showPause && <Button variant="outline-primary" onClick={() => sendTimer("timerPause")}><PauseFill /></Button>} */}
+		{showStop && run.teams.length > 1 && <Button variant="outline-danger" onClick={() => sendTimer("timerStop", { id: team.id, forfeit: true })}>Forfeit</Button>}
+
+		{showUndo && <Button variant="outline-danger" style={grow} onClick={() => confirm(`Undo ${isForfeit ? "Forfeit" : "Finish"}?`) && sendTimer("timerUndo", team.id)}>
+			Undo {isForfeit ? "Forfeit" : "Finish"} {timeString && `(${timeString})`}</Button>}
+	</InputGroup>
 	</>
 }
 
