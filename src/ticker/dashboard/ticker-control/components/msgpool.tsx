@@ -1,10 +1,9 @@
 import './pool.scss';
 
-import { Droppable } from 'react-beautiful-dnd';
 import { ThreeDots } from 'react-bootstrap-icons';
 import Accordion from 'react-bootstrap/Accordion';
 
-import { DnDTransitionsList } from '@/common/components/dndlist';
+import { DEFAULT_DND_TYPE, DnDItem, DnDTransitionsList } from '@/common/components/dndlist';
 import Editable from '@/common/components/editable';
 import { Message, MsgRef, Pool } from '@/types/schemas';
 
@@ -83,9 +82,8 @@ export function PoolComp(props: PoolProps) {
         return (
             <Accordion.Item eventKey={pid} className={(pool.priority === 0 && !queue ? " opacity-50" : "")}>
 
-                {!queue && <Droppable droppableId={`title-${pid}`}>
-                    {(provided) => (<>
-                        <Accordion.Header {...provided.droppableProps} ref={provided.innerRef}>
+                
+                        <Accordion.Header>
                             <h2 className="accordion-header m-1 d-flex flex-grow-1 gap-2 me-3 justify-content-between" >
                                 {pid != "archive" ? <>
                                     <Editable text={pool.name} setText={(v) => pool.name = v} container={true} />
@@ -94,10 +92,7 @@ export function PoolComp(props: PoolProps) {
                                 }
                             </h2>
                         </Accordion.Header>
-                        {provided.placeholder}
-                    </>)}
-                </Droppable>
-                }
+                
                 <Accordion.Body>
                     {body}
                 </Accordion.Body>

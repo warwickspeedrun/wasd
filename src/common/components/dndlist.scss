@@ -1,8 +1,3 @@
-:root {
-    --transition-in-time: 500ms;
-    --transition-out-time: 500ms;
-}
-
 .dnd-col {
     height: 100%;
 }
@@ -18,6 +13,14 @@
 .dnd-list,
 .droppable {
     flex-grow: 1;
+}
+
+.droppable[data-dnd-over="true"] > .addBtn > .addIcon {
+    visibility: visible;
+}
+
+.droppable > div[data-dnd-over="true"] > .addBtn > .addIcon {
+    visibility: visible;
 }
 
 .addBtn {
@@ -66,27 +69,4 @@
         top: 50%;
         transform: translate(-50%, -50%);
     }
-}
-
-.item-enter {
-    opacity: 0;
-    max-height: 0;
-}
-
-.item-enter-active {
-    opacity: 1;
-    max-height: 100px;
-    transition: opacity var(--transition-in-time) ease-in, max-height var(--transition-in-time) ease-in;
-}
-
-.item-exit {
-    opacity: 1;
-    max-height: 100px;
-}
-
-.item-exit-active {
-    opacity: 0;
-    max-height: 0;
-    margin: 0 !important;
-    transition: opacity var(--transition-out-time) ease-in, max-height var(--transition-out-time) ease-in, margin var(--transition-out-time) ease-in;
 }

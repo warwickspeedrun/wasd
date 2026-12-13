@@ -1,8 +1,9 @@
 import '@/common/uwcs-bootstrap.css';
 import './people.scss';
 
+import { isSortable } from '@dnd-kit/react/sortable';
+import type { BeforeDragStartEvent, DragEndEvent } from '@dnd-kit/react';
 import { useState } from 'react';
-import { DragStart, DropResult } from 'react-beautiful-dnd';
 import { PenFill } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
@@ -35,20 +36,27 @@ function PersonContent({ id, person, onClick }: { id: string, person: Person, on
 	</div>
 }
 
-function onDragEnd({ source, destination }: DropResult, src: Category, dest: Category) {
-	if (!destination) return;
+function onDragEnd(event: DragEndEvent, people: Record<string, Category>) {
+	if (event.canceled) return;
+	const { source, target } = event.operation;
+	if (!source || !isSortable(source) || !target) return;
 
-	const person = src.people[source.index];
-	const sourceAll = source.droppableId === "all";
-	const targetAll = destination.droppableId === "all"
+	const sourceId = source.initialGroup;
+	const destinationId = isSortable(target) ? target.group : target.data.listId;
+	const destinationIndex = isSortable(target) ? target.index : target.data.index;
+	if (typeof sourceId !== "string" || typeof destinationId !== "string" || typeof destinationIndex !== "number") return;
+
+	const sourceAll = sourceId === "all";
+	const targetAll = destinationId === "all";
+	const person = people[sourceId].people[source.initialIndex];
 	if (sourceAll == targetAll) {	// Move if all->all or other->other
 		sendTo("move", { person: person,
-			sourceCat: source.droppableId, sourceIndex: source.index, 
-			targetCat: destination.droppableId, targetIndex: destination.index });
+			sourceCat: sourceId, sourceIndex: source.initialIndex,
+			targetCat: destinationId, targetIndex: destinationIndex });
 	} else if (sourceAll) {	// If all->other, add
-		sendTo("add", { person: person, category: destination.droppableId, index: destination.index });
+		sendTo("add", { person: person, category: destinationId, index: destinationIndex });
 	} else if (targetAll) {
-		sendTo("remove", { person: person, category: source.droppableId });
+		sendTo("remove", { person: person, category: sourceId });
 	}
 }
 
@@ -89,9 +97,11 @@ export function PeoplePanel() {
 		if (gid !== "all") sendTo("remove", { person: id, category: group.id });
 		else if (confirm(`Remove ${item ? item.name : id} from all groups?`)) sendTo("delete", { person: id });
 	}
-	function onBeforeDragStart(start: DragStart) {
+	function onBeforeDragStart(start: BeforeDragStartEvent) {
 		// Register drag start and show bin if dragging out of queue
-		setHover({ dragging: true, showBin: start.source.droppableId !== "all" });
+		const source = start.operation.source;
+		if (!source || !isSortable(source)) return;
+		setHover({ dragging: true, showBin: source.initialGroup !== "all" });
 	}
 	return <div>
 		<ControlButtons />
@@ -108,7 +118,7 @@ export function PeoplePanel() {
 			}}
 			onDragEnd={(r) => {
 				setHover({ dragging: false, showBin: false });
-				if (r.destination) onDragEnd(r, people![r.source.droppableId], people![r.destination.droppableId])
+				onDragEnd(r, people!);
 			}}
 			onBeforeDragStart={onBeforeDragStart}
 		/>}

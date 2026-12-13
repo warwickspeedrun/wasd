@@ -1,6 +1,5 @@
 
-import { useEffect } from 'react';
-import { DragDropContext, DraggableProvided, DropResult } from 'react-beautiful-dnd';
+import { useEffect, useMemo } from 'react';
 import { At, GripVertical, XLg } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import Dropdown from 'react-bootstrap/Dropdown';
@@ -8,10 +7,14 @@ import Form from 'react-bootstrap/Form';
 import InputGroup from 'react-bootstrap/InputGroup';
 import Modal from 'react-bootstrap/Modal';
 
-import { DnDTransitionsList, InsertHandle } from '@/common/components/dndlist';
+import {
+    DnDMonitor, DnDProvided, DnDTransitionsList, InsertHandle
+} from '@/common/components/dndlist';
 import Editable from '@/common/components/editable';
 import { useReplicant } from '@/common/react-hooks';
 import { Icon, Person, Social } from '@/types/schemas';
+import { DragDropProvider, DragEndEvent, useDragDropMonitor } from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 
 import { sendTo } from '../../messages';
 
@@ -46,7 +49,7 @@ function SocialSelect({ social, setSocial }: { social: string, setSocial: (s: st
 }
 
 const defaultSocial = () => ({ id: `social-${Date.now()}`, social: "unknown", name: "" })
-function SocialComp({ soc, provided, onHandle, onRemove }: { soc: Social, provided: DraggableProvided, onHandle: () => void, onRemove: () => void }) {
+function SocialComp({ soc, provided, onHandle, onRemove }: { soc: Social, provided: DnDProvided, onHandle: () => void, onRemove: () => void }) {
     const { social, name } = soc;
 
     return <InputGroup className="m-1" ref={provided.innerRef} {...provided.draggableProps}>
@@ -64,11 +67,14 @@ function SocialComp({ soc, provided, onHandle, onRemove }: { soc: Social, provid
 export function EditModal({ pid, editPerson, closeEdit, changePersonProp }: { pid: string, editPerson: Person | null, closeEdit: () => void, changePersonProp: (id: string, person: Person) => void }) {
     if (!editPerson) return <></>
 
-    function onDragEnd(result: DropResult) {
-        if (!result.destination || !editPerson) return;
+    function onDragEnd(event: DragEndEvent) {
+        const { source, target } = event.operation;
+        if (event.canceled || !target || !source || !isSortable(source) || !editPerson) return;
+        const destinationIndex = isSortable(target) ? target.index : target.data.index;
+        if (typeof destinationIndex !== "number") return;
         const newList = Array.from(editPerson.socials);
-        const [r] = newList.splice(result.source.index, 1);
-        newList.splice(result.destination.index, 0, r);
+        const [r] = newList.splice(source.initialIndex, 1);
+        newList.splice(destinationIndex, 0, r);
         editPerson.socials = newList;
     }
 
@@ -90,7 +96,8 @@ export function EditModal({ pid, editPerson, closeEdit, changePersonProp }: { pi
                 <hr className="my-2" />
                 <Form.Group>
                     <Form.Label className="h4 m-0">Socials:</Form.Label>
-                    <DragDropContext onDragEnd={onDragEnd}>
+                    <DragDropProvider>
+                        <DnDMonitor onDragEnd={onDragEnd} />
                         <DnDTransitionsList id={"socials::" + editPerson.id} type={"socials::" + editPerson.id}
                             ids={(editPerson.socials ?? []).map(s => editPerson.id + "::" + s.id)}
                             data={editPerson.socials ?? []}
@@ -99,7 +106,7 @@ export function EditModal({ pid, editPerson, closeEdit, changePersonProp }: { pi
                                     onHandle={() => editPerson.socials.splice(index, 0, defaultSocial())}
                                     onRemove={() => editPerson.socials.splice(index, 1)} />
                             }} />
-                    </DragDropContext>
+                    </DragDropProvider>
                     <div className="position-relative mt-2">
                         <InsertHandle onClick={() => editPerson.socials.push(defaultSocial())} />
                     </div>

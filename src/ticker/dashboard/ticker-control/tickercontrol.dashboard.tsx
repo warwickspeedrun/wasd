@@ -2,17 +2,22 @@ import '@/common/uwcs-bootstrap.css';
 
 import { klona } from 'klona';
 import NodeCG from 'nodecg/types';
-import { createRef, useEffect, useState } from 'react';
-import { DragDropContext, DraggableLocation, DragStart, DropResult } from 'react-beautiful-dnd';
+import { createRef, useEffect, useMemo, useState } from 'react';
 import { ArrowCounterclockwise, Pause, Play, PlusLg, Trash } from 'react-bootstrap-icons';
 import Accordion from 'react-bootstrap/Accordion';
 import Button from 'react-bootstrap/Button';
 import { createRoot } from 'react-dom/client';
 
+import { DnDMonitor } from '@/common/components/dndlist';
 import { useReplicant } from '@/common/react-hooks';
 import { SafeMarkdown } from '@/common/utils/barmarkdown';
 import { Configschema } from '@/types/schemas';
 import { Bank, Current, MsgRef, Pools, Queue } from '@/types/schemas/ticker';
+import { UniqueIdentifier } from '@dnd-kit/abstract';
+import {
+    BeforeDragStartEvent, DragDropProvider, DragEndEvent, useDragDropMonitor
+} from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 
 import { sendTo, sendToF } from '../../messages';
 import { PoolComp } from './components/msgpool';
@@ -33,37 +38,39 @@ export interface PreludeInfo {
 	length: number;
 }
 
-function sendDragAndDropMove(source: DraggableLocation, destination: DraggableLocation, queue: Queue, pools: Pools, preludeLength: number) {
-	console.log(source, destination);
-	if (source.droppableId !== "queue" && destination.droppableId !== "queue") {
+
+function sendDragAndDropMove(sourceId: string | undefined, sourceIndex: number, destinationId: string | undefined, destinationIndex: number, queue: Queue, pools: Pools, preludeLength: number) {
+	console.log(sourceId, sourceIndex, destinationId, destinationIndex);
+	if (sourceId === undefined || sourceIndex === undefined || destinationId === undefined || destinationIndex === undefined) return;
+	if (sourceId !== "queue" && destinationId !== "queue") {
 		// Moving pools (pool to pool)
 
-		let destID = destination.droppableId;
-		if (destination.droppableId.startsWith("title-")) destID = destination.droppableId.slice(6);
-		if (source.droppableId === destID) return;
+		let destID = destinationId;
+		if (destinationId.startsWith("title-")) destID = destinationId.slice(6);
+		if (sourceId === destID) return;
 
 		const da = pools![destID].msgs;
 		// Adjust for removal of old changing index of drop location
-		const ind = source.droppableId === destID && source.index < destination.index ? destination.index + 1 : destination.index;
+		const ind = sourceId === destID && sourceIndex < destinationIndex ? destinationIndex + 1 : destinationIndex;
 		sendTo("movePool", {
-			aref: klona(pools![source.droppableId].msgs[source.index]),
-			oldpid: source.droppableId,
+			aref: klona(pools![sourceId].msgs[sourceIndex]),
+			oldpid: sourceId,
 			newpid: destID,
-			before: klona(destination.index === da.length ? null : da[ind])
+			before: klona(destinationIndex === da.length ? null : da[ind])
 		})
-	} else if (source.droppableId === "queue" && destination.droppableId === "queue") {
+	} else if (sourceId === "queue" && destinationId === "queue") {
 		sendTo("reorderQueue", { // Reordering queue elements (queue to queue)
-			aref: queue!.msgs[source.index - preludeLength],
-			before: queue!.msgs[destination.index - preludeLength]
+			aref: queue!.msgs[sourceIndex - preludeLength],
+			before: queue!.msgs[destinationIndex - preludeLength]
 		});
-	} else if (source.droppableId !== "queue" && destination.droppableId === "queue") {
+	} else if (sourceId !== "queue" && destinationId === "queue") {
 		sendTo("enqueue", { // Adding to queue (pool to queue)
-			mid: pools![source.droppableId].msgs[source.index].id,
-			before: queue!.msgs[destination.index - preludeLength]
+			mid: pools![sourceId].msgs[sourceIndex].id,
+			before: queue!.msgs[destinationIndex - preludeLength]
 		})
-	} else { // (source.droppableId === "queue" && destination.droppableId !== "queue")
+	} else { // (sourceId === "queue" && destinationId !== "queue")
 		// Removing from queue (queue to pool)
-		sendTo("dequeue", { aref: queue!.msgs[source.index - preludeLength] })
+		sendTo("dequeue", { aref: queue!.msgs[sourceIndex - preludeLength] })
 	}
 }
 
@@ -127,7 +134,8 @@ export function MsgControlPanel() {
 	const [queue, setQueue] = useReplicant("queue", "ticker");
 	const [current, setCurrent] = useReplicant("current", "ticker");
 	// console.log(pools);
-	if (!pools) return <h2>Not loaded messages</h2>;
+
+	if (!pools || !queue) return <h2>Not loaded messages</h2>;
 
 	let poolsOrder = Object.keys(pools).filter(p => p != "archive");
 	if ("archive" in pools) poolsOrder.push("archive");
@@ -151,33 +159,45 @@ export function MsgControlPanel() {
 	// Reset prelude on dragging stop
 	if (!hv.dragging && !hv.hoverQueue && prelude.prelude.length > 0) setPrelude(defaultPrelude());
 
-
-	function onBeforeDragStart(start: DragStart) {
+	function onBeforeDragStart(start: BeforeDragStartEvent) {
 		// Register drag start and show bin if dragging out of queue
-		setHover({ ...hv, dragging: true, showBin: start.source.droppableId === "queue" });
+		const source = start.operation.source;
+		if (!source || !isSortable(source)) return;
+		setHover({ ...hv, dragging: true, showBin: source.initialGroup === "queue" });
 	}
 
-	function onDragEnd(result: DropResult) {
+	function onDragEnd(event: DragEndEvent) {
 		// Reset bin + prelude
 		setHover({ ...hv, dragging: false, showBin: false });
 		setPrelude(defaultPrelude());
 
 		// Trigger correct effect of the move
-		const { source, destination } = result;
-		if (!destination) return;
-		sendDragAndDropMove(source, destination, queue!, pools!, prelude.prelude.length);
+		const { source, target } = event.operation;
+		if (event.canceled || !source || !isSortable(source) || !target) return;
+
+		sendDragAndDropMove(
+			String(source.initialGroup),
+			source.initialIndex,
+			String(isSortable(target) ? target.group : target.data.listId),
+			isSortable(target) ? target.data.listId : target.data.index,
+			queue!, pools!, prelude.prelude.length,
+		);
 	}
+
+
 
 	// Fetch current message object from message bank
 	const currentMsg = bank && current && current.msgID ? bank[current.msgID] : undefined;
 
 	const queueContents = queue!.msgs.map(mid => bank![mid.id]);
 	const queuePreludeMsgs = prelude.prelude.map(mid => bank![mid.id]);
+
 	return (
 		<div className="vstack" style={{ height: "100vh" }}>
 			<div className='container-xxl h-0 flex-grow-1'>
 				<BarIframe />
-				<DragDropContext onDragEnd={onDragEnd} onBeforeDragStart={onBeforeDragStart}>
+				<DragDropProvider>
+					<DnDMonitor onDragEnd={onDragEnd} onBeforeDragStart={onBeforeDragStart} />
 					<div className='d-flex gap-3 h-100'>
 						<div className="w-50 overflow-auto sticky-top">
 							{current && currentMsg && (<div className="p-2">
@@ -194,7 +214,7 @@ export function MsgControlPanel() {
 						</div>
 						<PoolsComp pools={pools} order={poolsOrder} bank={bank!} showBin={hv.showBin} />
 					</div>
-				</DragDropContext >
+				</DragDropProvider>
 			</div>
 		</div>
 	);

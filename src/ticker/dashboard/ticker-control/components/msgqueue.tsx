@@ -1,11 +1,11 @@
 import './pool.scss';
 
-import { DraggableProvided } from 'react-beautiful-dnd';
 import { FastForward, GripVertical, Link45deg, Pen, XLg } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';
 
 import add from '@/common/components/add.svg';
+import type { DnDProvided } from '@/common/components/dndlist';
 import Editable from '@/common/components/editable';
 import { SafeMarkdown } from '@/common/utils/barmarkdown';
 import { Message, MsgRef } from '@/types/schemas';
@@ -16,7 +16,7 @@ interface MessageProps {
     id: MsgRef;
     pid: string;
     message: Message;
-    provided: DraggableProvided;
+    provided: DnDProvided;
     queue?: boolean;
     strike?: boolean;
 }
@@ -90,7 +90,7 @@ interface MsgErrorProps {
     pid: string;
     msg: string;
     index: number;
-    provided: DraggableProvided;
+    provided: DnDProvided;
 }
 
 export function MsgError(props: MsgErrorProps) {

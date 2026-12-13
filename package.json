@@ -14,7 +14,6 @@
 		"dev:tsc": "tsc -w --preserveWatchOutput --noEmit",
 		"dev:vite": "vite",
 		"dev:nodecg": "onchange extension ./src/*/schemas configschema.json -ik -- npm start",
-    
     "types": "node scripts/types.mjs",
     "build": "vite build",
     "start": "node -r source-map-support/register --trace-uncaught --unhandled-rejections none .\\node_modules\\nodecg\\index.js",
@@ -250,6 +249,8 @@
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
+    "@dnd-kit/dom": "^0.5.4",
+    "@dnd-kit/react": "^0.5.4",
     "@ericthelemur/node": "^1.3.1",
     "@parcel/config-default": "^2.12.0",
     "@parcel/core": "^2.12.0",
@@ -286,7 +287,6 @@
     "osc": "2.4.4",
     "path-browserify": "^1.0.1",
     "react": "^18.2.0",
-    "react-beautiful-dnd": "13.1.1",
     "react-bootstrap": "^2.9.1",
     "react-bootstrap-icons": "^1.10.3",
     "react-contenteditable": "^3.3.7",
@@ -310,7 +310,6 @@
     "@types/node-canvas-text": "^1.0.3",
     "@types/obs-studio": "^2.17.2",
     "@types/react": "18.3.32",
-    "@types/react-beautiful-dnd": "13.1.8",
     "@types/react-css-transition-replace": "^2.1.7",
     "@types/react-dom": "18.3.1",
     "@types/react-textfit": "^1.1.4",
