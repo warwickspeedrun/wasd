@@ -137,7 +137,7 @@ interface ColProps<T> {
 }
 
 function ColDnD<T>(props: ColProps<T>) {
-    return <div className="dnd-col w-50 h-100 overflow-auto position-relative p-2">
+    return <div className="dnd-col w-50 h-100 overflow-auto position-relative p-2 pb-5">
         {props.title && <h2>{props.title}</h2>}
         {props.groups.map((g) => <GroupDnD key={g.id} group={g} functions={props.functions} />)}
         {props.showBin && <div className="trash"><Trash className="queue-trash" /></div>}

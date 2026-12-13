@@ -29,15 +29,17 @@ export function SocialIcon({ icon }: { icon: Icon }) {
 
 function SocialSelect({ social, setSocial }: { social: string, setSocial: (s: string) => void }) {
     const [socials,] = useReplicant("socials", "people");
-    var icon = socials![social];
-    if (!icon) icon = socials!.unknown;
+    if (!socials) return;
+
+    let icon = socials[social];
+    if (!icon) icon = socials.unknown;
     return <Dropdown>
         <Dropdown.Toggle variant="outline-secondary">
             <SocialIcon icon={icon} />
         </Dropdown.Toggle>
 
         <Dropdown.Menu className="social-dropdown">
-            {Object.entries(socials ?? {}).map(([s, icon]) =>
+            {Object.entries(socials).map(([s, icon]) =>
                 <Dropdown.Item key={s} disabled={s === social} onClick={() => setSocial(s)}><SocialIcon icon={icon} /></Dropdown.Item>)}
         </Dropdown.Menu>
     </Dropdown>
