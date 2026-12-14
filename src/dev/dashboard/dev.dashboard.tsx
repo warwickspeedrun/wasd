@@ -47,7 +47,7 @@ export function EditConsole() {
                 {Object.keys(replicantList).map((name, i) => <option key={name} value={i}>{name}</option>)}
             </Form.Select>
 
-            {repRep && `Editing ${repRep.namespace}:${repRep.name}`}
+            {repRep && `Editing ${repRep.namespace}.${repRep.name}`}
             {!repRep.validate && "Replicant has no schema, be extra careful editing"}
 
             {repVal && <RepEditor data={repRep.value} setData={(newVal) => setRepVal(newVal!)} validate={repRep.validate} />}

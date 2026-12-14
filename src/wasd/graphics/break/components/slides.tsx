@@ -1,7 +1,7 @@
 import './slides.scss';
 
 import Markdown from 'markdown-to-jsx';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, type JSX } from 'react';
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit } from 'react-textfit';
 import { RunData, RunDataArray } from 'speedcontrol-util/types/speedcontrol';

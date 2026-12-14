@@ -10,14 +10,13 @@
   },
   "scripts": {
     "dev": "run-p dev:*",
-		"dev:types": "onchange ./src/*/schemas configschema.json -i -- npm run types",
-		"dev:tsc": "tsc -w --preserveWatchOutput --noEmit",
-		"dev:vite": "vite",
-		"dev:nodecg": "onchange extension ./src/*/schemas configschema.json -ik -- npm start",
+    "dev:types": "onchange ./src/*/schemas configschema.json -i -- npm run types",
+    "dev:tsc": "tsc -w --preserveWatchOutput --noEmit",
+    "dev:vite": "vite",
+    "dev:nodecg": "onchange extension ./src/*/schemas configschema.json -ik -- npm start",
     "types": "node scripts/types.mjs",
     "build": "vite build",
     "start": "node -r source-map-support/register --trace-uncaught --unhandled-rejections none .\\node_modules\\nodecg\\index.js",
-
     "mixer-mock": "python .\\src\\mixer\\osc-sim\\server.py"
   },
   "nodecg": {
@@ -286,12 +285,12 @@
     "opentype.js": "^1.3.4",
     "osc": "2.4.4",
     "path-browserify": "^1.0.1",
-    "react": "^18.2.0",
+    "react": "19.3.0",
     "react-bootstrap": "^2.9.1",
     "react-bootstrap-icons": "^1.10.3",
     "react-contenteditable": "^3.3.7",
     "react-css-transition-replace": "^5.0.1",
-    "react-dom": "18.3.1",
+    "react-dom": "19.3.0",
     "react-fitty": "^1.0.1",
     "react-textfit": "github:ericthelemur/react-textfit",
     "react-toastify": "^11.0.3",

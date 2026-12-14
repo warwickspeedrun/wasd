@@ -1,7 +1,7 @@
 
 import './editable.scss';
 
-import React, { ElementType, useRef, useState } from 'react';
+import React, { ElementType, useRef, useState, type JSX } from 'react';
 import { CheckLg, PenFill, XLg } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';

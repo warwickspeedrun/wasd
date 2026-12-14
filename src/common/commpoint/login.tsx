@@ -73,9 +73,11 @@ export function CreateCommPointConnect<
     }
 
     function FormInput(props: { field: string, label: string, defaultValue: string, refs: React.MutableRefObject<{ [key: string]: HTMLInputElement }> }) {
-        return <FloatingLabel className="flex-grow-1" controlId={props.field} label={props.label}>
-            <Form.Control ref={(e: HTMLInputElement) => props.refs.current[props.field] = e} defaultValue={props.defaultValue} />
-        </FloatingLabel>
+        return (
+            <FloatingLabel className="flex-grow-1" controlId={props.field} label={props.label}>
+                <Form.Control ref={(e: HTMLInputElement) => props.refs.current[props.field] = e} defaultValue={props.defaultValue} />
+            </FloatingLabel>
+        );
     }
 
 

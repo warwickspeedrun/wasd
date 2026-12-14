@@ -1,6 +1,6 @@
 import './dndlist.scss';
 
-import { CSSProperties, useMemo } from 'react';
+import { CSSProperties, useMemo, type JSX } from 'react';
 import { GripVertical, Trash, XLg } from 'react-bootstrap-icons';
 import Button from 'react-bootstrap/Button';
 import InputGroup from 'react-bootstrap/InputGroup';

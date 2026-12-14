@@ -1,6 +1,8 @@
 import ReactCSSTransitionReplace from 'react-css-transition-replace';
 import { Textfit, TextfitProps } from 'react-textfit';
 
+import type { JSX } from "react";
+
 interface AnimTextFitProps {
     animKey: string;
     transitionName: string;
